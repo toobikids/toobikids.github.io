@@ -325,10 +325,82 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.1; ma
 }
 .sticky-cta.hide { transform: translateY(140%); opacity: 0; pointer-events: none; }
 
+/* ---------- Hero 3-step row (one compact line) ---------- */
+.mini-steps {
+  list-style: none; margin: 14px auto 0; padding: 0; max-width: 360px;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+}
+.mini-steps li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 5px; text-align: center; font: 600 .8rem/1.15 var(--display); }
+.mini-steps li + li::before { content: ""; position: absolute; top: 14px; left: -22%; width: 44%; height: 2px; border-radius: 2px; background: var(--line); }
+.ms-icon { display: grid; place-items: center; width: 28px; height: 28px; flex: none; border-radius: 9px; }
+.ms-icon svg { width: 16px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linejoin: round; }
+.ms-1 { background: var(--red); }
+.ms-2 { background: var(--yellow); }
+.ms-2 svg { stroke: var(--navy); }
+.ms-3 { background: var(--sky); }
+.mini-steps b { font: inherit; }
+
+/* ---------- Payment methods ---------- */
+.pay-methods { margin-top: 18px; text-align: center; }
+.pm-title { margin: 0 0 8px; font-weight: 800; font-size: .85rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.pm-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.pm {
+  padding: 5px 10px; border-radius: 8px; background: #fff; box-shadow: inset 0 0 0 1px var(--line);
+  font-weight: 800; font-size: .78rem; color: var(--navy-2); letter-spacing: .01em;
+}
+.pm-small { margin-top: 10px; }
+.pay-trust { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.pay-trust li { display: grid; justify-items: center; gap: 4px; text-align: center; font-size: .78rem; font-weight: 800; color: var(--navy-2); }
+.pay-trust svg { width: 30px; height: 30px; padding: 6px; border-radius: 10px; background: var(--cream); fill: none; stroke: var(--sky); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+
+/* ---------- Reviews ---------- */
+.reviews { max-width: 1000px; }
+.review-list { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); margin: 18px calc(var(--gutter) * -1) 0; padding: 4px var(--gutter) 12px; scrollbar-width: none; }
+.review-list::-webkit-scrollbar { display: none; }
+.review { flex: 0 0 82%; max-width: 320px; margin: 0; padding: 18px; border-radius: var(--r); background: var(--paper); box-shadow: var(--shadow), inset 0 0 0 1px var(--line); scroll-snap-align: start; }
+.stars { color: var(--yellow); font-size: 1.2rem; letter-spacing: 2px; }
+.review blockquote { margin: 8px 0; font-weight: 700; }
+.review figcaption { color: var(--muted); font-weight: 700; font-size: .9rem; }
+.first-families {
+  display: grid; gap: 16px; align-items: center; margin-top: 18px; padding: 16px;
+  border-radius: var(--r-lg); background: var(--paper); box-shadow: var(--shadow), inset 0 0 0 1px var(--line); text-align: center;
+}
+.first-families img { width: 100%; max-width: 260px; margin: 0 auto; border-radius: var(--r); }
+.first-families h3 { font-size: 1.45rem; }
+.first-families p { color: var(--muted); margin: 8px 0 14px; }
+
+/* ---------- Privacy promises ---------- */
+.promise { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.promise li { display: grid; justify-items: center; gap: 2px; padding: 16px 10px; border-radius: var(--r); background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); text-align: center; line-height: 1.25; }
+.pr-icon { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 6px; border-radius: 50%; background: #E3F5FE; }
+.pr-icon svg { width: 22px; fill: none; stroke: var(--navy); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.promise b { font: 600 1rem var(--display); }
+.promise small { color: var(--muted); font-weight: 600; font-size: .82rem; }
+.privacy-note { margin: 14px 0 0; text-align: center; color: var(--muted); font-size: .9rem; }
+
+/* ---------- Contact ---------- */
+.contact-card {
+  position: relative; overflow: hidden;
+  display: grid; gap: 16px; padding: 24px 20px;
+  border-radius: var(--r-lg); background: #E3F5FE; box-shadow: inset 0 0 0 1px #CBEAFB;
+}
+.contact-card h2 { text-align: left; }
+.contact-sub { margin: 4px 0 14px; color: var(--muted); font-weight: 700; }
+.contact-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; font-weight: 700; }
+.contact-list li { display: flex; align-items: center; gap: 12px; }
+.contact-list a { color: var(--navy); }
+.ci { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: 50%; background: var(--navy); }
+.ci svg { width: 18px; fill: none; stroke: var(--cream); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.contact-art { position: absolute; right: -18px; top: -18px; width: 96px; height: 96px; border-radius: 50%; border: 5px solid #fff; opacity: .95; }
+
+.socials { display: flex; justify-content: center; gap: 10px; margin: 0 0 14px; }
+.socials:empty { display: none; }
+.socials a { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: rgba(255, 248, 236, .12); color: var(--cream); }
+.socials svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+
 /* ---------- Bigger phones / tablets ---------- */
 @media (min-width: 600px) {
   :root { --gutter: 24px; }
-  .trust { grid-template-columns: repeat(3, 1fr); }
   .strip figure { flex-basis: 30%; }
 }
 
@@ -350,6 +422,14 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.1; ma
   .chip-az { left: 6%; }
   .chip-plate { right: 2%; }
   .offer { justify-items: start; }
+  .mini-steps { margin-left: 0; max-width: 400px; }
+  .mini-steps li { font-size: .92rem; }
+  .first-families { grid-template-columns: 240px 1fr; text-align: left; }
+  .contact-card { padding: 36px 40px; }
+  .contact-art { position: static; width: 160px; height: 160px; justify-self: end; }
+  .contact-card { grid-template-columns: 1fr auto; align-items: center; }
+  .promise { grid-template-columns: repeat(4, 1fr); }
+  .review { flex-basis: 300px; }
   .strip { justify-content: center; margin: 0; padding: 4px 0 14px; overflow: visible; }
   .strip figure { flex: 1 1 0; max-width: 170px; }
   .steps { grid-template-columns: repeat(3, 1fr); }

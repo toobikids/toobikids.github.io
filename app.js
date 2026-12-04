@@ -26,24 +26,27 @@
     $("#nowPrice").textContent = fmt(mk, price());
     $("#wasPrice").textContent = fmt(mk, mk.was);
     $("#wasPrice").hidden = !offerLive();
-    $("#stickyPrice").textContent = fmt(mk, price());
     $("#payBtn").textContent = "Pay " + fmt(mk, price());
     $("#providerName").textContent = mk.provider === "razorpay" ? "Razorpay" : "Stripe";
-    $(".secure").lastChild.textContent = mk.provider === "razorpay" ? ". UPI, cards and wallets." : ". Cards, Apple Pay and Google Pay.";
+    const methods = mk.provider === "razorpay"
+      ? ["UPI", "GPay", "PhonePe", "Paytm", "Visa", "Mastercard", "RuPay", "Net banking"]
+      : ["Visa", "Mastercard", "Amex", "Apple Pay", "Google Pay"];
+    const pills = methods.map(x => `<span class="pm">${x}</span>`).join("");
+    $$("#payMethods, #payMethodsPricing").forEach(el => (el.innerHTML = pills));
 
     $$("#marketTabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.m === state.market));
     $("#marketSelect").value = state.market;
 
     $("#priceCard").innerHTML = `
       ${offerLive() ? '<span class="ribbon">Launch offer</span>' : ""}
-      <p class="price-name">[Name]'s A to Z Ride</p>
+      <p class="price-name">A to Z Ride</p>
       <div><span class="big">${fmt(mk, price())}</span>${offerLive() ? `<s>${fmt(mk, mk.was)}</s>` : ""}</div>
       <ul>
-        <li>3-minute animated A to Z video</li>
-        <li>Your child's face and name on the car</li>
+        <li>3-minute animated A to Z adventure</li>
+        <li>Your little one's face behind the wheel</li>
+        <li>Their name on the plate and in the story</li>
         <li>${mk.note}</li>
-        <li>Checked by a real person</li>
-        <li>WhatsApp + email delivery, usually ~1 hour</li>
+        <li>Sent straight to your WhatsApp + email</li>
       </ul>
       <a class="btn btn-block" href="#order">Make my video</a>`;
   }
@@ -229,7 +232,10 @@
         photo: state.photo, // data:image/jpeg;base64,...
       };
 
-      if (!C.ORDER_ENDPOINT) return showDone(null, true);
+      // The thanks page greets the child by name. Only the name is kept, never the photo.
+      try { sessionStorage.setItem("toobiChild", order.childName); } catch (err) {}
+
+      if (!C.ORDER_ENDPOINT) { window.location.href = "thanks.html?demo=1"; return; }
 
       const btn = $("#payBtn");
       btn.disabled = true; btn.textContent = "Saving your order…";
@@ -271,7 +277,7 @@
     done.hidden = false;
     if (demo) {
       $("#doneTitle").textContent = "Demo mode: nothing was sent";
-      $("#doneText").innerHTML = "This site is not connected to orders and payments yet, so your photo stayed on this phone. <br><br>When it is live, this button saves the order and opens the payment page. After payment you'll see: <b>“Your video is on its way! It usually arrives on WhatsApp and email within 1 hour.”</b>";
+      $("#doneText").innerHTML = "This site is not connected to orders and payments yet, so your photo stayed on this phone. <br><br>When it is live, this button saves the order and opens the payment page. After payment you'll see: <b>“Your video is on its way! We'll send it to your WhatsApp and email the moment it's ready.”</b>";
     } else {
       $("#doneTitle").textContent = "Order saved!";
       $("#doneText").innerHTML = `Your order number is<br><span class="order-id">${esc(orderId)}</span><br>We'll message you on WhatsApp with the payment link.`;
@@ -292,11 +298,34 @@
   }
 
   function setupContact() {
-    const line = $("#contactLine");
-    const parts = [];
-    if (C.WHATSAPP_NUMBER) parts.push(`<a href="https://wa.me/${C.WHATSAPP_NUMBER}">WhatsApp us</a>`);
-    if (C.CONTACT_EMAIL) parts.push(`<a href="mailto:${C.CONTACT_EMAIL}">${C.CONTACT_EMAIL}</a>`);
-    if (parts.length) line.innerHTML = "Questions? " + parts.join(" · ");
+    if (C.CONTACT_EMAIL) $("#contactEmail").innerHTML = `<a href="mailto:${esc(C.CONTACT_EMAIL)}">${esc(C.CONTACT_EMAIL)}</a>`;
+    if (C.WHATSAPP_NUMBER) $("#contactPhone").innerHTML = `<a href="https://wa.me/${esc(C.WHATSAPP_NUMBER)}">+${esc(C.WHATSAPP_NUMBER)} (WhatsApp)</a>`;
+    if (C.CONTACT_HOURS) $("#contactHours").textContent = C.CONTACT_HOURS;
+    if (C.CONTACT_PLACE) $("#contactPlace").textContent = C.CONTACT_PLACE;
+
+    const icons = {
+      instagram: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
+      whatsapp: '<svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9c0 3 3 6 6 6l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/></svg>',
+      email: '<svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg>',
+    };
+    const links = [];
+    if (C.INSTAGRAM) links.push(["instagram", `https://instagram.com/${encodeURIComponent(C.INSTAGRAM)}`, "Instagram"]);
+    if (C.WHATSAPP_NUMBER) links.push(["whatsapp", `https://wa.me/${encodeURIComponent(C.WHATSAPP_NUMBER)}`, "WhatsApp"]);
+    if (C.CONTACT_EMAIL) links.push(["email", `mailto:${C.CONTACT_EMAIL}`, "Email"]);
+    $("#socials").innerHTML = links.map(([k, href, label]) => `<a href="${esc(href)}" aria-label="${label}">${icons[k]}</a>`).join("");
+  }
+
+  /* ---------- Reviews: only real ones, from config.js ---------- */
+  function setupReviews() {
+    const list = C.REVIEWS || [];
+    if (!list.length) { $("#reviewList").hidden = true; return; }
+    $("#firstFamilies").hidden = true;
+    $("#reviewList").innerHTML = list.map(r => `
+      <figure class="review">
+        <div class="stars" aria-label="${r.stars || 5} out of 5">${"★".repeat(r.stars || 5)}</div>
+        <blockquote>“${esc(r.text)}”</blockquote>
+        <figcaption>– ${esc(r.name)}${r.place ? ", " + esc(r.place) : ""}</figcaption>
+      </figure>`).join("");
   }
 
   /* ---------- Hero number plate: shows that any name fits ---------- */
@@ -321,4 +350,5 @@
   setupForm();
   setupSticky();
   setupContact();
+  setupReviews();
 })();
