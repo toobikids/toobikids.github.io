@@ -12,8 +12,8 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Noto+Sans+Malayalam:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 
@@ -28,18 +28,30 @@
   <section class="hero">
     <div class="hero-copy">
       <p class="eyebrow"><span class="dot" aria-hidden="true"></span>[Name]'s A to Z Ride</p>
-      <h1>Your child is the&nbsp;star.</h1>
-      <p class="lead">A 3-minute animated road trip from A to Z. Their face on the driver, their name on the number plate, their name in the story.</p>
+      <h1>Your child is <span class="hl">the star.</span></h1>
+      <p class="lead">A 3-minute animated A to Z adventure with <b>their face</b>, <b>their name</b> on the number plate, and their name in the story.</p>
     </div>
 
     <div class="hero-media">
-      <svg class="route" viewBox="0 0 400 220" aria-hidden="true"><path d="M10 170 C 90 90, 150 210, 230 120 S 360 40, 390 70"/></svg>
+      <span class="halo" aria-hidden="true"></span>
+      <svg class="route" viewBox="0 0 400 220" aria-hidden="true"><path d="M6 180 C 90 90, 150 220, 230 120 S 360 30, 396 60"/></svg>
       <svg class="sparkle sp1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z"/></svg>
       <svg class="sparkle sp2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z"/></svg>
+
       <figure class="phone">
         <video id="demoVideo" src="assets/demo-vertical.mp4" poster="assets/poster-vertical.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Sample: a cartoon boy drives a red car past giant letters from A to Z"></video>
-        <figcaption class="phone-tag">Sample · Aarav's ride</figcaption>
+        <figcaption class="sr-only">Sample video</figcaption>
       </figure>
+
+      <div class="chip chip-face" aria-hidden="true">
+        <img src="assets/kid-face.jpg" alt="" width="40" height="40">
+        <span><b>Their face</b><small>as the driver</small></span>
+      </div>
+      <div class="chip chip-plate" aria-label="Their name on the number plate">
+        <small>Their name</small>
+        <span class="plate" id="plate">AYAAN</span>
+      </div>
+      <div class="chip chip-az" aria-hidden="true"><b>A→Z</b><small>3 min</small></div>
     </div>
 
     <div class="hero-action">
@@ -49,21 +61,16 @@
         </span>
         <span class="upload-text">
           <b>Upload your child's photo</b>
-          <small>Takes 1 minute. Payment comes last.</small>
+          <small>Takes 1 minute · pay at the end</small>
         </span>
+        <span class="upload-arrow" aria-hidden="true">→</span>
       </button>
 
       <div class="offer" role="group" aria-label="Launch offer">
-        <div class="offer-row">
-          <span class="badge">Launch offer</span>
-          <span class="offer-price"><strong id="nowPrice">₹499</strong> <s id="wasPrice">₹749</s></span>
-        </div>
-        <div class="countdown" id="countdown" aria-live="off">
-          <div><b data-u="d">00</b><span>days</span></div>
-          <div><b data-u="h">00</b><span>hrs</span></div>
-          <div><b data-u="m">00</b><span>min</span></div>
-          <div><b data-u="s">00</b><span>sec</span></div>
-        </div>
+        <p class="offer-price"><span class="badge">Launch price</span> <strong id="nowPrice">₹499</strong> <s id="wasPrice">₹749</s></p>
+        <p class="countdown" id="countdown" aria-live="off">
+          Ends in <b data-u="d">00</b>d <b data-u="h">00</b>h <b data-u="m">00</b>m <b data-u="s">00</b>s
+        </p>
         <p class="offer-end" id="offerEnd">Launch offer ends 31 Dec 2026</p>
       </div>
     </div>
@@ -78,7 +85,7 @@
   <!-- HOW IT WORKS -->
   <section class="section how" id="how">
     <h2>How it works</h2>
-    <p class="section-sub ml">മൂന്ന് സ്റ്റെപ്പ്, അത്ര മാത്രം!</p>
+    <p class="section-sub">Three simple steps. That's it.</p>
     <ol class="steps">
       <li>
         <span class="step-num">1</span>
@@ -166,7 +173,7 @@
         <div class="field">
           <span>Narration language</span>
           <div class="chips" role="radiogroup" aria-label="Narration language">
-            <label><input type="radio" name="language" value="malayalam"><span><span class="ml">മലയാളം</span> Malayalam</span></label>
+            <label><input type="radio" name="language" value="malayalam"><span>Malayalam</span></label>
             <label><input type="radio" name="language" value="english" checked><span>English</span></label>
             <label><input type="radio" name="language" value="both"><span>Both</span></label>
           </div>
@@ -254,6 +261,6 @@
 <a class="sticky-cta" id="stickyCta" href="#order">Make my video · <span id="stickyPrice">₹499</span></a>
 
 <script src="config.js?v=2"></script>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

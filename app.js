@@ -301,6 +301,20 @@
     if (parts.length) line.innerHTML = "Questions? " + parts.join(" · ");
   }
 
+  /* ---------- Hero number plate: shows that any name fits ---------- */
+  function setupPlate() {
+    const plate = $("#plate");
+    if (!plate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const names = ["AYAAN", "ZARA", "AARAV", "MEERA", "NOAH", "IVAN", "DIYA"];
+    let i = 0;
+    setInterval(() => {
+      i = (i + 1) % names.length;
+      plate.textContent = names[i];
+      plate.classList.remove("flip"); void plate.offsetWidth; plate.classList.add("flip");
+    }, 2200);
+  }
+
+  setupPlate();
   setupMarkets();
   renderPrices();
   setupCountdown();
