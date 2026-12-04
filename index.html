@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
 
@@ -30,11 +30,6 @@
       <p class="eyebrow"><span class="dot" aria-hidden="true"></span>A to Z Ride</p>
       <h1>Your little one is <span class="hl">the star!</span></h1>
       <p class="lead">Watch them zoom from A to Z in their very own red car, with <b>their name</b> on the number plate!</p>
-      <ol class="mini-steps" aria-label="How it works">
-        <li><span class="ms-icon ms-1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.5" r="3.5"/></svg></span><b>Add a photo</b></li>
-        <li><span class="ms-icon ms-2" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l2.2 6.3L20.5 9l-5 4 1.6 6.5L12 16l-5.1 3.5L8.5 13l-5-4 6.3-.7z"/></svg></span><b>We add the magic</b></li>
-        <li><span class="ms-icon ms-3" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.3-9.2C1.4 8.4 3.6 5 7 5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 6.8C19.5 16.4 12 21 12 21z"/></svg></span><b>Watch &amp; smile</b></li>
-      </ol>
     </div>
 
     <div class="hero-media">
@@ -82,6 +77,43 @@
 
   </section>
 
+  <!-- HOW IT WORKS -->
+  <section class="section how" id="how">
+    <h2>How it works</h2>
+    <p class="section-sub">Four little steps to a big smile</p>
+    <ol class="how-steps">
+      <li class="hs hs-1">
+        <span class="hs-num">1</span>
+        <span class="hs-circle" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><rect x="14" y="10" width="36" height="46" rx="6" fill="#fff" stroke="#8C5CF0" stroke-width="3"/><rect x="24" y="6" width="16" height="9" rx="3" fill="#8C5CF0"/><circle cx="22" cy="26" r="3" fill="#E8403A"/><circle cx="22" cy="36" r="3" fill="#FFC93C"/><circle cx="22" cy="46" r="3" fill="#3DB8F5"/><path d="M29 26h13M29 36h13M29 46h9" stroke="#C9BDEB" stroke-width="3" stroke-linecap="round"/><path d="M52 30l6 6-14 14-8 2 2-8z" fill="#FFC93C" stroke="#1E2A4A" stroke-width="2" stroke-linejoin="round"/></svg>
+        </span>
+        <b>Enter your child's name</b>
+      </li>
+      <li class="hs hs-2">
+        <span class="hs-num">2</span>
+        <span class="hs-circle" aria-hidden="true">
+          <span class="hs-photo"><img src="assets/kid-face.jpg" alt="" width="160" height="160" loading="lazy"></span>
+          <svg class="hs-cam" viewBox="0 0 24 24"><rect width="24" height="24" rx="7" fill="#F27D3A"/><path d="M6 9.5a1.5 1.5 0 0 1 1.5-1.5H9l1-1.5h4l1 1.5h1.5A1.5 1.5 0 0 1 18 9.5v6a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 15.5z" fill="#fff"/><circle cx="12" cy="12.5" r="2.3" fill="#F27D3A"/></svg>
+        </span>
+        <b>Upload their photo</b>
+      </li>
+      <li class="hs hs-3">
+        <span class="hs-num">3</span>
+        <span class="hs-circle" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><path d="M10 40c0-5 4-8 9-8l7-7c2-2 4-3 7-3h9c3 0 5 1 7 3l4 6c5 1 8 4 8 9v3c0 1-1 2-2 2H12c-1 0-2-1-2-2z" fill="#E8403A"/><path d="M27 31l5-5h9l4 5z" fill="#BDE6FB"/><circle cx="21" cy="46" r="6" fill="#1E2A4A"/><circle cx="21" cy="46" r="2.4" fill="#C9D1E0"/><circle cx="47" cy="46" r="6" fill="#1E2A4A"/><circle cx="47" cy="46" r="2.4" fill="#C9D1E0"/><path d="M14 10c.6 4 2.4 5.8 6 6.4-3.6.6-5.4 2.4-6 6.4-.6-4-2.4-5.8-6-6.4 3.6-.6 5.4-2.4 6-6.4z" fill="#FFC93C"/><path d="M50 6c.4 2.6 1.6 3.8 4 4.2-2.4.4-3.6 1.6-4 4.2-.4-2.6-1.6-3.8-4-4.2 2.4-.4 3.6-1.6 4-4.2z" fill="#FFC93C"/><text x="40" y="21" font-family="Fredoka, sans-serif" font-size="11" font-weight="700" fill="#3CC47C">A→Z</text></svg>
+        </span>
+        <b>We create their A to Z ride</b>
+      </li>
+      <li class="hs hs-4">
+        <span class="hs-num">4</span>
+        <span class="hs-circle" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><rect x="12" y="28" width="40" height="28" rx="4" fill="#8C5CF0"/><rect x="9" y="20" width="46" height="11" rx="3" fill="#A27CF5"/><rect x="29" y="20" width="6" height="36" fill="#E8403A"/><path d="M32 20c-3-8-14-10-14-3 0 4 8 4 14 3zM32 20c3-8 14-10 14-3 0 4-8 4-14 3z" fill="none" stroke="#E8403A" stroke-width="3.5" stroke-linejoin="round"/><path d="M50 6c.5 3 2 4.5 5 5-3 .5-4.5 2-5 5-.5-3-2-4.5-5-5 3-.5 4.5-2 5-5z" fill="#FFC93C"/></svg>
+        </span>
+        <b>Get the video on WhatsApp &amp; email</b>
+      </li>
+    </ol>
+  </section>
+
   <!-- THE RIDE -->
   <section class="section ride" id="ride">
     <h2>A to Z, one big ride</h2>
@@ -105,9 +137,8 @@
 
   <!-- PRICING -->
   <section class="section pricing" id="pricing">
-    <h2>Price</h2>
-    <p class="section-sub">Pick where you live</p>
-    <div class="market-tabs" role="tablist" id="marketTabs"></div>
+    <h2>One price, one big smile</h2>
+    <p class="section-sub">Launch offer for our first families</p>
     <div class="price-card" id="priceCard"></div>
     <div class="pay-methods" aria-label="Ways to pay">
       <p class="pm-title">We accept</p>
@@ -153,10 +184,6 @@
           <span>Your little one's name <small>(for the number plate)</small></span>
           <input type="text" name="childName" id="childName" maxlength="12" autocomplete="off" placeholder="e.g. Ayaan" required>
           <small class="hint"><span id="nameCount">0</span>/12 letters</small>
-        </label>
-        <label class="field">
-          <span>Where do you live?</span>
-          <select name="market" id="marketSelect"></select>
         </label>
         <label class="field">
           <span>WhatsApp number <small>(with country code)</small></span>
@@ -210,8 +237,13 @@
 
   <!-- REVIEWS (shown only when real reviews exist in config.js) -->
   <section class="section reviews" id="reviews">
-    <h2>What parents say</h2>
+    <h2>Why parents love Toobi</h2>
     <div class="review-list" id="reviewList"></div>
+    <ul class="love">
+      <li><span class="love-ic li-1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><b>Safe &amp; private</b><small>Your photo is used only for your video, then deleted.</small></li>
+      <li><span class="love-ic li-2" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2-6z"/></svg></span><b>Straight to your phone</b><small>Delivered on WhatsApp and email, ready to share.</small></li>
+      <li><span class="love-ic li-3" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.3-9.2C1.4 8.4 3.6 5 7 5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 6.8C19.5 16.4 12 21 12 21z"/></svg></span><b>Made just for them</b><small>Their face, their name, their very own ride.</small></li>
+    </ul>
     <div class="first-families" id="firstFamilies">
       <img src="assets/celebrate.jpg" alt="" width="420" height="516" loading="lazy">
       <div>
@@ -258,7 +290,7 @@
           <li><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span id="contactPlace">Kerala, India · delivering worldwide</span></li>
         </ul>
       </div>
-      <img class="contact-art" src="assets/kid-face.jpg" alt="" width="160" height="160" loading="lazy">
+      <img class="contact-art" src="assets/contact.jpg" alt="Our little driver waving hello and calling you" width="640" height="800" loading="lazy">
     </div>
   </section>
 </main>
@@ -272,7 +304,7 @@
 
 <a class="sticky-cta" id="stickyCta" href="#order">Make my little star's video ✨</a>
 
-<script src="config.js?v=5"></script>
-<script src="app.js?v=6"></script>
+<script src="config.js?v=7"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

@@ -7,18 +7,25 @@
   const offerEnd = new Date(C.OFFER_ENDS);
   const offerLive = () => Date.now() < offerEnd.getTime();
 
+  // India time zone -> rupees, anywhere else -> US dollars. No manual switch.
   function guessMarket() {
     let tz = "";
     try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
-    if (/Kolkata|Calcutta/.test(tz)) return "india";
-    if (/Dubai|Muscat|Qatar|Riyadh|Kuwait|Bahrain/.test(tz)) return "gulf";
-    if (/^America|^Europe\/London|^Europe\/Dublin/.test(tz)) return "us";
-    return "india";
+    return /Kolkata|Calcutta/.test(tz) ? "india" : "intl";
   }
 
   const m = () => C.MARKETS[state.market];
   const price = (mk = m()) => (offerLive() ? mk.price : mk.was);
   const fmt = (mk, n) => mk.currency + n;
+
+  /* ---------- Payment badges (simple drawn marks) ---------- */
+  const PAY_ICONS = {
+    visa: `<span class="pm" title="Visa"><svg viewBox="0 0 60 24" role="img" aria-label="Visa"><text x="30" y="18" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="900" font-style="italic" fill="#1A1F71" letter-spacing="-.5">VISA</text></svg></span>`,
+    mastercard: `<span class="pm" title="Mastercard"><svg viewBox="0 0 60 24" role="img" aria-label="Mastercard"><circle cx="24" cy="12" r="9" fill="#EB001B"/><circle cx="36" cy="12" r="9" fill="#F79E1B"/><path d="M30 5.3a9 9 0 0 1 0 13.4 9 9 0 0 1 0-13.4z" fill="#FF5F00"/></svg></span>`,
+    rupay: `<span class="pm" title="RuPay"><svg viewBox="0 0 60 24" role="img" aria-label="RuPay"><text x="26" y="17" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="900" font-style="italic" fill="#1B3A6B">RuPay</text><path d="M48 6l6 6-6 6z" fill="#F47920"/><path d="M45 6l6 6-6 6z" fill="#00965E" opacity=".9"/></svg></span>`,
+    amex: `<span class="pm" title="American Express"><svg viewBox="0 0 60 24" role="img" aria-label="American Express"><rect x="8" y="2" width="44" height="20" rx="3" fill="#2E77BC"/><text x="30" y="16.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="900" fill="#fff">AMEX</text></svg></span>`,
+    upi: `<span class="pm" title="UPI"><svg viewBox="0 0 60 24" role="img" aria-label="UPI"><text x="25" y="18" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="900" font-style="italic" fill="#5F6368">UPI</text><path d="M43 4l6 8-6 8z" fill="#F47920"/><path d="M48 4l6 8-6 8z" fill="#00965E"/></svg></span>`,
+  };
 
   /* ---------- Prices everywhere ---------- */
   function renderPrices() {
@@ -28,14 +35,8 @@
     $("#wasPrice").hidden = !offerLive();
     $("#payBtn").textContent = "Pay " + fmt(mk, price());
     $("#providerName").textContent = mk.provider === "razorpay" ? "Razorpay" : "Stripe";
-    const methods = mk.provider === "razorpay"
-      ? ["UPI", "GPay", "PhonePe", "Paytm", "Visa", "Mastercard", "RuPay", "Net banking"]
-      : ["Visa", "Mastercard", "Amex", "Apple Pay", "Google Pay"];
-    const pills = methods.map(x => `<span class="pm">${x}</span>`).join("");
+    const pills = (mk.methods || []).map(k => PAY_ICONS[k]).join("");
     $$("#payMethods, #payMethodsPricing").forEach(el => (el.innerHTML = pills));
-
-    $$("#marketTabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.m === state.market));
-    $("#marketSelect").value = state.market;
 
     $("#priceCard").innerHTML = `
       ${offerLive() ? '<span class="ribbon">Launch offer</span>' : ""}
@@ -45,24 +46,10 @@
         <li>3-minute animated A to Z adventure</li>
         <li>Your little one's face behind the wheel</li>
         <li>Their name on the plate and in the story</li>
-        <li>${mk.note}</li>
+        <li>Fun English narration</li>
         <li>Sent straight to your WhatsApp + email</li>
       </ul>
       <a class="btn btn-block" href="#order">Make my video</a>`;
-  }
-
-  function setupMarkets() {
-    const tabs = $("#marketTabs");
-    const sel = $("#marketSelect");
-    Object.entries(C.MARKETS).forEach(([key, mk]) => {
-      const b = document.createElement("button");
-      b.type = "button"; b.setAttribute("role", "tab"); b.dataset.m = key;
-      b.textContent = `${mk.flag} ${mk.label}`;
-      b.addEventListener("click", () => { state.market = key; renderPrices(); });
-      tabs.appendChild(b);
-      sel.add(new Option(`${mk.flag} ${mk.label} (${fmt(mk, price(mk))})`, key));
-    });
-    sel.addEventListener("change", () => { state.market = sel.value; renderPrices(); });
   }
 
   /* ---------- Countdown (fixed end date) ---------- */
@@ -324,7 +311,7 @@
       <figure class="review">
         <div class="stars" aria-label="${r.stars || 5} out of 5">${"★".repeat(r.stars || 5)}</div>
         <blockquote>“${esc(r.text)}”</blockquote>
-        <figcaption>– ${esc(r.name)}${r.place ? ", " + esc(r.place) : ""}</figcaption>
+        <figcaption>${r.photo ? `<img src="${esc(r.photo)}" alt="" width="40" height="40">` : `<span class="avatar">${esc(r.name[0] || "")}</span>`}<span><b>${esc(r.name)}</b>${r.place ? `<small>${esc(r.place)}</small>` : ""}</span></figcaption>
       </figure>`).join("");
   }
 
@@ -342,7 +329,6 @@
   }
 
   setupPlate();
-  setupMarkets();
   renderPrices();
   setupCountdown();
   setupVideo();

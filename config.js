@@ -19,38 +19,26 @@ window.SITE_CONFIG = {
   // Example: { name: "Anjali", place: "Kochi", stars: 5, text: "She watched it 10 times!" }
   REVIEWS: [],
 
+  // Price is picked automatically from the visitor's time zone. No selector is shown.
+  // India -> rupees only. Everyone else (UAE, UK, US, ...) -> US dollars only.
   MARKETS: {
     india: {
-      label: "India",
-      flag: "🇮🇳",
       currency: "₹",
       price: 499,
       was: 749,
-      note: "English narration",
       // Razorpay Payment Page long URL, e.g. https://pages.razorpay.com/pl_XXXX/view
       payUrl: "",
       provider: "razorpay",
+      methods: ["visa", "mastercard", "rupay", "upi"],
     },
-    gulf: {
-      label: "UAE & Gulf",
-      flag: "🇦🇪",
-      currency: "AED ",
-      price: 69,
-      was: 99,
-      note: "English narration",
-      // Stripe Payment Link, e.g. https://buy.stripe.com/XXXX
-      payUrl: "",
-      provider: "stripe",
-    },
-    us: {
-      label: "US / UK",
-      flag: "🇺🇸",
+    intl: {
       currency: "$",
       price: 29,
       was: 39,
-      note: "English narration",
+      // Payment link for international cards (Razorpay international or Stripe)
       payUrl: "",
       provider: "stripe",
+      methods: ["visa", "mastercard", "amex"],
     },
   },
 };
