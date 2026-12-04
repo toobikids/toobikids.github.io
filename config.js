@@ -18,7 +18,7 @@ window.SITE_CONFIG = {
       currency: "₹",
       price: 499,
       was: 749,
-      note: "Malayalam, English or both",
+      note: "English narration",
       // Razorpay Payment Page long URL, e.g. https://pages.razorpay.com/pl_XXXX/view
       payUrl: "",
       provider: "razorpay",
@@ -29,7 +29,7 @@ window.SITE_CONFIG = {
       currency: "AED ",
       price: 69,
       was: 99,
-      note: "Malayalam + English version included",
+      note: "English narration",
       // Stripe Payment Link, e.g. https://buy.stripe.com/XXXX
       payUrl: "",
       provider: "stripe",

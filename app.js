@@ -192,12 +192,10 @@
   function esc(s) { return s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 
   function renderSummary() {
-    const lang = { malayalam: "Malayalam", english: "English", both: "Malayalam + English" }[$('input[name="language"]:checked').value];
     $("#summary").innerHTML = `
       <img src="${state.photo}" alt="">
       <dl>
         <dt>Name</dt><dd>${esc(cleanName())}</dd>
-        <dt>Language</dt><dd>${lang}</dd>
         <dt>WhatsApp</dt><dd>${esc($("#whatsapp").value.trim())}</dd>
         <dt>Price</dt><dd>${fmt(m(), price())}</dd>
       </dl>`;
@@ -219,7 +217,7 @@
       const mk = m();
       const order = {
         childName: cleanName(),
-        language: $('input[name="language"]:checked').value,
+        language: "english",
         market: state.market,
         amount: price(),
         currency: mk.currency.trim(),
