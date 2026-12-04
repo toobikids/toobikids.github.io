@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Toobi – Alphabet Map: your child's own A to Z cartoon road trip</title>
+  <meta name="description" content="Upload your child's photo and get a 3-minute cartoon video where they drive a little red car from A to Z, with their name on the number plate.">
+  <meta name="theme-color" content="#7ec8f2">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Baloo+Chettan+2:wght@600;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff5a5f'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial' font-weight='900' text-anchor='middle' fill='white'%3EA%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="car" viewBox="0 0 120 60">
+    <path d="M14 40c0-8 6-13 14-14l14-12c3-3 7-4 11-4h22c5 0 9 2 12 6l8 10c9 1 15 6 15 14v4c0 2-2 4-4 4H18c-2 0-4-2-4-4z" fill="#ff4d4f"/>
+    <path d="M47 16h12v10H38zM63 16h12c3 0 5 1 7 3l6 7H63z" fill="#cfefff"/>
+    <rect x="50" y="36" width="22" height="8" rx="2" fill="#fff"/>
+    <circle cx="34" cy="48" r="9" fill="#2b2d42"/><circle cx="34" cy="48" r="4" fill="#ffd23f"/>
+    <circle cx="94" cy="48" r="9" fill="#2b2d42"/><circle cx="94" cy="48" r="4" fill="#ffd23f"/>
+    <circle cx="111" cy="36" r="3" fill="#fff6a8"/>
+  </symbol>
+</svg>
+
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="Toobi home">
+    <svg class="brand-car" aria-hidden="true"><use href="#car"/></svg>
+    <span>Toobi</span>
+  </a>
+  <a class="btn btn-small" href="#order">Order now</a>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="sky" aria-hidden="true">
+      <span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span>
+      <span class="float-letter l1">A</span><span class="float-letter l2">B</span>
+      <span class="float-letter l3">C</span><span class="float-letter l4">Z</span>
+    </div>
+
+    <div class="hero-inner">
+      <p class="eyebrow">A personalised cartoon video</p>
+      <h1>Your little one drives<br>from <span class="rainbow-text">A to Z!</span></h1>
+      <p class="lead">A 3-minute cartoon road trip where <b>your child is the star</b>: their face, their name on the number plate, their name in the song.</p>
+
+      <div class="tv">
+        <video id="demoVideo" src="assets/demo.mp4" poster="assets/poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+        <button class="sound-btn" id="soundBtn" type="button" aria-pressed="false">🔇 Tap for sound</button>
+        <span class="tv-tag">Sample video</span>
+      </div>
+
+      <button class="upload-hero" id="heroUpload" type="button">
+        <span class="upload-icon" aria-hidden="true">📸</span>
+        <span>
+          <b>Upload your child's photo</b>
+          <small>Takes 1 minute. One clear, smiling face photo.</small>
+        </span>
+      </button>
+
+      <div class="offer" role="group" aria-label="Launch offer">
+        <div class="offer-price">
+          <span class="badge">Launch offer</span>
+          <s id="wasPrice">₹749</s>
+          <strong id="nowPrice">₹499</strong>
+        </div>
+        <div class="countdown" id="countdown" aria-live="off">
+          <div><b data-u="d">00</b><span>days</span></div>
+          <div><b data-u="h">00</b><span>hrs</span></div>
+          <div><b data-u="m">00</b><span>min</span></div>
+          <div><b data-u="s">00</b><span>sec</span></div>
+        </div>
+        <p class="offer-end" id="offerEnd">Offer ends 31 Dec</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="road" aria-hidden="true">
+    <svg class="road-car" aria-hidden="true"><use href="#car"/></svg>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <section class="section how" id="how">
+    <h2>How it works</h2>
+    <p class="section-sub ml">മൂന്ന് സ്റ്റെപ്പ്, അത്ര മാത്രം!</p>
+    <ol class="steps">
+      <li class="step s1">
+        <span class="step-num">1</span>
+        <span class="step-emoji" aria-hidden="true">📸</span>
+        <h3>Upload a photo</h3>
+        <p>One clear photo of your child's face, their name and the language you want.</p>
+      </li>
+      <li class="step s2">
+        <span class="step-num">2</span>
+        <span class="step-emoji" aria-hidden="true">🎨</span>
+        <h3>We make the cartoon</h3>
+        <p>Your child becomes the cartoon driver. A real person checks every video before it goes out.</p>
+      </li>
+      <li class="step s3">
+        <span class="step-num">3</span>
+        <span class="step-emoji" aria-hidden="true">💌</span>
+        <h3>You get the video</h3>
+        <p>Straight to your WhatsApp and email. Usually within 1 hour, always within 24 hours.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- WHAT'S INSIDE -->
+  <section class="section inside">
+    <h2>What's inside the video</h2>
+    <div class="stills">
+      <img src="assets/still_13.jpg" alt="Giant blue letter B beside the rainbow road" loading="lazy">
+      <img src="assets/still_28.jpg" alt="The child driving the red car under a rainbow arch" loading="lazy">
+    </div>
+    <ul class="ticks">
+      <li><span>🔤</span>All 26 letters, A to Z, with things to spot on the way</li>
+      <li><span>🚗</span>Your child drives the little red car, name on the plate</li>
+      <li><span>🎙️</span>Their name in the narration: Malayalam, English or both</li>
+      <li><span>📱</span>Made for phones: easy to share on WhatsApp and Instagram</li>
+      <li><span>🎁</span>A lovely birthday or first-day-of-school gift</li>
+    </ul>
+  </section>
+
+  <!-- PRICING -->
+  <section class="section pricing" id="pricing">
+    <h2>Price</h2>
+    <p class="section-sub">Pick where you live</p>
+    <div class="market-tabs" role="tablist" id="marketTabs"></div>
+    <div class="price-card" id="priceCard"></div>
+  </section>
+
+  <!-- ORDER -->
+  <section class="section order" id="order">
+    <h2>Make my child's video</h2>
+    <p class="section-sub">Three quick steps. Payment comes last.</p>
+
+    <ol class="progress" aria-hidden="true">
+      <li class="on">Photo</li><li>Details</li><li>Pay</li>
+    </ol>
+
+    <form id="orderForm" novalidate>
+      <!-- Step 1 -->
+      <fieldset class="panel" data-step="1">
+        <legend>1. Your child's photo</legend>
+        <label class="drop" id="drop" for="photo">
+          <input type="file" id="photo" name="photo" accept="image/jpeg,image/png,image/heic,image/heif,image/webp" hidden>
+          <img id="photoPreview" alt="" hidden>
+          <span class="drop-empty" id="dropEmpty">
+            <span class="drop-icon" aria-hidden="true">📸</span>
+            <b>Tap to choose a photo</b>
+            <small>JPG or PNG, up to 15 MB</small>
+          </span>
+        </label>
+        <ul class="photo-tips">
+          <li>😊 Face looking at the camera</li>
+          <li>☀️ Good light, no sunglasses or filters</li>
+          <li>👶 Only one child in the photo</li>
+        </ul>
+        <p class="err" data-for="photo"></p>
+        <button class="btn btn-block" type="button" data-next>Next: details →</button>
+      </fieldset>
+
+      <!-- Step 2 -->
+      <fieldset class="panel" data-step="2" hidden>
+        <legend>2. A few details</legend>
+        <label class="field">
+          <span>Child's name <small>(as it should appear on the number plate)</small></span>
+          <input type="text" name="childName" id="childName" maxlength="12" autocomplete="off" placeholder="e.g. Ayaan" required>
+          <small class="hint"><span id="nameCount">0</span>/12 letters</small>
+        </label>
+        <div class="field">
+          <span>Narration language</span>
+          <div class="chips" role="radiogroup" aria-label="Narration language">
+            <label><input type="radio" name="language" value="malayalam"><span>മലയാളം Malayalam</span></label>
+            <label><input type="radio" name="language" value="english" checked><span>English</span></label>
+            <label><input type="radio" name="language" value="both"><span>Both</span></label>
+          </div>
+        </div>
+        <label class="field">
+          <span>Where do you live?</span>
+          <select name="market" id="marketSelect"></select>
+        </label>
+        <label class="field">
+          <span>WhatsApp number <small>(with country code)</small></span>
+          <input type="tel" name="whatsapp" id="whatsapp" inputmode="tel" autocomplete="tel" placeholder="+91 98765 43210" required>
+        </label>
+        <label class="field">
+          <span>Email</span>
+          <input type="email" name="email" id="email" autocomplete="email" placeholder="you@example.com" required>
+        </label>
+        <p class="err" data-for="details"></p>
+        <div class="row">
+          <button class="btn btn-ghost" type="button" data-back>← Back</button>
+          <button class="btn" type="button" data-next>Next: pay →</button>
+        </div>
+      </fieldset>
+
+      <!-- Step 3 -->
+      <fieldset class="panel" data-step="3" hidden>
+        <legend>3. Check and pay</legend>
+        <div class="summary" id="summary"></div>
+        <label class="consent">
+          <input type="checkbox" name="consentParent" id="consentParent" required>
+          <span>I am this child's <b>parent or legal guardian</b>, and I allow Toobi to use this photo only to make this video.</span>
+        </label>
+        <label class="consent">
+          <input type="checkbox" name="consentPrivacy" id="consentPrivacy" required>
+          <span>I have read the <a href="#privacy">privacy promise</a>: the photo is <b>deleted within 7 days after delivery</b> and never used for anything else.</span>
+        </label>
+        <p class="err" data-for="consent"></p>
+        <div class="row">
+          <button class="btn btn-ghost" type="button" data-back>← Back</button>
+          <button class="btn btn-pay" type="submit" id="payBtn">Pay ₹499</button>
+        </div>
+        <p class="secure">🔒 Secure payment by <span id="providerName">Razorpay</span>. UPI, cards and wallets.</p>
+      </fieldset>
+
+      <!-- Done / demo -->
+      <div class="panel done" id="done" hidden>
+        <div class="done-car" aria-hidden="true"><svg><use href="#car"/></svg></div>
+        <h3 id="doneTitle">Thank you!</h3>
+        <p id="doneText"></p>
+      </div>
+    </form>
+  </section>
+
+  <!-- PRIVACY -->
+  <section class="section privacy" id="privacy">
+    <div class="shield" aria-hidden="true">🛡️</div>
+    <h2>Your child's photo is safe with us</h2>
+    <ul class="ticks">
+      <li><span>🔐</span>Stored privately and seen only by the person making your video.</li>
+      <li><span>🗑️</span>Deleted within 7 days after your video is delivered.</li>
+      <li><span>🚫</span>Never shared, sold, or used in ads without asking you first.</li>
+      <li><span>👨‍👩‍👧</span>Only a parent or legal guardian can place an order.</li>
+      <li><span>✉️</span>Want it deleted sooner? Message us and we delete it the same day.</li>
+    </ul>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section faq" id="faq">
+    <h2>Questions</h2>
+    <details><summary>How long does it take?</summary><p>Usually about 1 hour after payment. We check every video by hand, so orders placed late at night may arrive the next morning. Always within 24 hours.</p></details>
+    <details><summary>What kind of photo works best?</summary><p>A clear, bright photo of your child's face looking at the camera, with no sunglasses, hats over the eyes or beauty filters. Only one child in the photo.</p></details>
+    <details><summary>What age is it for?</summary><p>It works for any child, and is made for ages 1 to 7, when they are learning their letters.</p></details>
+    <details><summary>Can the narration be in Malayalam?</summary><p>Yes. Pick Malayalam, English, or both. Gulf orders always include both versions.</p></details>
+    <details><summary>What if the cartoon doesn't look like my child?</summary><p>We check the cartoon face before making the video. If you are still not happy, we will remake it once with a new photo for free, or give your money back.</p></details>
+    <details><summary>How do I receive it?</summary><p>We send a download link to your WhatsApp and email. The link works for 30 days, so save the video to your phone.</p></details>
+    <details><summary>Can I order for twins or siblings?</summary><p>Each video stars one child. Place one order per child. Message us on WhatsApp for a sibling discount.</p></details>
+  </section>
+</main>
+
+<footer class="footer">
+  <p class="brand foot-brand"><svg class="brand-car" aria-hidden="true"><use href="#car"/></svg><span>Toobi</span></p>
+  <p id="contactLine">Questions? Message us on WhatsApp.</p>
+  <p class="small">© 2026 Toobi. All characters and artwork are our own.</p>
+</footer>
+
+<a class="sticky-cta" id="stickyCta" href="#order">Make my child's video · <span id="stickyPrice">₹499</span></a>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

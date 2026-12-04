@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thank you – Toobi</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Payment pages redirect here after success: thanks.html?order=AM-1042 -->
+  <main class="hero" style="min-height:100vh;display:grid;place-items:center">
+    <div class="hero-inner panel done" style="max-width:480px">
+      <svg class="done-car" viewBox="0 0 120 60" width="140" height="70" style="margin:0 auto 8px" aria-hidden="true">
+        <path d="M14 40c0-8 6-13 14-14l14-12c3-3 7-4 11-4h22c5 0 9 2 12 6l8 10c9 1 15 6 15 14v4c0 2-2 4-4 4H18c-2 0-4-2-4-4z" fill="#ff4d4f"/>
+        <path d="M47 16h12v10H38zM63 16h12c3 0 5 1 7 3l6 7H63z" fill="#cfefff"/>
+        <circle cx="34" cy="48" r="9" fill="#2b2d42"/><circle cx="34" cy="48" r="4" fill="#ffd23f"/>
+        <circle cx="94" cy="48" r="9" fill="#2b2d42"/><circle cx="94" cy="48" r="4" fill="#ffd23f"/>
+      </svg>
+      <h1 style="font-size:2rem">Payment received! 🎉</h1>
+      <p id="orderLine" hidden>Your order number<br><span class="order-id" id="orderId"></span></p>
+      <p><b>Your child's video is on its way.</b><br>It usually arrives on your <b>WhatsApp and email within 1 hour</b>, and always within 24 hours.</p>
+      <p style="font-size:.95rem">We check every video by hand before sending it. If the photo needs changing, we'll message you on WhatsApp.</p>
+      <a class="btn" href="index.html">Back to home</a>
+    </div>
+  </main>
+  <script>
+    const id = new URLSearchParams(location.search).get("order");
+    if (id && /^[A-Za-z0-9-]{3,20}$/.test(id)) {
+      document.getElementById("orderId").textContent = id;
+      document.getElementById("orderLine").hidden = false;
+    }
+  </script>
+</body>
+</html>
