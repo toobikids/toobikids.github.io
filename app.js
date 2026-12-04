@@ -326,6 +326,17 @@
         <figcaption>${r.photo ? `<img src="${esc(r.photo)}" alt="" width="40" height="40">` : `<span class="avatar">${esc(r.name[0] || "")}</span>`}<span><b>${esc(r.name)}</b>${r.place ? `<small>${esc(r.place)}</small>` : ""}</span></figcaption>
       </figure>`;
     }).join("");
+    dragScroll($("#reviewList"));
+  }
+
+  /* Drag sideways with the mouse (touch already swipes) */
+  function dragScroll(el) {
+    let down = false, x0 = 0, s0 = 0, moved = false;
+    el.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") return; down = true; moved = false; x0 = e.clientX; s0 = el.scrollLeft; el.classList.add("dragging"); });
+    window.addEventListener("pointermove", e => { if (!down) return; const dx = e.clientX - x0; if (Math.abs(dx) > 4) moved = true; el.scrollLeft = s0 - dx; });
+    window.addEventListener("pointerup", () => { if (!down) return; down = false; el.classList.remove("dragging"); });
+    el.addEventListener("click", e => { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
+    el.addEventListener("dragstart", e => e.preventDefault());
   }
 
   /* ---------- Hero number plate: shows that any name fits ---------- */

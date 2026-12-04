@@ -104,6 +104,7 @@ content:
           - { name: photo_note, label: Photo instruction, type: text, description: 'Put **two stars** around words to make them bold.' }
           - { name: photo_good, label: Good photo tips (green), type: string, list: true }
           - { name: photo_bad, label: Photos to avoid (red), type: string, list: true }
+          - { name: photo_example, label: Example photo in the animation (before the cartoon), type: image, description: 'Only use a photo you have permission to show.' }
 
       - name: reviews
         label: Reviews
@@ -163,7 +164,7 @@ content:
               - { name: answer, type: text }
 
       - name: guidelines
-        label: Guidelines
+        label: Guidelines (small "Read more" box at the very end)
         type: object
         fields:
           - { name: title, type: string }

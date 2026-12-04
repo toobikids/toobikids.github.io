@@ -5,11 +5,11 @@
       "show": true
     },
     {
-      "section": "pricing",
+      "section": "order",
       "show": true
     },
     {
-      "section": "order",
+      "section": "pricing",
       "show": true
     },
     {
@@ -29,11 +29,11 @@
       "show": true
     },
     {
-      "section": "guidelines",
+      "section": "contact",
       "show": true
     },
     {
-      "section": "contact",
+      "section": "guidelines",
       "show": true
     }
   ],
@@ -135,7 +135,8 @@
       "Back turned or side face",
       "Blurry, dark or far away",
       "Sunglasses, masks or filters"
-    ]
+    ],
+    "photo_example": "assets/real-photo.jpg"
   },
   "reviews": {
     "title": "What parents say",
@@ -263,47 +264,57 @@
   },
   "guidelines": {
     "title": "Guidelines",
-    "subtitle": "A few simple rules so every video comes out perfect",
+    "subtitle": "A few simple rules for every order",
     "items": [
       {
+        "icon": "🔁",
+        "title": "Remakes and refunds",
+        "text": "Something not right? Message us within **24 hours** of getting your video. We'll remake it once for free. No refunds after the video is delivered."
+      },
+      {
         "icon": "📸",
-        "title": "Photo",
-        "text": "Use a clear, recent photo of one child with the face fully visible. Photos with the back turned, side faces, masks, sunglasses or heavy filters can't be used."
+        "title": "Photo quality",
+        "text": "Blurry, dark, side-face, filtered or group photos can't be used. We'll ask for a new photo, and your video starts once we have it."
       },
       {
         "icon": "👨‍👩‍👧",
-        "title": "Who can order",
-        "text": "Only a parent or legal guardian can order and upload a child's photo."
+        "title": "Parent's permission",
+        "text": "Only a parent or legal guardian may order and upload a child's photo."
       },
       {
         "icon": "🔤",
-        "title": "Name on the plate",
-        "text": "Up to 12 letters, English alphabet only. Please double-check the spelling before you pay."
+        "title": "Name spelling",
+        "text": "The name goes on the video exactly as you type it. Changes after the video is made count as your one free remake."
       },
       {
-        "icon": "🎬",
-        "title": "One child per video",
-        "text": "Each video stars one child. For siblings, please place one order per child."
+        "icon": "📲",
+        "title": "Correct contact details",
+        "text": "We send the video to the WhatsApp number and email you give. Please make sure they're correct."
       },
       {
-        "icon": "🔁",
-        "title": "Remakes",
-        "text": "If the cartoon doesn't look like your child, message us with your order number and we'll remake it once for free."
+        "icon": "⬇️",
+        "title": "Save your video",
+        "text": "The download link works for 30 days. Please save the video to your phone."
+      },
+      {
+        "icon": "🏠",
+        "title": "Family use only",
+        "text": "The video is for your family to watch and share. Please don't sell it or use it in ads."
       },
       {
         "icon": "🔒",
         "title": "Your photo",
-        "text": "Used only to make your video and deleted within 7 days after delivery. Never shared or used for ads."
+        "text": "Used only to make your video and deleted within 7 days after delivery."
       },
       {
-        "icon": "📲",
-        "title": "Delivery",
-        "text": "We send your video on WhatsApp or email using the order number, so keep your number correct and reachable."
+        "icon": "💸",
+        "title": "Prices and offers",
+        "text": "Prices and offers can change. You pay the price shown when you order."
       },
       {
         "icon": "🚫",
         "title": "What we can't make",
-        "text": "We can't add famous cartoon characters, brand logos or other people's artwork to the video."
+        "text": "No famous cartoon characters, brand logos or other people's artwork."
       }
     ]
   }

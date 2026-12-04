@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=14">
+  <link rel="stylesheet" href="styles.css?v=15">
 </head>
 <body>
 
@@ -106,35 +106,24 @@
     </ol>
   </section>
 
-  <!-- PRICING -->
-  <section class="section pricing" id="pricing">
-    <div class="pricing-copy">
-      <h2>One price, one big smile</h2>
-      <p class="section-sub">Launch offer for our first families</p>
-      <div class="offer" role="group" aria-label="Launch offer countdown">
-        <p class="offer-label">Launch offer ends in</p>
-        <div class="countdown" id="countdown" aria-live="off">
-          <span><b data-u="d">00</b><small>days</small></span>
-          <span><b data-u="h">00</b><small>hours</small></span>
-          <span><b data-u="m">00</b><small>mins</small></span>
-          <span><b data-u="s">00</b><small>secs</small></span>
-        </div>
-        <p class="offer-end" id="offerEnd"></p>
-      </div>
-    </div>
-    <div class="price-card" id="priceCard"></div>
-    <div class="pay-methods" aria-label="Ways to pay">
-      <p class="pm-title">We accept</p>
-      <div class="pm-list" id="payMethodsPricing"></div>
-    </div>
-  </section>
-
   <!-- ORDER -->
   <section class="section order" id="order">
     <div class="order-head">
       <h2>Make my video</h2>
       <p class="section-sub">Three quick steps. Payment comes last.</p>
-      <img class="order-art" src="assets/keyart.jpg" alt="" width="1200" height="800" loading="lazy">
+      <div class="morph" aria-hidden="true">
+        <div class="m-layer m-photo">
+          <img class="m-real" src="assets/real-photo.jpg" alt="" width="640" height="800" loading="lazy">
+          <span class="m-tag">📷 Your photo</span>
+          <span class="m-bar"><i></i></span>
+        </div>
+        <div class="m-layer m-toon">
+          <img src="assets/poster-vertical.jpg" alt="" width="540" height="960" loading="lazy">
+          <span class="m-tag m-tag-star">✨ Your little star!</span>
+        </div>
+        <span class="m-flash"></span>
+        <span class="m-spark s1">✦</span><span class="m-spark s2">✦</span><span class="m-spark s3">✦</span>
+      </div>
     </div>
 
     <ol class="progress" aria-hidden="true">
@@ -179,15 +168,17 @@
         <label class="field">
           <span>Your little one's name <small>(for the number plate)</small></span>
           <input type="text" name="childName" id="childName" maxlength="12" autocomplete="off" placeholder="e.g. Ayaan" required>
-          <small class="hint"><span id="nameCount">0</span>/12 letters</small>
+          <small class="hint-row"><span class="hint-tip">A–Z only · check the spelling</span><span class="hint"><span id="nameCount">0</span>/12</span></small>
         </label>
         <label class="field">
           <span>WhatsApp number <small>(with country code)</small></span>
           <input type="tel" name="whatsapp" id="whatsapp" inputmode="tel" autocomplete="tel" placeholder="+91 98765 43210" required>
+          <small class="hint-tip">Your video is sent here, so please check it</small>
         </label>
         <label class="field">
           <span>Email</span>
           <input type="email" name="email" id="email" autocomplete="email" placeholder="you@example.com" required>
+          <small class="hint-tip">For your receipt and a backup link</small>
         </label>
         <p class="err" data-for="details"></p>
         <div class="row">
@@ -229,6 +220,29 @@
         <p id="doneText"></p>
       </div>
     </form>
+  </section>
+
+  <!-- PRICING -->
+  <section class="section pricing" id="pricing">
+    <div class="pricing-copy">
+      <h2>One price, one big smile</h2>
+      <p class="section-sub">Launch offer for our first families</p>
+      <div class="offer" role="group" aria-label="Launch offer countdown">
+        <p class="offer-label">Launch offer ends in</p>
+        <div class="countdown" id="countdown" aria-live="off">
+          <span><b data-u="d">00</b><small>days</small></span>
+          <span><b data-u="h">00</b><small>hours</small></span>
+          <span><b data-u="m">00</b><small>mins</small></span>
+          <span><b data-u="s">00</b><small>secs</small></span>
+        </div>
+        <p class="offer-end" id="offerEnd"></p>
+      </div>
+    </div>
+    <div class="price-card" id="priceCard"></div>
+    <div class="pay-methods" aria-label="Ways to pay">
+      <p class="pm-title">We accept</p>
+      <div class="pm-list" id="payMethodsPricing"></div>
+    </div>
   </section>
 
   <!-- THE RIDE -->
@@ -290,21 +304,6 @@
     <details><summary>Can I order for twins or siblings?</summary><p>Each video stars one child. Place one order per child, or message us on WhatsApp for a sibling discount.</p></details>
   </section>
 
-  <!-- GUIDELINES -->
-  <section class="section guidelines" id="guidelines">
-    <h2>Guidelines</h2>
-    <p class="section-sub">A few simple rules so every video comes out perfect</p>
-    <ul class="gl-list">
-      <li><span class="gl-ic" aria-hidden="true">📸</span><span><b>Photo</b><small>Use a clear, recent photo of one child with the face fully visible. Photos with the back turned, side faces, masks, sunglasses or heavy filters can't be used.</small></span></li>
-      <li><span class="gl-ic" aria-hidden="true">👨‍👩‍👧</span><span><b>Who can order</b><small>Only a parent or legal guardian can order and upload a child's photo.</small></span></li>
-      <li><span class="gl-ic" aria-hidden="true">🔤</span><span><b>Name on the plate</b><small>Up to 12 letters, English alphabet only. Please double-check the spelling before you pay.</small></span></li>
-      <li><span class="gl-ic" aria-hidden="true">🎬</span><span><b>One child per video</b><small>Each video stars one child. For siblings, please place one order per child.</small></span></li>
-      <li><span class="gl-ic" aria-hidden="true">🔁</span><span><b>Remakes</b><small>If the cartoon doesn't look like your child, message us with your order number and we'll remake it once for free.</small></span></li>
-      <li><span class="gl-ic" aria-hidden="true">🔒</span><span><b>Your photo</b><small>Used only to make your video and deleted within 7 days after delivery. Never shared or used for ads.</small></span></li>
-      <li><span class="gl-ic" aria-hidden="true">📲</span><span><b>Delivery</b><small>We send your video on WhatsApp or email using the order number, so keep your number correct and reachable.</small></span></li>
-      <li><span class="gl-ic" aria-hidden="true">🚫</span><span><b>What we can't make</b><small>We can't add famous cartoon characters, brand logos or other people's artwork to the video.</small></span></li>
-    </ul>
-  </section>
 
   <!-- CONTACT -->
   <section class="section contact" id="contact">
@@ -316,6 +315,26 @@
       <img class="contact-art" src="assets/contact.jpg" alt="Our little driver waving hello and calling you" width="640" height="800" loading="lazy">
       <ul class="contact-tiles" id="contactTiles"></ul>
     </div>
+  </section>
+
+  <!-- GUIDELINES -->
+  <section class="section guidelines" id="guidelines">
+    <details class="gl-box">
+      <summary><span class="gl-title">Guidelines</span><span class="gl-more">Read more</span></summary>
+      <p class="section-sub">A few simple rules for every order</p>
+      <ul class="gl-list">
+        <li><span class="gl-ic" aria-hidden="true">🔁</span><span><b>Remakes and refunds</b><small>Something not right? Message us within <b>24 hours</b> of getting your video. We'll remake it once for free. No refunds after the video is delivered.</small></span></li>
+        <li><span class="gl-ic" aria-hidden="true">📸</span><span><b>Photo quality</b><small>Blurry, dark, side-face, filtered or group photos can't be used. We'll ask for a new photo, and your video starts once we have it.</small></span></li>
+        <li><span class="gl-ic" aria-hidden="true">👨‍👩‍👧</span><span><b>Parent's permission</b><small>Only a parent or legal guardian may order and upload a child's photo.</small></span></li>
+        <li><span class="gl-ic" aria-hidden="true">🔤</span><span><b>Name spelling</b><small>The name goes on the video exactly as you type it. Changes after the video is made count as your one free remake.</small></span></li>
+        <li><span class="gl-ic" aria-hidden="true">📲</span><span><b>Correct contact details</b><small>We send the video to the WhatsApp number and email you give. Please make sure they're correct.</small></span></li>
+        <li><span class="gl-ic" aria-hidden="true">⬇️</span><span><b>Save your video</b><small>The download link works for 30 days. Please save the video to your phone.</small></span></li>
+        <li><span class="gl-ic" aria-hidden="true">🏠</span><span><b>Family use only</b><small>The video is for your family to watch and share. Please don't sell it or use it in ads.</small></span></li>
+        <li><span class="gl-ic" aria-hidden="true">🔒</span><span><b>Your photo</b><small>Used only to make your video and deleted within 7 days after delivery.</small></span></li>
+        <li><span class="gl-ic" aria-hidden="true">💸</span><span><b>Prices and offers</b><small>Prices and offers can change. You pay the price shown when you order.</small></span></li>
+        <li><span class="gl-ic" aria-hidden="true">🚫</span><span><b>What we can't make</b><small>No famous cartoon characters, brand logos or other people's artwork.</small></span></li>
+      </ul>
+    </details>
   </section>
 </main>
 
@@ -329,7 +348,7 @@
 <a class="sticky-cta" id="stickyCta" href="#order">Make my little star's video ✨</a>
 
 <script src="config.js?v=9"></script>
-<script src="content.js?v=3"></script>
-<script src="app.js?v=10"></script>
+<script src="content.js?v=4"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>

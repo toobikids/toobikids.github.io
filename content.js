@@ -70,6 +70,7 @@ window.contentReady = (async () => {
   const od = S.order || {};
   html(".pg-note", od.photo_note);
   if (Array.isArray(od.photo_good)) $(".pg-good").innerHTML = od.photo_good.map(t => `<li>${esc(t)}</li>`).join("");
+  src(".m-real", od.photo_example);
   if (Array.isArray(od.photo_bad)) $(".pg-bad").innerHTML = od.photo_bad.map(t => `<li>${esc(t)}</li>`).join("");
 
   /* ---------- Reviews ---------- */
@@ -104,7 +105,7 @@ window.contentReady = (async () => {
 
   /* ---------- Guidelines ---------- */
   const gl = S.guidelines || {};
-  text("#guidelines h2", gl.title);
+  text("#guidelines .gl-title", gl.title);
   text("#guidelines .section-sub", gl.subtitle);
   if (Array.isArray(gl.items)) $("#guidelines .gl-list").innerHTML = gl.items.map(g =>
     `<li><span class="gl-ic" aria-hidden="true">${esc(g.icon || "⭐")}</span><span><b>${esc(g.title)}</b><small>${md(g.text)}</small></span></li>`).join("");

@@ -501,21 +501,20 @@ a.ct:hover { transform: translateY(-2px); }
 
   /* Order: heading + picture left, form right */
   .order { display: grid; grid-template-columns: 1fr 520px; grid-template-areas: "head bar" "head form"; column-gap: 56px; align-items: start; max-width: 1080px; }
-  .order-head { grid-area: head; position: sticky; top: 90px; }
+  .order-head { grid-area: head; }
   .order-head h2, .order-head .section-sub { text-align: left; }
-  .order-art { display: block; width: 100%; margin-top: 8px; border-radius: var(--r-lg); box-shadow: var(--shadow); }
+  .order .morph { max-width: none; margin: 6px 0 0; }
   .order .progress { grid-area: bar; }
   .order form { grid-area: form; }
 
-  /* Reviews: cards in a grid, no sideways scroll */
-  .review-list { flex-wrap: wrap; justify-content: center; overflow: visible; margin: 22px 0 0; padding: 0; gap: 16px; }
-  .review { flex: 0 0 calc((100% - 32px) / 3); max-width: none; }
+  /* Reviews: one row, drag or scroll sideways */
+  .review-list { margin: 22px 0 0; padding: 4px 4px 16px; gap: 16px; scroll-padding-inline: 4px; cursor: grab; }
+  .review { flex: 0 0 300px; max-width: 300px; }
 
-  /* FAQ: title left, questions right */
-  .faq { display: grid; grid-template-columns: 300px 1fr; column-gap: 56px; align-items: start; max-width: 1080px; }
-  .faq-head { grid-row: 1 / span 20; position: sticky; top: 90px; }
-  .faq-head h2, .faq-head .section-sub { text-align: left; }
-  .faq details { grid-column: 2; }
+  /* FAQ: centred heading, questions in two even columns */
+  .faq { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; align-items: start; max-width: 1000px; }
+  .faq-head { grid-column: 1 / -1; margin-bottom: 18px; }
+  .faq details { margin-bottom: 14px; }
 
   /* Contact: words + tiles left, picture right */
   .contact-card { grid-template-columns: 1fr 300px; grid-template-areas: "head art" "tiles art"; gap: 22px 48px; padding: 40px 48px; }
@@ -568,3 +567,52 @@ a.ct:hover { transform: translateY(-2px); }
 .gl-list b { display: block; font: 600 1rem var(--display); }
 .gl-list small { display: block; margin-top: 2px; color: var(--muted); font-size: .88rem; font-weight: 600; line-height: 1.4; }
 @media (min-width: 960px) { .gl-list { grid-template-columns: 1fr 1fr; gap: 14px; max-width: 1000px; margin: 0 auto; } }
+
+/* ---------- Order: photo becomes the cartoon (loop) ---------- */
+.morph { position: relative; aspect-ratio: 4 / 5; max-width: 250px; margin: 16px auto 20px; border-radius: var(--r-lg); overflow: hidden; background: var(--cream-2); box-shadow: var(--shadow); isolation: isolate; }
+.m-layer { position: absolute; inset: 0; }
+.m-layer img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; display: block; }
+.m-photo { background: linear-gradient(160deg, #FBF3E2, #EFE3CB); animation: m-photo 7s infinite; }
+.m-tag { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,.92); color: var(--navy); font: 700 .9rem var(--display); white-space: nowrap; box-shadow: 0 4px 14px rgba(0,0,0,.12); }
+.m-tag-star { background: var(--yellow, #FFD23F); }
+.m-bar { position: absolute; left: 14%; right: 14%; bottom: 18px; height: 8px; border-radius: 99px; background: rgba(255,255,255,.7); overflow: hidden; }
+.m-bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--green, #2BB673); animation: m-bar 7s infinite; }
+.m-toon { opacity: 0; animation: m-toon 7s infinite; }
+.m-toon img { animation: m-zoom 7s infinite; }
+.m-flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; animation: m-flash 7s infinite; }
+.m-spark { position: absolute; color: #FFD23F; font-size: 2rem; opacity: 0; text-shadow: 0 0 12px rgba(255,210,63,.9); animation: m-spark 7s infinite; }
+.s1 { left: 18%; top: 30%; } .s2 { right: 16%; top: 22%; font-size: 2.6rem; animation-delay: .15s; } .s3 { left: 46%; top: 58%; animation-delay: .3s; }
+@keyframes m-bar { 0%, 5% { width: 0; } 38%, 100% { width: 100%; } }
+@keyframes m-photo { 0%, 42% { opacity: 1; transform: scale(1); } 50%, 94% { opacity: 0; transform: scale(1.06); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes m-toon { 0%, 44% { opacity: 0; } 52%, 92% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes m-zoom { 0%, 44% { transform: scale(1.12); } 70%, 100% { transform: scale(1); } }
+@keyframes m-flash { 0%, 42% { opacity: 0; } 46% { opacity: .85; } 54%, 100% { opacity: 0; } }
+@keyframes m-spark { 0%, 42% { opacity: 0; transform: scale(.3) rotate(0); } 50% { opacity: 1; transform: scale(1.2) rotate(40deg); } 62%, 100% { opacity: 0; transform: scale(.6) rotate(90deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .m-photo, .m-bar i, .m-flash, .m-spark, .m-toon img { animation: none; }
+  .m-photo { opacity: 0; } .m-toon { animation: none; opacity: 1; }
+}
+
+/* ---------- Details step: short hints ---------- */
+.hint-row { display: flex; justify-content: space-between; gap: 10px; }
+.hint-tip { font-size: .84rem; }
+
+/* ---------- Reviews: one draggable row ---------- */
+.review-list.dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+
+/* ---------- Guidelines: small "Read more" box at the very end ---------- */
+.guidelines { padding-top: 8px; }
+.gl-box { max-width: 1000px; margin: 0 auto; border-radius: var(--r); background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
+.gl-box summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; cursor: pointer; }
+.gl-box summary::-webkit-details-marker { display: none; }
+.gl-title { font: 700 1.05rem var(--display); color: var(--navy); }
+.gl-title::before { content: "📋 "; }
+.gl-more { color: var(--red); font-weight: 800; font-size: .9rem; }
+.gl-more::after { content: " ▾"; }
+.gl-box[open] .gl-more { font-size: 0; }
+.gl-box[open] .gl-more::after { content: "Close ▴"; font-size: .9rem; }
+.gl-box .section-sub { margin: 0 18px 12px; text-align: left; font-size: .92rem; }
+.gl-box .gl-list { padding: 0 14px 16px; gap: 8px; }
+.gl-box .gl-list li { padding: 10px 12px; background: var(--cream, #FFF8EC); box-shadow: none; }
+.gl-box .gl-ic { width: 32px; height: 32px; font-size: 1rem; border-radius: 10px; }
+.gl-list small b { display: inline; font: inherit; font-weight: 800; color: var(--navy); }
