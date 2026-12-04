@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="stylesheet" href="styles.css?v=13">
 </head>
 <body>
 
@@ -65,14 +65,6 @@
         </span>
         <span class="upload-arrow" aria-hidden="true">→</span>
       </button>
-
-      <div class="offer" role="group" aria-label="Launch offer">
-        <p class="offer-price"><span class="badge">Launch price</span> <strong id="nowPrice">₹499</strong> <s id="wasPrice">₹749</s></p>
-        <p class="countdown" id="countdown" aria-live="off">
-          Ends in <b data-u="d">00</b>d <b data-u="h">00</b>h <b data-u="m">00</b>m <b data-u="s">00</b>s
-        </p>
-        <p class="offer-end" id="offerEnd">Launch offer ends 31 Dec 2026</p>
-      </div>
     </div>
 
   </section>
@@ -109,7 +101,7 @@
         <span class="hs-circle" aria-hidden="true">
           <svg viewBox="0 0 64 64"><rect x="12" y="28" width="40" height="28" rx="4" fill="#8C5CF0"/><rect x="9" y="20" width="46" height="11" rx="3" fill="#A27CF5"/><rect x="29" y="20" width="6" height="36" fill="#E8403A"/><path d="M32 20c-3-8-14-10-14-3 0 4 8 4 14 3zM32 20c3-8 14-10 14-3 0 4-8 4-14 3z" fill="none" stroke="#E8403A" stroke-width="3.5" stroke-linejoin="round"/><path d="M50 6c.5 3 2 4.5 5 5-3 .5-4.5 2-5 5-.5-3-2-4.5-5-5 3-.5 4.5-2 5-5z" fill="#FFC93C"/></svg>
         </span>
-        <b>Get the video on WhatsApp &amp; email</b>
+        <b>Get the video on WhatsApp or email</b>
       </li>
     </ol>
   </section>
@@ -137,8 +129,20 @@
 
   <!-- PRICING -->
   <section class="section pricing" id="pricing">
-    <h2>One price, one big smile</h2>
-    <p class="section-sub">Launch offer for our first families</p>
+    <div class="pricing-copy">
+      <h2>One price, one big smile</h2>
+      <p class="section-sub">Launch offer for our first families</p>
+      <div class="offer" role="group" aria-label="Launch offer countdown">
+        <p class="offer-label">Launch offer ends in</p>
+        <div class="countdown" id="countdown" aria-live="off">
+          <span><b data-u="d">00</b><small>days</small></span>
+          <span><b data-u="h">00</b><small>hours</small></span>
+          <span><b data-u="m">00</b><small>mins</small></span>
+          <span><b data-u="s">00</b><small>secs</small></span>
+        </div>
+        <p class="offer-end" id="offerEnd"></p>
+      </div>
+    </div>
     <div class="price-card" id="priceCard"></div>
     <div class="pay-methods" aria-label="Ways to pay">
       <p class="pm-title">We accept</p>
@@ -148,8 +152,11 @@
 
   <!-- ORDER -->
   <section class="section order" id="order">
-    <h2>Make my video</h2>
-    <p class="section-sub">Three quick steps. Payment comes last.</p>
+    <div class="order-head">
+      <h2>Make my video</h2>
+      <p class="section-sub">Three quick steps. Payment comes last.</p>
+      <img class="order-art" src="assets/keyart.jpg" alt="" width="1200" height="800" loading="lazy">
+    </div>
 
     <ol class="progress" aria-hidden="true">
       <li class="on">Photo</li><li>Details</li><li>Pay</li>
@@ -242,17 +249,9 @@
     <h3 class="love-title">Why parents love Toobi</h3>
     <ul class="love">
       <li><span class="love-ic li-1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><b>Safe &amp; private</b><small>Your photo is used only for your video, then deleted.</small></li>
-      <li><span class="love-ic li-2" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2-6z"/></svg></span><b>Straight to your phone</b><small>Delivered on WhatsApp and email, ready to share.</small></li>
+      <li><span class="love-ic li-2" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2-6z"/></svg></span><b>Straight to your phone</b><small>Delivered on WhatsApp or email, ready to share.</small></li>
       <li><span class="love-ic li-3" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.3-9.2C1.4 8.4 3.6 5 7 5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 6.8C19.5 16.4 12 21 12 21z"/></svg></span><b>Made just for them</b><small>Their face, their name, their very own ride.</small></li>
     </ul>
-    <div class="first-families" id="firstFamilies">
-      <img src="assets/celebrate.jpg" alt="" width="420" height="516" loading="lazy">
-      <div>
-        <h3>Be one of our first families!</h3>
-        <p>We've just launched. Order at the launch price and send us your little one's reaction. We'd love to share the happy moments here (only with your permission).</p>
-        <a class="btn" href="#order">Make my video</a>
-      </div>
-    </div>
   </section>
 
   <!-- PRIVACY + PROMISES -->
@@ -261,7 +260,7 @@
     <ul class="promise">
       <li><span class="pr-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 10V8a6 6 0 0 1 12 0v2M5 10h14v11H5z"/></svg></span><b>Kept private</b><small>Used only to make your video</small></li>
       <li><span class="pr-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/></svg></span><b>Deleted after delivery</b><small>Within 7 days, or sooner if you ask</small></li>
-      <li><span class="pr-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg></span><b>Sent to you</b><small>On WhatsApp &amp; email</small></li>
+      <li><span class="pr-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg></span><b>Sent to you</b><small>On WhatsApp or email</small></li>
       <li><span class="pr-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z"/></svg></span><b>Never shared</b><small>No ads, no selling, ever</small></li>
     </ul>
     <p class="privacy-note">Only a parent or legal guardian can place an order.</p>
@@ -269,29 +268,27 @@
 
   <!-- FAQ -->
   <section class="section faq" id="faq">
-    <h2>Questions</h2>
-    <details><summary>When will I get my video?</summary><p>We start on it as soon as you order, and send it to your WhatsApp and email the moment it's ready. Keep an eye out!</p></details>
+    <div class="faq-head">
+      <h2>Questions</h2>
+      <p class="section-sub">Everything parents usually ask</p>
+    </div>
+    <details><summary>When will I get my video?</summary><p>We start on it as soon as you order, and send it to your WhatsApp or email the moment it's ready. Keep an eye out!</p></details>
     <details><summary>What kind of photo works best?</summary><p>A clear, bright photo of your little one's face looking at the camera, with no sunglasses, hats over the eyes or beauty filters. Just one child in the photo.</p></details>
     <details><summary>What age is it for?</summary><p>It's made for ages 1 to 7, when little ones are learning their letters, but kids of any age love seeing themselves as the star.</p></details>
     <details><summary>What if it doesn't look like my child?</summary><p>Just message us. We'll remake it once with a new photo for free, or give your money back.</p></details>
-    <details><summary>How do I receive it?</summary><p>We send a download link to your WhatsApp and email. The link works for 30 days, so save the video to your phone.</p></details>
+    <details><summary>How do I receive it?</summary><p>We send a download link to your WhatsApp or email. The link works for 30 days, so save the video to your phone.</p></details>
     <details><summary>Can I order for twins or siblings?</summary><p>Each video stars one child. Place one order per child, or message us on WhatsApp for a sibling discount.</p></details>
   </section>
 
   <!-- CONTACT -->
   <section class="section contact" id="contact">
     <div class="contact-card">
-      <div class="contact-copy">
+      <div class="contact-head">
         <h2>Get in touch</h2>
-        <p class="contact-sub">We're here to help!</p>
-        <ul class="contact-list" id="contactList">
-          <li><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg></span><span id="contactEmail">Email coming soon</span></li>
-          <li><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><span id="contactPhone">WhatsApp coming soon</span></li>
-          <li><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span id="contactHours">Mon – Sat · 10 AM – 7 PM</span></li>
-          <li><span class="ci" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span id="contactPlace">Kerala, India · delivering worldwide</span></li>
-        </ul>
+        <p class="contact-sub">We're here to help, any time!</p>
       </div>
       <img class="contact-art" src="assets/contact.jpg" alt="Our little driver waving hello and calling you" width="640" height="800" loading="lazy">
+      <ul class="contact-tiles" id="contactTiles"></ul>
     </div>
   </section>
 </main>
@@ -305,8 +302,8 @@
 
 <a class="sticky-cta" id="stickyCta" href="#order">Make my little star's video ✨</a>
 
-<script src="config.js?v=8"></script>
-<script src="content.js?v=1"></script>
-<script src="app.js?v=8"></script>
+<script src="config.js?v=9"></script>
+<script src="content.js?v=2"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>

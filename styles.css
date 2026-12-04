@@ -163,14 +163,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.1; ma
 .upload-text small { opacity: .92; font-size: .86rem; }
 .upload-arrow { font: 600 1.5rem var(--display); }
 
-.offer { display: grid; gap: 2px; justify-items: center; }
-.offer-price { margin: 0; display: flex; align-items: center; gap: 8px; }
 .badge { padding: 3px 10px; border-radius: 999px; background: var(--yellow); font-weight: 800; font-size: .74rem; text-transform: uppercase; letter-spacing: .03em; }
-.offer-price strong { font: 700 1.6rem var(--display); }
-.offer-price s { color: var(--muted); font-weight: 700; }
-.countdown { margin: 0; font-size: .88rem; font-weight: 700; color: var(--muted); }
-.countdown b { color: var(--navy); font-variant-numeric: tabular-nums; }
-.offer-end { margin: 0; font-size: .78rem; color: var(--muted); }
 
 /* ---------- Trust strip ---------- */
 .trust {
@@ -370,13 +363,6 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.1; ma
 .love-ic svg { width: 26px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
 .li-1 { background: var(--green); } .li-2 { background: var(--sky); } .li-3 { background: var(--red); }
 @media (min-width: 760px) { .love { grid-template-columns: repeat(3, 1fr); } }
-.first-families {
-  display: grid; gap: 16px; align-items: center; margin-top: 18px; padding: 16px;
-  border-radius: var(--r-lg); background: var(--paper); box-shadow: var(--shadow), inset 0 0 0 1px var(--line); text-align: center;
-}
-.first-families img { width: 100%; max-width: 260px; margin: 0 auto; border-radius: var(--r); }
-.first-families h3 { font-size: 1.45rem; }
-.first-families p { color: var(--muted); margin: 8px 0 14px; }
 
 /* ---------- Privacy promises ---------- */
 .promise { list-style: none; margin: 20px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
@@ -400,7 +386,6 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.1; ma
 .contact-list a { color: var(--navy); }
 .ci { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: 50%; background: var(--navy); }
 .ci svg { width: 18px; fill: none; stroke: var(--cream); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-.contact-art { order: -1; width: 100%; max-width: 280px; justify-self: center; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r-lg); border: 5px solid #fff; box-shadow: var(--shadow); }
 
 .socials { display: flex; justify-content: center; gap: 10px; margin: 0 0 14px; }
 .socials:empty { display: none; }
@@ -430,17 +415,9 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.1; ma
   .chip-face { left: 2%; }
   .chip-az { left: 6%; }
   .chip-plate { right: 2%; }
-  .offer { justify-items: start; }
-  .first-families { grid-template-columns: 240px 1fr; text-align: left; }
-  .contact-card { padding: 36px 40px; }
-  .contact-art { order: 0; width: 300px; justify-self: end; }
-  .contact-card { grid-template-columns: 1fr auto; align-items: center; }
   .promise { grid-template-columns: repeat(4, 1fr); }
-  .review { flex-basis: 300px; }
   .strip { justify-content: center; margin: 0; padding: 4px 0 14px; overflow: visible; }
   .strip figure { flex: 1 1 0; max-width: 170px; }
-  .steps { grid-template-columns: repeat(3, 1fr); }
-  .steps li { flex-direction: column; }
   .how { max-width: 1000px; }
   .sticky-cta { display: none; }
   .footer { padding-bottom: 40px; }
@@ -457,3 +434,92 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.1; ma
 .sample-tag { position: absolute; top: 12px; right: 12px; padding: 3px 8px; border-radius: 999px; background: var(--cream-2); color: var(--muted); font-size: .7rem; font-weight: 800; letter-spacing: .02em; }
 .love-title { margin: 28px 0 0; text-align: center; font-size: 1.35rem; }
 .review figcaption small { display: block; }
+
+/* ---------- Launch countdown (in the price section) ---------- */
+.offer { display: grid; justify-items: center; gap: 8px; margin: 0 auto 22px; }
+.offer-label { margin: 0; font-weight: 800; font-size: .85rem; color: var(--red); text-transform: uppercase; letter-spacing: .06em; }
+.countdown { display: flex; gap: 8px; }
+.countdown span { display: grid; justify-items: center; min-width: 58px; padding: 8px 6px 6px; border-radius: 14px; background: var(--navy); color: var(--cream); }
+.countdown b { font: 700 1.5rem/1 var(--display); font-variant-numeric: tabular-nums; }
+.countdown small { margin-top: 3px; font-size: .68rem; font-weight: 800; opacity: .75; text-transform: uppercase; letter-spacing: .04em; }
+.offer-end { margin: 0; font-size: .8rem; color: var(--muted); font-weight: 700; }
+
+/* ---------- Order art (desktop only) ---------- */
+.order-art { display: none; }
+
+/* ---------- Contact ---------- */
+.contact-card { display: grid; grid-template-columns: 1fr 112px; grid-template-areas: "head art" "tiles tiles"; gap: 16px 14px; align-items: center; }
+.contact-head { grid-area: head; }
+.contact-head h2 { margin: 0; text-align: left; font-size: clamp(1.7rem, 7vw, 2.4rem); }
+.contact-head .contact-sub { margin: 6px 0 0; }
+.contact-art { grid-area: art; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 22px; border: 4px solid #fff; box-shadow: var(--shadow); transform: rotate(3deg); }
+.contact-tiles { grid-area: tiles; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ct { display: flex; align-items: center; gap: 10px; height: 100%; padding: 12px; border-radius: 16px; background: #fff; color: var(--navy); text-decoration: none; box-shadow: 0 2px 8px rgba(30,42,74,.06); transition: transform .15s; }
+a.ct:hover { transform: translateY(-2px); }
+.ct-ic { display: grid; place-items: center; width: 38px; height: 38px; flex: none; border-radius: 12px; color: #fff; }
+.ct-ic svg { width: 21px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.ct-email { background: var(--red); }
+.ct-whatsapp { background: #25D366; }
+.ct-instagram { background: linear-gradient(45deg, #F9A23B, #E1306C 50%, #8C3BD9); }
+.ct-youtube { background: #FF0000; }
+.ct-txt { display: grid; min-width: 0; line-height: 1.2; }
+.ct-txt b { font: 600 .98rem var(--display); }
+.ct-txt small { color: var(--muted); font-weight: 700; font-size: .78rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ct-off .ct-txt small { font-style: italic; }
+
+@media (max-width: 959px) {
+  .contact-card { padding: 22px 14px; }
+  .contact-head { padding-left: 6px; }
+  .contact-tiles { gap: 8px; }
+  .ct { gap: 8px; padding: 10px 8px; }
+  .ct-ic { width: 34px; height: 34px; border-radius: 10px; }
+  .ct-ic svg { width: 19px; }
+  .ct-txt b { font-size: .92rem; }
+}
+
+/* ---------- Desktop: use the width, cut the scroll ---------- */
+@media (min-width: 960px) {
+  .section { max-width: 1120px; padding: 56px 32px; }
+  .section h2 { font-size: 2.4rem; }
+
+  /* Ride: pictures in a row, ticks as chips */
+  .ride .ticks { max-width: 1000px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 14px; }
+  .ride .ticks li { padding: 10px 16px 10px 40px; border-radius: 999px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); font-weight: 700; font-size: .95rem; }
+  .ride .ticks li::before { left: 12px; top: 50%; transform: translateY(-50%); }
+
+  /* Price: text + countdown left, card right */
+  .pricing { display: grid; grid-template-columns: 1fr 420px; grid-template-areas: "copy card" "pay card"; column-gap: 64px; align-items: center; max-width: 1000px; }
+  .pricing-copy { grid-area: copy; align-self: end; }
+  .pricing .price-card { grid-area: card; margin: 0; width: 100%; }
+  .pricing .pay-methods { grid-area: pay; align-self: start; margin-top: 18px; text-align: left; }
+  .pricing .pm-list { justify-content: flex-start; }
+  .pricing h2, .pricing .section-sub { text-align: left; }
+  .pricing .section-sub { margin-bottom: 26px; }
+  .offer { justify-items: start; margin: 0; }
+  .countdown span { min-width: 72px; padding: 12px 8px 8px; border-radius: 16px; }
+  .countdown b { font-size: 2rem; }
+
+  /* Order: heading + picture left, form right */
+  .order { display: grid; grid-template-columns: 1fr 520px; grid-template-areas: "head bar" "head form"; column-gap: 56px; align-items: start; max-width: 1080px; }
+  .order-head { grid-area: head; position: sticky; top: 90px; }
+  .order-head h2, .order-head .section-sub { text-align: left; }
+  .order-art { display: block; width: 100%; margin-top: 8px; border-radius: var(--r-lg); box-shadow: var(--shadow); }
+  .order .progress { grid-area: bar; }
+  .order form { grid-area: form; }
+
+  /* Reviews: cards in a grid, no sideways scroll */
+  .review-list { flex-wrap: wrap; justify-content: center; overflow: visible; margin: 22px 0 0; padding: 0; gap: 16px; }
+  .review { flex: 0 0 calc((100% - 32px) / 3); max-width: none; }
+
+  /* FAQ: title left, questions right */
+  .faq { display: grid; grid-template-columns: 300px 1fr; column-gap: 56px; align-items: start; max-width: 1080px; }
+  .faq-head { grid-row: 1 / span 20; position: sticky; top: 90px; }
+  .faq-head h2, .faq-head .section-sub { text-align: left; }
+  .faq details { grid-column: 2; }
+
+  /* Contact: words + tiles left, picture right */
+  .contact-card { grid-template-columns: 1fr 300px; grid-template-areas: "head art" "tiles art"; gap: 22px 48px; padding: 40px 48px; }
+  .contact-head { align-self: end; }
+  .contact-tiles { align-self: start; }
+  .contact-art { transform: rotate(2deg); }
+}

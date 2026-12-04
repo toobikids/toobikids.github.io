@@ -32,15 +32,12 @@
     "Your little one's face behind the wheel",
     "Their name on the plate and in the story",
     "Fun English narration",
-    "Sent straight to your WhatsApp + email",
+    "Sent straight to your WhatsApp or email",
   ];
 
   /* ---------- Prices everywhere ---------- */
   function renderPrices() {
     const mk = m();
-    $("#nowPrice").textContent = fmt(mk, price());
-    $("#wasPrice").textContent = fmt(mk, mk.was);
-    $("#wasPrice").hidden = !offerLive();
     $("#payBtn").textContent = "Pay " + fmt(mk, price());
     $("#providerName").textContent = mk.provider === "razorpay" ? "Razorpay" : "Stripe";
     const pills = (mk.methods || []).map(k => PAY_ICONS[k]).join("");
@@ -60,7 +57,7 @@
   function setupCountdown() {
     const box = $("#countdown");
     const units = { d: $('[data-u="d"]', box), h: $('[data-u="h"]', box), m: $('[data-u="m"]', box), s: $('[data-u="s"]', box) };
-    $("#offerEnd").textContent = "Launch offer ends " + offerEnd().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+    $("#offerEnd").textContent = "Offer price till " + offerEnd().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
     const tick = () => {
       const left = offerEnd().getTime() - Date.now();
       if (left <= 0) {
@@ -288,22 +285,31 @@
     watch.forEach(el => io.observe(el));
   }
 
-  function setupContact() {
-    if (C.CONTACT_EMAIL) $("#contactEmail").innerHTML = `<a href="mailto:${esc(C.CONTACT_EMAIL)}">${esc(C.CONTACT_EMAIL)}</a>`;
-    if (C.WHATSAPP_NUMBER) $("#contactPhone").innerHTML = `<a href="https://wa.me/${esc(C.WHATSAPP_NUMBER)}">+${esc(C.WHATSAPP_NUMBER)} (WhatsApp)</a>`;
-    if (C.CONTACT_HOURS) $("#contactHours").textContent = C.CONTACT_HOURS;
-    if (C.CONTACT_PLACE) $("#contactPlace").textContent = C.CONTACT_PLACE;
+  const SOCIAL_ICONS = {
+    email: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>',
+    whatsapp: '<svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9c0 3 3 6 6 6l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/></svg>',
+    instagram: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
+    youtube: '<svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>',
+  };
 
-    const icons = {
-      instagram: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
-      whatsapp: '<svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z"/><path d="M9 9c0 3 3 6 6 6l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/></svg>',
-      email: '<svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg>',
-    };
-    const links = [];
-    if (C.INSTAGRAM) links.push(["instagram", `https://instagram.com/${encodeURIComponent(C.INSTAGRAM)}`, "Instagram"]);
-    if (C.WHATSAPP_NUMBER) links.push(["whatsapp", `https://wa.me/${encodeURIComponent(C.WHATSAPP_NUMBER)}`, "WhatsApp"]);
-    if (C.CONTACT_EMAIL) links.push(["email", `mailto:${C.CONTACT_EMAIL}`, "Email"]);
-    $("#socials").innerHTML = links.map(([k, href, label]) => `<a href="${esc(href)}" aria-label="${label}">${icons[k]}</a>`).join("");
+  function socialLinks() {
+    const yt = C.YOUTUBE || "";
+    return [
+      ["email", "Email", C.CONTACT_EMAIL, C.CONTACT_EMAIL && `mailto:${C.CONTACT_EMAIL}`],
+      ["whatsapp", "WhatsApp", C.WHATSAPP_NUMBER && "+" + C.WHATSAPP_NUMBER, C.WHATSAPP_NUMBER && `https://wa.me/${encodeURIComponent(C.WHATSAPP_NUMBER)}`],
+      ["instagram", "Instagram", C.INSTAGRAM && "@" + C.INSTAGRAM, C.INSTAGRAM && `https://instagram.com/${encodeURIComponent(C.INSTAGRAM)}`],
+      ["youtube", "YouTube", yt && (/^https?:/.test(yt) ? "Watch our videos" : "@" + yt.replace(/^@/, "")), yt && (/^https?:/.test(yt) ? yt : `https://youtube.com/@${encodeURIComponent(yt.replace(/^@/, ""))}`)],
+    ];
+  }
+
+  function setupContact() {
+    const links = socialLinks();
+    $("#contactTiles").innerHTML = links.map(([k, label, value, href]) => {
+      const inner = `<span class="ct-ic ct-${k}" aria-hidden="true">${SOCIAL_ICONS[k]}</span><span class="ct-txt"><b>${label}</b><small>${value ? esc(value) : "Coming soon"}</small></span>`;
+      return `<li>${href ? `<a class="ct" href="${esc(href)}" target="_blank" rel="noopener">${inner}</a>` : `<span class="ct ct-off">${inner}</span>`}</li>`;
+    }).join("");
+    $("#socials").innerHTML = links.filter(l => l[3]).map(([k, label, , href]) =>
+      `<a href="${esc(href)}" aria-label="${label}" target="_blank" rel="noopener">${SOCIAL_ICONS[k]}</a>`).join("");
   }
 
   /* ---------- Reviews (from the admin panel). "sample" ones carry a visible Sample tag. ---------- */

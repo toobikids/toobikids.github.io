@@ -10,9 +10,8 @@ window.SITE_CONFIG = {
   // Owner's WhatsApp for questions, digits only with country code, e.g. "919876543210".
   WHATSAPP_NUMBER: "",
   CONTACT_EMAIL: "",
-  CONTACT_HOURS: "Mon – Sat · 10 AM – 7 PM",
-  CONTACT_PLACE: "Kerala, India · delivering worldwide",
   INSTAGRAM: "", // handle without @, e.g. "toobikids"
+  YOUTUBE: "", // channel handle without @, or full link
 
   // Real parent reviews only (with their permission). While this is empty,
   // the site shows "Be one of our first families" instead.

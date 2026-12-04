@@ -78,11 +78,6 @@ window.contentReady = (async () => {
     if (icons.length) $("#reviews .love").innerHTML = rv.love.map((l, i) =>
       `<li>${icons[i % icons.length]}<b>${esc(l.title)}</b><small>${esc(l.text)}</small></li>`).join("");
   }
-  const ff = rv.first_families || {};
-  if (ff.show === false) $("#firstFamilies").hidden = true;
-  src("#firstFamilies img", ff.image);
-  text("#firstFamilies h3", ff.title);
-  text("#firstFamilies p", ff.text);
 
   /* ---------- Privacy ---------- */
   const pv = S.privacy || {};
@@ -111,8 +106,7 @@ window.contentReady = (async () => {
   if (has(ct.email)) C.CONTACT_EMAIL = ct.email.trim();
   if (has(ct.whatsapp)) C.WHATSAPP_NUMBER = String(ct.whatsapp).replace(/\D/g, "");
   if (has(ct.instagram)) C.INSTAGRAM = ct.instagram.replace(/^@/, "").trim();
-  if (has(ct.hours)) C.CONTACT_HOURS = ct.hours;
-  if (has(ct.place)) C.CONTACT_PLACE = ct.place;
+  if (has(ct.youtube)) C.YOUTUBE = ct.youtube.trim();
 
   /* ---------- Footer ---------- */
   const ft = S.footer || {};

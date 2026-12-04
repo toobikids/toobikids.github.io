@@ -1,13 +1,37 @@
 {
   "layout": [
-    { "section": "how", "show": true },
-    { "section": "ride", "show": true },
-    { "section": "pricing", "show": true },
-    { "section": "order", "show": true },
-    { "section": "reviews", "show": true },
-    { "section": "privacy", "show": true },
-    { "section": "faq", "show": true },
-    { "section": "contact", "show": true }
+    {
+      "section": "how",
+      "show": true
+    },
+    {
+      "section": "ride",
+      "show": true
+    },
+    {
+      "section": "pricing",
+      "show": true
+    },
+    {
+      "section": "order",
+      "show": true
+    },
+    {
+      "section": "reviews",
+      "show": true
+    },
+    {
+      "section": "privacy",
+      "show": true
+    },
+    {
+      "section": "faq",
+      "show": true
+    },
+    {
+      "section": "contact",
+      "show": true
+    }
   ],
   "hero": {
     "eyebrow": "A to Z Ride",
@@ -19,25 +43,56 @@
     "face_image": "assets/kid-face.jpg",
     "chip_title": "Their sweet face",
     "chip_sub": "behind the wheel",
-    "plate_names": ["AYAAN", "ZARA", "AARAV", "MEERA", "NOAH", "IVAN", "DIYA"],
+    "plate_names": [
+      "AYAAN",
+      "ZARA",
+      "AARAV",
+      "MEERA",
+      "NOAH",
+      "IVAN",
+      "DIYA"
+    ],
     "button_title": "Add your little one's photo",
     "button_sub": "Takes 1 minute · pay at the end"
   },
   "how": {
     "title": "How it works",
     "subtitle": "Four little steps to a big smile",
-    "steps": ["Enter your child's name", "Upload their photo", "We create their A to Z ride", "Get the video on WhatsApp & email"]
+    "steps": [
+      "Enter your child's name",
+      "Upload their photo",
+      "We create their A to Z ride",
+      "Get the video on WhatsApp or email"
+    ]
   },
   "ride": {
     "title": "A to Z, one big ride",
     "subtitle": "26 letters come alive along the road. Swipe to peek →",
     "scenes": [
-      { "image": "assets/ride_a.jpg", "caption": "A is for Apple" },
-      { "image": "assets/ride_b.jpg", "caption": "B is for Ball" },
-      { "image": "assets/ride_beach.jpg", "caption": "Your little driver" },
-      { "image": "assets/ride_s.jpg", "caption": "S is for Sun" },
-      { "image": "assets/ride_x.jpg", "caption": "X is for Xylophone" },
-      { "image": "assets/ride_finish.jpg", "caption": "The big finish!" }
+      {
+        "image": "assets/ride_a.jpg",
+        "caption": "A is for Apple"
+      },
+      {
+        "image": "assets/ride_b.jpg",
+        "caption": "B is for Ball"
+      },
+      {
+        "image": "assets/ride_beach.jpg",
+        "caption": "Your little driver"
+      },
+      {
+        "image": "assets/ride_s.jpg",
+        "caption": "S is for Sun"
+      },
+      {
+        "image": "assets/ride_x.jpg",
+        "caption": "X is for Xylophone"
+      },
+      {
+        "image": "assets/ride_finish.jpg",
+        "caption": "The big finish!"
+      }
     ],
     "points": [
       "All 26 letters, each with a fun word to learn",
@@ -60,7 +115,7 @@
       "Your little one's face behind the wheel",
       "Their name on the plate and in the story",
       "Fun English narration",
-      "Sent straight to your WhatsApp + email"
+      "Sent straight to your WhatsApp or email"
     ]
   },
   "order": {
@@ -70,53 +125,122 @@
   "reviews": {
     "title": "What parents say",
     "items": [
-      { "name": "Anjali", "place": "Kochi", "stars": 5, "text": "My daughter squealed when she saw her name on the car! Super quick, and the whole thing felt safe and easy.", "photo": "", "sample": true },
-      { "name": "Rahul", "place": "Dubai", "stars": 5, "text": "Such a lovely gift. Ordering took two minutes and our son has watched it every single day since.", "photo": "", "sample": true },
-      { "name": "Sneha", "place": "Bengaluru", "stars": 5, "text": "Beautiful quality and really fast delivery. The grandparents loved it even more than he did!", "photo": "", "sample": true }
+      {
+        "name": "Anjali",
+        "place": "Kochi",
+        "stars": 5,
+        "text": "My daughter squealed when she saw her name on the car! Super quick, and the whole thing felt safe and easy.",
+        "photo": "",
+        "sample": true
+      },
+      {
+        "name": "Rahul",
+        "place": "Dubai",
+        "stars": 5,
+        "text": "Such a lovely gift. Ordering took two minutes and our son has watched it every single day since.",
+        "photo": "",
+        "sample": true
+      },
+      {
+        "name": "Sneha",
+        "place": "Bengaluru",
+        "stars": 5,
+        "text": "Beautiful quality and really fast delivery. The grandparents loved it even more than he did!",
+        "photo": "",
+        "sample": true
+      },
+      {
+        "name": "Fathima",
+        "place": "Kozhikode",
+        "stars": 5,
+        "text": "So easy to order on my phone. The video was ready fast and my son keeps shouting his name at the screen!",
+        "photo": "",
+        "sample": true
+      },
+      {
+        "name": "Priya",
+        "place": "London",
+        "stars": 5,
+        "text": "A perfect birthday surprise. Safe, simple, and the quality looks like a real cartoon movie.",
+        "photo": "",
+        "sample": true
+      }
     ],
     "love_title": "Why parents love Toobi",
     "love": [
-      { "title": "Safe & private", "text": "Your photo is used only for your video, then deleted." },
-      { "title": "Straight to your phone", "text": "Delivered on WhatsApp and email, ready to share." },
-      { "title": "Made just for them", "text": "Their face, their name, their very own ride." }
-    ],
-    "first_families": {
-      "show": false,
-      "image": "assets/celebrate.jpg",
-      "title": "Be one of our first families!",
-      "text": "We've just launched. Order at the launch price and send us your little one's reaction. We'd love to share the happy moments here (only with your permission)."
-    }
+      {
+        "title": "Safe & private",
+        "text": "Your photo is used only for your video, then deleted."
+      },
+      {
+        "title": "Straight to your phone",
+        "text": "Delivered on WhatsApp or email, ready to share."
+      },
+      {
+        "title": "Made just for them",
+        "text": "Their face, their name, their very own ride."
+      }
+    ]
   },
   "privacy": {
     "title": "Your little one's photo is safe with us",
     "items": [
-      { "title": "Kept private", "text": "Used only to make your video" },
-      { "title": "Deleted after delivery", "text": "Within 7 days, or sooner if you ask" },
-      { "title": "Sent to you", "text": "On WhatsApp & email" },
-      { "title": "Never shared", "text": "No ads, no selling, ever" }
+      {
+        "title": "Kept private",
+        "text": "Used only to make your video"
+      },
+      {
+        "title": "Deleted after delivery",
+        "text": "Within 7 days, or sooner if you ask"
+      },
+      {
+        "title": "Sent to you",
+        "text": "On WhatsApp or email"
+      },
+      {
+        "title": "Never shared",
+        "text": "No ads, no selling, ever"
+      }
     ],
     "note": "Only a parent or legal guardian can place an order."
   },
   "faq": {
     "title": "Questions",
     "items": [
-      { "question": "When will I get my video?", "answer": "We start on it as soon as you order, and send it to your WhatsApp and email the moment it's ready. Keep an eye out!" },
-      { "question": "What kind of photo works best?", "answer": "A clear, bright photo of your little one's face looking at the camera, with no sunglasses, hats over the eyes or beauty filters. Just one child in the photo." },
-      { "question": "What age is it for?", "answer": "It's made for ages 1 to 7, when little ones are learning their letters, but kids of any age love seeing themselves as the star." },
-      { "question": "What if it doesn't look like my child?", "answer": "Just message us. We'll remake it once with a new photo for free, or give your money back." },
-      { "question": "How do I receive it?", "answer": "We send a download link to your WhatsApp and email. The link works for 30 days, so save the video to your phone." },
-      { "question": "Can I order for twins or siblings?", "answer": "Each video stars one child. Place one order per child, or message us on WhatsApp for a sibling discount." }
+      {
+        "question": "When will I get my video?",
+        "answer": "We start on it as soon as you order, and send it to your WhatsApp or email the moment it's ready. Keep an eye out!"
+      },
+      {
+        "question": "What kind of photo works best?",
+        "answer": "A clear, bright photo of your little one's face looking at the camera, with no sunglasses, hats over the eyes or beauty filters. Just one child in the photo."
+      },
+      {
+        "question": "What age is it for?",
+        "answer": "It's made for ages 1 to 7, when little ones are learning their letters, but kids of any age love seeing themselves as the star."
+      },
+      {
+        "question": "What if it doesn't look like my child?",
+        "answer": "Just message us. We'll remake it once with a new photo for free, or give your money back."
+      },
+      {
+        "question": "How do I receive it?",
+        "answer": "We send a download link to your WhatsApp or email. The link works for 30 days, so save the video to your phone."
+      },
+      {
+        "question": "Can I order for twins or siblings?",
+        "answer": "Each video stars one child. Place one order per child, or message us on WhatsApp for a sibling discount."
+      }
     ]
   },
   "contact": {
     "title": "Get in touch",
-    "subtitle": "We're here to help!",
+    "subtitle": "We're here to help, any time!",
     "email": "",
     "whatsapp": "",
     "instagram": "",
-    "hours": "Mon – Sat · 10 AM – 7 PM",
-    "place": "Kerala, India · delivering worldwide",
-    "image": "assets/contact.jpg"
+    "image": "assets/contact.jpg",
+    "youtube": ""
   },
   "footer": {
     "tagline": "Little hero. Big adventure.",

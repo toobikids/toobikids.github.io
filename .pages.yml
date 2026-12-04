@@ -128,14 +128,6 @@ content:
             fields:
               - { name: title, type: string }
               - { name: text, type: string }
-          - name: first_families
-            label: '"First families" card'
-            type: object
-            fields:
-              - { name: show, label: Show this card, type: boolean }
-              - { name: image, type: image }
-              - { name: title, type: string }
-              - { name: text, type: text }
 
       - name: privacy
         label: Photo safety
@@ -175,8 +167,7 @@ content:
           - { name: email, type: string }
           - { name: whatsapp, label: WhatsApp number with country code, type: string, description: 'e.g. 919876543210' }
           - { name: instagram, label: Instagram handle, type: string }
-          - { name: hours, type: string }
-          - { name: place, type: string }
+          - { name: youtube, label: YouTube channel (handle or link), type: string }
           - { name: image, type: image }
 
       - name: footer
