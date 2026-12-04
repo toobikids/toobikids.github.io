@@ -35,16 +35,17 @@
     $("#marketSelect").value = state.market;
 
     $("#priceCard").innerHTML = `
-      ${offerLive() ? '<span class="ribbon">🎉 Launch offer</span>' : ""}
+      ${offerLive() ? '<span class="ribbon">Launch offer</span>' : ""}
+      <p class="price-name">[Name]'s A to Z Ride</p>
       <div><span class="big">${fmt(mk, price())}</span>${offerLive() ? `<s>${fmt(mk, mk.was)}</s>` : ""}</div>
       <ul>
-        <li>3-minute A to Z cartoon video</li>
+        <li>3-minute animated A to Z video</li>
         <li>Your child's face and name on the car</li>
         <li>${mk.note}</li>
         <li>Checked by a real person</li>
         <li>WhatsApp + email delivery, usually ~1 hour</li>
       </ul>
-      <a class="btn btn-block" href="#order">Make my child's video</a>`;
+      <a class="btn btn-block" href="#order">Make my video</a>`;
   }
 
   function setupMarkets() {
@@ -86,6 +87,7 @@
   /* ---------- Video sound ---------- */
   function setupVideo() {
     const v = $("#demoVideo"), b = $("#soundBtn");
+    if (!v || !b) return;
     b.addEventListener("click", () => {
       v.muted = !v.muted;
       if (!v.muted) { v.currentTime = 0; v.play(); }
