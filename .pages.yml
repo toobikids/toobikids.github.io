@@ -29,6 +29,7 @@ content:
                 - { value: reviews, label: Reviews }
                 - { value: privacy, label: Photo safety }
                 - { value: faq, label: Questions }
+                - { value: guidelines, label: Guidelines }
                 - { value: contact, label: Get in touch }
           - name: show
             label: Show on website
@@ -100,6 +101,9 @@ content:
         fields:
           - { name: title, type: string }
           - { name: subtitle, type: string }
+          - { name: photo_note, label: Photo instruction, type: text, description: 'Put **two stars** around words to make them bold.' }
+          - { name: photo_good, label: Good photo tips (green), type: string, list: true }
+          - { name: photo_bad, label: Photos to avoid (red), type: string, list: true }
 
       - name: reviews
         label: Reviews
@@ -157,6 +161,24 @@ content:
             fields:
               - { name: question, type: string }
               - { name: answer, type: text }
+
+      - name: guidelines
+        label: Guidelines
+        type: object
+        fields:
+          - { name: title, type: string }
+          - { name: subtitle, type: string }
+          - name: items
+            label: Rules
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{index}. {title}'
+            fields:
+              - { name: icon, label: Emoji icon, type: string }
+              - { name: title, type: string }
+              - { name: text, type: text }
 
       - name: contact
         label: Get in touch

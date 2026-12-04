@@ -523,3 +523,48 @@ a.ct:hover { transform: translateY(-2px); }
   .contact-tiles { align-self: start; }
   .contact-art { transform: rotate(2deg); }
 }
+
+/* ---------- Hero line ---------- */
+.hero .lead { color: var(--navy); font: 600 1.15rem/1.45 var(--display); max-width: 30ch; }
+.hero .lead b { color: var(--red); font-weight: 700; }
+.lead-emoji { font-size: 1.1em; }
+
+/* ---------- Photo guidance ---------- */
+.photo-guide { margin: 14px 0 10px; }
+.pg-note { margin: 0 0 10px; padding: 10px 12px; border-radius: 14px; background: #FFF3CD; color: var(--navy); font-size: .92rem; font-weight: 600; line-height: 1.4; }
+.pg-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pg-cols ul { list-style: none; margin: 0; padding: 10px; border-radius: 14px; display: grid; gap: 6px; font-size: .84rem; font-weight: 700; line-height: 1.25; }
+.pg-good { background: #E3F7EC; }
+.pg-bad { background: #FDE6E4; }
+.pg-cols li { display: flex; gap: 6px; }
+.pg-good li::before { content: "✓"; color: var(--green); font-weight: 900; }
+.pg-bad li::before { content: "✕"; color: var(--red); font-weight: 900; }
+
+/* ---------- Contact v3: one column of small links, big picture on the right ---------- */
+.contact-card { grid-template-columns: 1fr 46%; grid-template-areas: "head art" "tiles art"; gap: 14px 16px; align-items: start; }
+.contact-head { align-self: end; }
+.contact-tiles { grid-template-columns: 1fr; gap: 8px; align-self: start; }
+.ct { padding: 8px 10px; border-radius: 14px; gap: 10px; }
+.ct-ic { width: 32px; height: 32px; border-radius: 10px; }
+.ct-ic svg { width: 18px; }
+.ct-txt b { font-size: .9rem; }
+.ct-txt small { font-size: .74rem; }
+.contact-art { align-self: stretch; height: 100%; max-height: 420px; aspect-ratio: auto; transform: rotate(2deg); }
+@media (max-width: 959px) {
+  .contact-card { padding: 20px 14px; }
+  .contact-head h2 { font-size: 1.6rem; }
+  .ct { padding: 7px 8px; }
+}
+@media (min-width: 960px) {
+  .contact-card { grid-template-columns: 1fr 400px; gap: 18px 56px; padding: 44px 56px; max-width: 980px; margin: 0 auto; }
+  .contact-tiles { max-width: 340px; }
+  .contact-art { max-height: none; }
+}
+
+/* ---------- Guidelines ---------- */
+.gl-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.gl-list li { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: var(--r); background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
+.gl-ic { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 12px; background: var(--cream-2); font-size: 1.25rem; }
+.gl-list b { display: block; font: 600 1rem var(--display); }
+.gl-list small { display: block; margin-top: 2px; color: var(--muted); font-size: .88rem; font-weight: 600; line-height: 1.4; }
+@media (min-width: 960px) { .gl-list { grid-template-columns: 1fr 1fr; gap: 14px; max-width: 1000px; margin: 0 auto; } }

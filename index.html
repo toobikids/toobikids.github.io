@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=13">
+  <link rel="stylesheet" href="styles.css?v=14">
 </head>
 <body>
 
@@ -29,7 +29,7 @@
     <div class="hero-copy">
       <p class="eyebrow"><span class="dot" aria-hidden="true"></span><span class="eyebrow-text">A to Z Ride</span></p>
       <h1>Your little one is <span class="hl">the star!</span></h1>
-      <p class="lead">Watch them zoom from A to Z in their very own red car, with <b>their name</b> on the number plate!</p>
+      <p class="lead"><span class="lead-emoji" aria-hidden="true">🌟</span> Make your little one <b>the star</b> of their own <b>alphabet video</b> <span class="lead-emoji" aria-hidden="true">🚗🔤</span></p>
     </div>
 
     <div class="hero-media">
@@ -61,7 +61,7 @@
         </span>
         <span class="upload-text">
           <b>Add your little one's photo</b>
-          <small>Takes 1 minute · pay at the end</small>
+          <small>A clear face photo · pay at the end</small>
         </span>
         <span class="upload-arrow" aria-hidden="true">→</span>
       </button>
@@ -104,27 +104,6 @@
         <b>Get the video on WhatsApp or email</b>
       </li>
     </ol>
-  </section>
-
-  <!-- THE RIDE -->
-  <section class="section ride" id="ride">
-    <h2>A to Z, one big ride</h2>
-    <p class="section-sub">26 letters come alive along the road. Swipe to peek →</p>
-    <div class="strip" tabindex="0" aria-label="Scenes from the video">
-      <figure><img src="assets/ride_a.jpg" alt="A giant red letter A beside an apple tree" loading="lazy" width="360" height="640"><figcaption>A is for Apple</figcaption></figure>
-      <figure><img src="assets/ride_b.jpg" alt="A blue letter B with a beach ball" loading="lazy" width="360" height="640"><figcaption>B is for Ball</figcaption></figure>
-      <figure><img src="assets/ride_beach.jpg" alt="The child drives the red car along the beach" loading="lazy" width="360" height="640"><figcaption>Your little driver</figcaption></figure>
-      <figure><img src="assets/ride_s.jpg" alt="A yellow letter S under a smiling sun" loading="lazy" width="360" height="640"><figcaption>S is for Sun</figcaption></figure>
-      <figure><img src="assets/ride_x.jpg" alt="A red letter X with a xylophone" loading="lazy" width="360" height="640"><figcaption>X is for Xylophone</figcaption></figure>
-      <figure><img src="assets/ride_finish.jpg" alt="The child holds a gold trophy under a rainbow arch" loading="lazy" width="360" height="640"><figcaption>The big finish!</figcaption></figure>
-    </div>
-    <ul class="ticks">
-      <li>All 26 letters, each with a fun word to learn</li>
-      <li>Their own name on the shiny number plate</li>
-      <li>Their name said out loud in the story</li>
-      <li>Made for phones, perfect to share with grandparents</li>
-      <li>A gift they'll ask to watch again and again</li>
-    </ul>
   </section>
 
   <!-- PRICING -->
@@ -175,11 +154,21 @@
             <small>JPG or PNG, up to 15 MB</small>
           </span>
         </label>
-        <ul class="photo-tips">
-          <li>A happy face looking at the camera</li>
-          <li>Good light, no sunglasses or filters</li>
-          <li>Just one child in the photo</li>
-        </ul>
+        <div class="photo-guide" id="photoGuide">
+          <p class="pg-note">📸 Please use a <b>clear photo where your child's face is easy to see</b>. We turn this face into the cartoon star!</p>
+          <div class="pg-cols">
+            <ul class="pg-good">
+              <li>Face looking at the camera</li>
+              <li>Bright light, sharp photo</li>
+              <li>Only your child in it</li>
+            </ul>
+            <ul class="pg-bad">
+              <li>Back turned or side face</li>
+              <li>Blurry, dark or far away</li>
+              <li>Sunglasses, masks or filters</li>
+            </ul>
+          </div>
+        </div>
         <p class="err" data-for="photo"></p>
         <button class="btn btn-block" type="button" data-next>Next: details</button>
       </fieldset>
@@ -242,6 +231,27 @@
     </form>
   </section>
 
+  <!-- THE RIDE -->
+  <section class="section ride" id="ride">
+    <h2>A to Z, one big ride</h2>
+    <p class="section-sub">26 letters come alive along the road. Swipe to peek →</p>
+    <div class="strip" tabindex="0" aria-label="Scenes from the video">
+      <figure><img src="assets/ride_a.jpg" alt="A giant red letter A beside an apple tree" loading="lazy" width="360" height="640"><figcaption>A is for Apple</figcaption></figure>
+      <figure><img src="assets/ride_b.jpg" alt="A blue letter B with a beach ball" loading="lazy" width="360" height="640"><figcaption>B is for Ball</figcaption></figure>
+      <figure><img src="assets/ride_beach.jpg" alt="The child drives the red car along the beach" loading="lazy" width="360" height="640"><figcaption>Your little driver</figcaption></figure>
+      <figure><img src="assets/ride_s.jpg" alt="A yellow letter S under a smiling sun" loading="lazy" width="360" height="640"><figcaption>S is for Sun</figcaption></figure>
+      <figure><img src="assets/ride_x.jpg" alt="A red letter X with a xylophone" loading="lazy" width="360" height="640"><figcaption>X is for Xylophone</figcaption></figure>
+      <figure><img src="assets/ride_finish.jpg" alt="The child holds a gold trophy under a rainbow arch" loading="lazy" width="360" height="640"><figcaption>The big finish!</figcaption></figure>
+    </div>
+    <ul class="ticks">
+      <li>All 26 letters, each with a fun word to learn</li>
+      <li>Their own name on the shiny number plate</li>
+      <li>Their name said out loud in the story</li>
+      <li>Made for phones, perfect to share with grandparents</li>
+      <li>A gift they'll ask to watch again and again</li>
+    </ul>
+  </section>
+
   <!-- REVIEWS (edited in the admin panel) -->
   <section class="section reviews" id="reviews">
     <h2>What parents say</h2>
@@ -280,6 +290,22 @@
     <details><summary>Can I order for twins or siblings?</summary><p>Each video stars one child. Place one order per child, or message us on WhatsApp for a sibling discount.</p></details>
   </section>
 
+  <!-- GUIDELINES -->
+  <section class="section guidelines" id="guidelines">
+    <h2>Guidelines</h2>
+    <p class="section-sub">A few simple rules so every video comes out perfect</p>
+    <ul class="gl-list">
+      <li><span class="gl-ic" aria-hidden="true">📸</span><span><b>Photo</b><small>Use a clear, recent photo of one child with the face fully visible. Photos with the back turned, side faces, masks, sunglasses or heavy filters can't be used.</small></span></li>
+      <li><span class="gl-ic" aria-hidden="true">👨‍👩‍👧</span><span><b>Who can order</b><small>Only a parent or legal guardian can order and upload a child's photo.</small></span></li>
+      <li><span class="gl-ic" aria-hidden="true">🔤</span><span><b>Name on the plate</b><small>Up to 12 letters, English alphabet only. Please double-check the spelling before you pay.</small></span></li>
+      <li><span class="gl-ic" aria-hidden="true">🎬</span><span><b>One child per video</b><small>Each video stars one child. For siblings, please place one order per child.</small></span></li>
+      <li><span class="gl-ic" aria-hidden="true">🔁</span><span><b>Remakes</b><small>If the cartoon doesn't look like your child, message us with your order number and we'll remake it once for free.</small></span></li>
+      <li><span class="gl-ic" aria-hidden="true">🔒</span><span><b>Your photo</b><small>Used only to make your video and deleted within 7 days after delivery. Never shared or used for ads.</small></span></li>
+      <li><span class="gl-ic" aria-hidden="true">📲</span><span><b>Delivery</b><small>We send your video on WhatsApp or email using the order number, so keep your number correct and reachable.</small></span></li>
+      <li><span class="gl-ic" aria-hidden="true">🚫</span><span><b>What we can't make</b><small>We can't add famous cartoon characters, brand logos or other people's artwork to the video.</small></span></li>
+    </ul>
+  </section>
+
   <!-- CONTACT -->
   <section class="section contact" id="contact">
     <div class="contact-card">
@@ -303,7 +329,7 @@
 <a class="sticky-cta" id="stickyCta" href="#order">Make my little star's video ✨</a>
 
 <script src="config.js?v=9"></script>
-<script src="content.js?v=2"></script>
-<script src="app.js?v=9"></script>
+<script src="content.js?v=3"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>

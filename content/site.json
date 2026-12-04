@@ -5,15 +5,15 @@
       "show": true
     },
     {
-      "section": "ride",
-      "show": true
-    },
-    {
       "section": "pricing",
       "show": true
     },
     {
       "section": "order",
+      "show": true
+    },
+    {
+      "section": "ride",
       "show": true
     },
     {
@@ -29,6 +29,10 @@
       "show": true
     },
     {
+      "section": "guidelines",
+      "show": true
+    },
+    {
       "section": "contact",
       "show": true
     }
@@ -37,7 +41,7 @@
     "eyebrow": "A to Z Ride",
     "title": "Your little one is",
     "highlight": "the star!",
-    "lead": "Watch them zoom from A to Z in their very own red car, with **their name** on the number plate!",
+    "lead": "🌟 Make your little one **the star** of their own **alphabet video** 🚗🔤",
     "video": "assets/demo-vertical.mp4",
     "poster": "assets/poster-vertical.jpg",
     "face_image": "assets/kid-face.jpg",
@@ -53,7 +57,7 @@
       "DIYA"
     ],
     "button_title": "Add your little one's photo",
-    "button_sub": "Takes 1 minute · pay at the end"
+    "button_sub": "A clear face photo · pay at the end"
   },
   "how": {
     "title": "How it works",
@@ -120,7 +124,18 @@
   },
   "order": {
     "title": "Make my video",
-    "subtitle": "Three quick steps. Payment comes last."
+    "subtitle": "Three quick steps. Payment comes last.",
+    "photo_note": "📸 Please use a **clear photo where your child's face is easy to see**. We turn this face into the cartoon star!",
+    "photo_good": [
+      "Face looking at the camera",
+      "Bright light, sharp photo",
+      "Only your child in it"
+    ],
+    "photo_bad": [
+      "Back turned or side face",
+      "Blurry, dark or far away",
+      "Sunglasses, masks or filters"
+    ]
   },
   "reviews": {
     "title": "What parents say",
@@ -245,5 +260,51 @@
   "footer": {
     "tagline": "Little hero. Big adventure.",
     "sticky_button": "Make my little star's video ✨"
+  },
+  "guidelines": {
+    "title": "Guidelines",
+    "subtitle": "A few simple rules so every video comes out perfect",
+    "items": [
+      {
+        "icon": "📸",
+        "title": "Photo",
+        "text": "Use a clear, recent photo of one child with the face fully visible. Photos with the back turned, side faces, masks, sunglasses or heavy filters can't be used."
+      },
+      {
+        "icon": "👨‍👩‍👧",
+        "title": "Who can order",
+        "text": "Only a parent or legal guardian can order and upload a child's photo."
+      },
+      {
+        "icon": "🔤",
+        "title": "Name on the plate",
+        "text": "Up to 12 letters, English alphabet only. Please double-check the spelling before you pay."
+      },
+      {
+        "icon": "🎬",
+        "title": "One child per video",
+        "text": "Each video stars one child. For siblings, please place one order per child."
+      },
+      {
+        "icon": "🔁",
+        "title": "Remakes",
+        "text": "If the cartoon doesn't look like your child, message us with your order number and we'll remake it once for free."
+      },
+      {
+        "icon": "🔒",
+        "title": "Your photo",
+        "text": "Used only to make your video and deleted within 7 days after delivery. Never shared or used for ads."
+      },
+      {
+        "icon": "📲",
+        "title": "Delivery",
+        "text": "We send your video on WhatsApp or email using the order number, so keep your number correct and reachable."
+      },
+      {
+        "icon": "🚫",
+        "title": "What we can't make",
+        "text": "We can't add famous cartoon characters, brand logos or other people's artwork to the video."
+      }
+    ]
   }
 }

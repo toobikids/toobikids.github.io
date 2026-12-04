@@ -67,6 +67,10 @@ window.contentReady = (async () => {
   /* ---------- Order ---------- */
   text("#order h2", (S.order || {}).title);
   text("#order .section-sub", (S.order || {}).subtitle);
+  const od = S.order || {};
+  html(".pg-note", od.photo_note);
+  if (Array.isArray(od.photo_good)) $(".pg-good").innerHTML = od.photo_good.map(t => `<li>${esc(t)}</li>`).join("");
+  if (Array.isArray(od.photo_bad)) $(".pg-bad").innerHTML = od.photo_bad.map(t => `<li>${esc(t)}</li>`).join("");
 
   /* ---------- Reviews ---------- */
   const rv = S.reviews || {};
@@ -97,6 +101,13 @@ window.contentReady = (async () => {
     $("#faq").insertAdjacentHTML("beforeend", fq.items.map(q =>
       `<details><summary>${esc(q.question)}</summary><p>${md(q.answer)}</p></details>`).join(""));
   }
+
+  /* ---------- Guidelines ---------- */
+  const gl = S.guidelines || {};
+  text("#guidelines h2", gl.title);
+  text("#guidelines .section-sub", gl.subtitle);
+  if (Array.isArray(gl.items)) $("#guidelines .gl-list").innerHTML = gl.items.map(g =>
+    `<li><span class="gl-ic" aria-hidden="true">${esc(g.icon || "⭐")}</span><span><b>${esc(g.title)}</b><small>${md(g.text)}</small></span></li>`).join("");
 
   /* ---------- Contact (feeds app.js) ---------- */
   const ct = S.contact || {};
