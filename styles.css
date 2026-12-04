@@ -450,3 +450,10 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.1; ma
   html { scroll-behavior: auto; }
   * { transition: none !important; animation: none !important; }
 }
+
+/* ---------- Admin-driven bits ---------- */
+[hidden] { display: none !important; }
+.review { position: relative; }
+.sample-tag { position: absolute; top: 12px; right: 12px; padding: 3px 8px; border-radius: 999px; background: var(--cream-2); color: var(--muted); font-size: .7rem; font-weight: 800; letter-spacing: .02em; }
+.love-title { margin: 28px 0 0; text-align: center; font-size: 1.35rem; }
+.review figcaption small { display: block; }

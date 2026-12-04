@@ -4,8 +4,8 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
   const state = { market: guessMarket(), photo: null, step: 1 };
-  const offerEnd = new Date(C.OFFER_ENDS);
-  const offerLive = () => Date.now() < offerEnd.getTime();
+  const offerEnd = () => new Date(C.OFFER_ENDS);
+  const offerLive = () => Date.now() < offerEnd().getTime();
 
   // India time zone -> rupees, anywhere else -> US dollars. No manual switch.
   function guessMarket() {
@@ -27,6 +27,14 @@
     upi: `<span class="pm" title="UPI"><svg viewBox="0 0 60 24" role="img" aria-label="UPI"><text x="25" y="18" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="900" font-style="italic" fill="#5F6368">UPI</text><path d="M43 4l6 8-6 8z" fill="#F47920"/><path d="M48 4l6 8-6 8z" fill="#00965E"/></svg></span>`,
   };
 
+  const DEFAULT_FEATURES = [
+    "3-minute animated A to Z adventure",
+    "Your little one's face behind the wheel",
+    "Their name on the plate and in the story",
+    "Fun English narration",
+    "Sent straight to your WhatsApp + email",
+  ];
+
   /* ---------- Prices everywhere ---------- */
   function renderPrices() {
     const mk = m();
@@ -43,11 +51,7 @@
       <p class="price-name">A to Z Ride</p>
       <div><span class="big">${fmt(mk, price())}</span>${offerLive() ? `<s>${fmt(mk, mk.was)}</s>` : ""}</div>
       <ul>
-        <li>3-minute animated A to Z adventure</li>
-        <li>Your little one's face behind the wheel</li>
-        <li>Their name on the plate and in the story</li>
-        <li>Fun English narration</li>
-        <li>Sent straight to your WhatsApp + email</li>
+        ${(C.PRICE_FEATURES || DEFAULT_FEATURES).map(f => `<li>${esc(f)}</li>`).join("")}
       </ul>
       <a class="btn btn-block" href="#order">Make my video</a>`;
   }
@@ -56,9 +60,9 @@
   function setupCountdown() {
     const box = $("#countdown");
     const units = { d: $('[data-u="d"]', box), h: $('[data-u="h"]', box), m: $('[data-u="m"]', box), s: $('[data-u="s"]', box) };
-    $("#offerEnd").textContent = "Launch offer ends " + offerEnd.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+    $("#offerEnd").textContent = "Launch offer ends " + offerEnd().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
     const tick = () => {
-      const left = offerEnd.getTime() - Date.now();
+      const left = offerEnd().getTime() - Date.now();
       if (left <= 0) {
         $(".offer").hidden = true;
         renderPrices();
@@ -302,24 +306,27 @@
     $("#socials").innerHTML = links.map(([k, href, label]) => `<a href="${esc(href)}" aria-label="${label}">${icons[k]}</a>`).join("");
   }
 
-  /* ---------- Reviews: only real ones, from config.js ---------- */
+  /* ---------- Reviews (from the admin panel). "sample" ones carry a visible Sample tag. ---------- */
   function setupReviews() {
     const list = C.REVIEWS || [];
-    if (!list.length) { $("#reviewList").hidden = true; return; }
-    $("#firstFamilies").hidden = true;
-    $("#reviewList").innerHTML = list.map(r => `
+    if (!list.length) { $("#reviewList").hidden = true; $("#reviews h2").hidden = true; return; }
+    $("#reviewList").innerHTML = list.map(r => {
+      const stars = Math.max(1, Math.min(5, Math.round(Number(r.stars) || 5)));
+      return `
       <figure class="review">
-        <div class="stars" aria-label="${r.stars || 5} out of 5">${"★".repeat(r.stars || 5)}</div>
+        ${r.sample ? '<span class="sample-tag">Sample review</span>' : ""}
+        <div class="stars" aria-label="${stars} out of 5">${"★".repeat(stars)}</div>
         <blockquote>“${esc(r.text)}”</blockquote>
         <figcaption>${r.photo ? `<img src="${esc(r.photo)}" alt="" width="40" height="40">` : `<span class="avatar">${esc(r.name[0] || "")}</span>`}<span><b>${esc(r.name)}</b>${r.place ? `<small>${esc(r.place)}</small>` : ""}</span></figcaption>
-      </figure>`).join("");
+      </figure>`;
+    }).join("");
   }
 
   /* ---------- Hero number plate: shows that any name fits ---------- */
   function setupPlate() {
     const plate = $("#plate");
     if (!plate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const names = ["AYAAN", "ZARA", "AARAV", "MEERA", "NOAH", "IVAN", "DIYA"];
+    const names = window.PLATE_NAMES || ["AYAAN", "ZARA", "AARAV", "MEERA", "NOAH", "IVAN", "DIYA"];
     let i = 0;
     setInterval(() => {
       i = (i + 1) % names.length;
@@ -328,6 +335,9 @@
     }, 2200);
   }
 
+  (window.contentReady || Promise.resolve()).catch(() => {}).then(start);
+
+  function start() {
   setupPlate();
   renderPrices();
   setupCountdown();
@@ -337,4 +347,5 @@
   setupSticky();
   setupContact();
   setupReviews();
+  }
 })();

@@ -1,4 +1,4 @@
-// All settings the owner may need to change live here.
+// Technical settings. Texts, pictures, prices and reviews are edited in content/site.json (admin panel).
 // Empty URLs = demo mode: the form works on screen but nothing is sent and no payment opens.
 window.SITE_CONFIG = {
   // Google Apps Script web app URL (part 2). Receives the order + photo, returns { ok, orderId }.

@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
 
@@ -27,7 +27,7 @@
   <!-- HERO -->
   <section class="hero">
     <div class="hero-copy">
-      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>A to Z Ride</p>
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span><span class="eyebrow-text">A to Z Ride</span></p>
       <h1>Your little one is <span class="hl">the star!</span></h1>
       <p class="lead">Watch them zoom from A to Z in their very own red car, with <b>their name</b> on the number plate!</p>
     </div>
@@ -44,7 +44,7 @@
       </figure>
 
       <div class="chip chip-face" aria-hidden="true">
-        <img src="assets/kid-face.jpg" alt="" width="40" height="40">
+        <img data-face src="assets/kid-face.jpg" alt="" width="40" height="40">
         <span><b>Their sweet face</b><small>behind the wheel</small></span>
       </div>
       <div class="chip chip-plate" aria-label="Their name on the number plate">
@@ -92,7 +92,7 @@
       <li class="hs hs-2">
         <span class="hs-num">2</span>
         <span class="hs-circle" aria-hidden="true">
-          <span class="hs-photo"><img src="assets/kid-face.jpg" alt="" width="160" height="160" loading="lazy"></span>
+          <span class="hs-photo"><img data-face src="assets/kid-face.jpg" alt="" width="160" height="160" loading="lazy"></span>
           <svg class="hs-cam" viewBox="0 0 24 24"><rect width="24" height="24" rx="7" fill="#F27D3A"/><path d="M6 9.5a1.5 1.5 0 0 1 1.5-1.5H9l1-1.5h4l1 1.5h1.5A1.5 1.5 0 0 1 18 9.5v6a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 15.5z" fill="#fff"/><circle cx="12" cy="12.5" r="2.3" fill="#F27D3A"/></svg>
         </span>
         <b>Upload their photo</b>
@@ -235,10 +235,11 @@
     </form>
   </section>
 
-  <!-- REVIEWS (shown only when real reviews exist in config.js) -->
+  <!-- REVIEWS (edited in the admin panel) -->
   <section class="section reviews" id="reviews">
-    <h2>Why parents love Toobi</h2>
+    <h2>What parents say</h2>
     <div class="review-list" id="reviewList"></div>
+    <h3 class="love-title">Why parents love Toobi</h3>
     <ul class="love">
       <li><span class="love-ic li-1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><b>Safe &amp; private</b><small>Your photo is used only for your video, then deleted.</small></li>
       <li><span class="love-ic li-2" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2-6z"/></svg></span><b>Straight to your phone</b><small>Delivered on WhatsApp and email, ready to share.</small></li>
@@ -304,7 +305,8 @@
 
 <a class="sticky-cta" id="stickyCta" href="#order">Make my little star's video ✨</a>
 
-<script src="config.js?v=7"></script>
-<script src="app.js?v=7"></script>
+<script src="config.js?v=8"></script>
+<script src="content.js?v=1"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>
