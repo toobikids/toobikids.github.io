@@ -232,6 +232,7 @@
         const res = await fetch(C.ORDER_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(order) });
         const data = await res.json();
         if (!data.ok || !data.orderId) throw new Error(data.error || "save failed");
+        if (data.razorpay) return openCheckout(data.orderId, data.razorpay, order, btn, mk);
         const payUrl = buildPayUrl(mk, data.orderId, order);
         if (!payUrl) return showDone(data.orderId, false);
         btn.textContent = "Opening payment…";
@@ -241,6 +242,55 @@
         $('[data-for="consent"]').textContent = "Sorry, something went wrong saving your order. Please try again, or message us on WhatsApp.";
       }
     });
+  }
+
+  /* Razorpay Checkout opens on this page. The server made the Razorpay order and checks the signature. */
+  function loadCheckout() {
+    if (window.Razorpay) return Promise.resolve();
+    return new Promise((ok, fail) => {
+      const s = document.createElement("script");
+      s.src = "https://checkout.razorpay.com/v1/checkout.js";
+      s.onload = ok; s.onerror = fail;
+      document.head.appendChild(s);
+    });
+  }
+
+  async function openCheckout(orderId, rz, o, btn, mk) {
+    const reset = msg => {
+      btn.disabled = false; btn.textContent = "Pay " + fmt(mk, price());
+      $('[data-for="consent"]').textContent = msg || "";
+    };
+    try { await loadCheckout(); } catch (err) { return reset("Payment page didn't load. Please check your internet and try again."); }
+    btn.textContent = "Opening payment…";
+    const rzp = new window.Razorpay({
+      key: rz.key,
+      order_id: rz.orderId,
+      amount: rz.amount,
+      currency: rz.currency,
+      name: "Toobi",
+      description: "A to Z Ride for " + o.childName,
+      image: new URL("assets/favicon.svg", location.href).href,
+      prefill: { email: o.email, contact: o.whatsapp },
+      notes: { order_id: orderId },
+      theme: { color: "#FF5A4E" },
+      handler: async r => {
+        btn.textContent = "Confirming payment…";
+        try {
+          const res = await fetch(C.ORDER_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "verify", orderId, ...r }) });
+          const v = await res.json();
+          if (!v.ok) throw new Error(v.error);
+        } catch (err) {
+          // Money is taken; the order is checked by hand from the Razorpay dashboard.
+        }
+        window.location.href = "thanks.html?order=" + encodeURIComponent(orderId);
+      },
+      modal: { ondismiss: () => reset("Payment not finished. Tap Pay to try again. Your order " + orderId + " is saved.") },
+    });
+    rzp.on("payment.failed", () => reset("The payment didn't go through. Please try again or use another method."));
+    // Retry reuses the same Razorpay order instead of saving a new one.
+    btn.onclick = ev => { if (!btn.disabled) { ev.preventDefault(); btn.disabled = true; rzp.open(); } };
+    rzp.open();
   }
 
   function buildPayUrl(mk, orderId, o) {
