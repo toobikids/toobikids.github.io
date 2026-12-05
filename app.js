@@ -164,7 +164,7 @@
     if (step === 2) {
       const e = $('[data-for="details"]');
       const name = cleanName();
-      if (!name || !/^[\p{L}\p{M} .'-]+$/u.test(name)) { e.textContent = "Please type your child's name (letters only)."; $("#childName").focus(); return false; }
+      if (!name || !/^[A-Za-z][A-Za-z .'-]*$/.test(name)) { e.textContent = "Please type your child's name in English letters (A–Z)."; $("#childName").focus(); return false; }
       const d = phoneDigits();
       if (d.length < 8 || d.length > 15) { e.textContent = "Please check the WhatsApp number."; $("#whatsapp").focus(); return false; }
       const em = $("#email");
