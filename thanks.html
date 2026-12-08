@@ -39,6 +39,16 @@
     .yay .btn-wa { display: flex; justify-content: center; background: #25D366; color: #fff; }
     .yay .btn-wa + .wa-tip { margin: 8px 0 0; color: var(--muted); font-size: .88rem; font-weight: 600; }
     .yay .btn-ghost { margin-top: 12px; }
+    /* Last step: the parent must message us on WhatsApp so we can deliver there. No close button. */
+    .must-wa { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 20px; background: rgba(30, 42, 74, .55); backdrop-filter: blur(4px); }
+    .must-wa[hidden] { display: none; }
+    .must-card { width: 100%; max-width: 400px; padding: 26px 22px 22px; border-radius: 28px; background: var(--paper); box-shadow: var(--shadow); text-align: center; }
+    .must-step { display: inline-block; margin-bottom: 10px; padding: 4px 12px; border-radius: 999px; background: var(--yellow); font-weight: 800; font-size: .85rem; }
+    .must-card h2 { font-size: 1.6rem; line-height: 1.15; }
+    .must-card p { margin: 10px 0 0; color: var(--muted); font-weight: 600; }
+    .must-card p b { color: var(--navy); }
+    .must-card .btn-wa { display: flex; justify-content: center; margin-top: 18px; font-size: 1.15rem; padding-block: 16px; background: #25D366; color: #fff; }
+    .must-count { min-height: 1.3em; margin-top: 10px !important; font-size: .9rem; }
     @keyframes pop { from { transform: scale(.6) rotate(-6deg); opacity: 0; } to { transform: none; opacity: 1; } }
     @keyframes twinkle { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.35) rotate(20deg); } }
     @keyframes stripes { to { background-position: 34px 0; } }
@@ -83,6 +93,16 @@
     </div>
   </main>
 
+  <div class="must-wa" id="mustWa" role="dialog" aria-modal="true" aria-labelledby="mustTitle" hidden>
+    <div class="must-card">
+      <span class="must-step">Last step ✋</span>
+      <h2 id="mustTitle">Send us a quick WhatsApp to get your video</h2>
+      <p>Your video will be delivered <b>on WhatsApp</b>. Tap below and press <b>Send</b>. Your order number is already typed for you.</p>
+      <a class="btn btn-wa" id="mustBtn" href="#" rel="noopener">💬 Send on WhatsApp</a>
+      <p class="must-count" id="mustCount"></p>
+    </div>
+  </div>
+
   <script src="config.js?v=11"></script>
   <script>
     (() => {
@@ -104,15 +124,55 @@
         sub.append(b, " ready for the big ride.");
       }
 
-      // WhatsApp button: opens our chat with the order number already typed.
+      // Confirm the payment with the server in the background (the payment page also tries; the server ignores repeats).
+      const C = window.SITE_CONFIG || {};
+      let verify = "";
+      try { verify = sessionStorage.getItem("toobiVerify") || ""; } catch (e) {}
+      if (verify && C.ORDER_ENDPOINT) {
+        const send = (tries) => fetch(C.ORDER_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: verify })
+          .then(r => r.json()).then(v => { if (v.ok) { try { sessionStorage.removeItem("toobiVerify"); } catch (e) {} } else throw 0; })
+          .catch(() => { if (tries > 1) setTimeout(() => send(tries - 1), 3000); });
+        send(3);
+      }
+
+      // WhatsApp: after a real order the parent must message us (we deliver there), so a
+      // full-screen "Last step" opens WhatsApp with the order number typed. No skip button.
+      const sentKey = "toobiWaSent:" + orderId;
+      let sent = false;
+      try { sent = localStorage.getItem(sentKey) === "1"; } catch (e) {}
+      const mustWa = !!orderId && q.get("demo") !== "1" && !sent;
       const showWa = num => {
         num = String(num || "").replace(/\D/g, "");
         if (num.length < 8) return;
-        const msg = "Hi Toobi! 👋" + (orderId ? " Order " + orderId : "") + (name ? " for " + name : "");
+        // No emoji here: wa.me breaks some emoji in the typed message.
+        const msg = "Hi Toobi!" + (orderId ? " My order number is " + orderId : "") + (name ? " for " + name : "") + ". Please send the video here.";
+        const href = "https://wa.me/" + num + "?text=" + encodeURIComponent(msg);
         const a = document.getElementById("waBtn");
-        a.href = "https://wa.me/" + num + "?text=" + encodeURIComponent(msg);
+        a.href = href;
         a.hidden = false;
         document.getElementById("waTip").hidden = false;
+        if (!mustWa) return;
+        const box = document.getElementById("mustWa"), btn = document.getElementById("mustBtn"), count = document.getElementById("mustCount");
+        const markSent = () => { try { localStorage.setItem(sentKey, "1"); } catch (e) {} };
+        btn.href = href;
+        btn.addEventListener("click", markSent);
+        box.hidden = false;
+        btn.focus();
+        // Open WhatsApp by itself after a short countdown. If they come back without sending, the step stays.
+        let n = 4;
+        const tickWa = () => {
+          if (n === 0) { count.textContent = "Opening WhatsApp…"; markSent(); location.href = href; return; }
+          count.textContent = "Opening WhatsApp in " + n + "…"; n--; setTimeout(tickWa, 1000);
+        };
+        tickWa();
+        // Back from WhatsApp: hide the step only after they've been there once.
+        document.addEventListener("visibilitychange", () => {
+          if (document.visibilityState === "visible") {
+            let done = false;
+            try { done = localStorage.getItem(sentKey) === "1"; } catch (e) {}
+            if (done) { box.hidden = true; count.textContent = ""; }
+          }
+        });
       };
       fetch("content/site.json?t=" + Date.now(), { cache: "no-store" })
         .then(r => r.json()).then(j => showWa((j.contact || {}).whatsapp || (window.SITE_CONFIG || {}).WHATSAPP_NUMBER))

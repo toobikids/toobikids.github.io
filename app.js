@@ -194,6 +194,16 @@
 
   function setupForm() {
     const form = $("#orderForm");
+    // Speed: as soon as the parent starts the form, wake the order server (it sleeps when idle)
+    // and load Razorpay's checkout, so "Pay" opens the payment quickly.
+    let warmed = false;
+    const warm = () => {
+      if (warmed || !C.ORDER_ENDPOINT) return;
+      warmed = true;
+      fetch(C.ORDER_ENDPOINT, { mode: "no-cors", cache: "no-store" }).catch(() => {});
+      if (state.market === "india") loadCheckout().catch(() => {});
+    };
+    ["pointerdown", "focusin", "change"].forEach(ev => form.addEventListener(ev, warm, { once: true, passive: true }));
     $("#childName").addEventListener("input", () => ($("#nameCount").textContent = cleanName().length));
     $$("[data-next]").forEach(b => b.addEventListener("click", () => validate(state.step) && goStep(state.step + 1)));
     $$("[data-back]").forEach(b => b.addEventListener("click", () => goStep(state.step - 1)));
@@ -273,16 +283,12 @@
       prefill: { email: o.email, contact: o.whatsapp },
       notes: { order_id: orderId },
       theme: { color: "#FF5A4E" },
-      handler: async r => {
-        btn.textContent = "Confirming payment…";
-        try {
-          const res = await fetch(C.ORDER_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify({ action: "verify", orderId, ...r }) });
-          const v = await res.json();
-          if (!v.ok) throw new Error(v.error);
-        } catch (err) {
-          // Money is taken; the order is checked by hand from the Razorpay dashboard.
-        }
+      handler: r => {
+        // Go to the thanks page at once. It confirms the payment with the server in the background
+        // (the server check is slow; the parent shouldn't wait on it).
+        const verify = JSON.stringify({ action: "verify", orderId, ...r });
+        try { sessionStorage.setItem("toobiVerify", verify); } catch (err) {}
+        try { fetch(C.ORDER_ENDPOINT, { method: "POST", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: verify }); } catch (err) {}
         window.location.href = "thanks.html?order=" + encodeURIComponent(orderId);
       },
       modal: { ondismiss: () => reset("Payment not finished. Tap Pay to try again. Your order " + orderId + " is saved.") },
