@@ -8,8 +8,8 @@ window.SITE_CONFIG = {
   OFFER_ENDS: "2026-12-31T23:59:59+05:30",
 
   // Owner's WhatsApp for questions, digits only with country code, e.g. "919876543210".
-  WHATSAPP_NUMBER: "",
-  CONTACT_EMAIL: "",
+  WHATSAPP_NUMBER: "916282865048",
+  CONTACT_EMAIL: "hellotoobi@gmail.com",
   INSTAGRAM: "", // handle without @, e.g. "toobikids"
   YOUTUBE: "", // channel handle without @, or full link
 
