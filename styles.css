@@ -630,3 +630,7 @@ a.ct:hover { transform: translateY(-2px); }
 .legal li { margin: 4px 0; }
 .legal a { color: var(--red); font-weight: 700; }
 .legal-contact { list-style: none; padding: 0 !important; }
+
+/* Shown the moment the payment goes through, until the thank-you page opens */
+.paid-now { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; padding: 20px; background: var(--cream, #FFF8EC); text-align: center; }
+.paid-now p { margin-top: 10px; color: var(--muted); font-weight: 700; }

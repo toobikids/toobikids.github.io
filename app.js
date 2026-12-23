@@ -150,7 +150,7 @@
       li.classList.toggle("on", i + 1 === n);
       li.classList.toggle("done", i + 1 < n);
     });
-    if (n === 3) renderSummary();
+    if (n === 3) { renderSummary(); prepareOrder(); }
   }
 
   const cleanName = () => $("#childName").value.trim().replace(/\s+/g, " ");
@@ -239,6 +239,8 @@
       btn.disabled = true; btn.textContent = "Saving your order…";
       try {
         // text/plain avoids a CORS preflight, which Google Apps Script does not answer.
+        const ready = mk.provider === "razorpay" && await prepareOrder();
+        if (ready) return openCheckout(ready.orderId, ready.razorpay, order, btn, mk, () => saveOrder(order, ready));
         const res = await fetch(C.ORDER_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(order) });
         const data = await res.json();
         if (!data.ok || !data.orderId) throw new Error(data.error || "save failed");
@@ -254,6 +256,30 @@
     });
   }
 
+  /* Speed: at the last step the server makes an order number and a Razorpay order in advance (no personal data is
+     sent), so "Pay" opens the payment at once. The details and photo go out when Pay is tapped, behind the payment. */
+  let prepared = null;
+  function prepareOrder() {
+    if (state.market !== "india" || !C.ORDER_ENDPOINT) return Promise.resolve(null);
+    if (prepared && Date.now() - prepared.at < 30 * 60000) return prepared.order;
+    const mine = prepared = { at: Date.now() };
+    mine.order = post({ action: "prepare" }).then(d => (d.ok && d.razorpay ? d : null)).catch(() => null)
+      .then(d => { if (!d && prepared === mine) prepared = null; return d; });
+    return mine.order;
+  }
+  function post(data) {
+    return fetch(C.ORDER_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) }).then(r => r.json());
+  }
+  // True once the server has the order. Tries again on a bad connection; the server ignores repeats.
+  async function saveOrder(order, p) {
+    const data = Object.assign({}, order, { prepared: { orderId: p.orderId, rzpOrder: p.razorpay.orderId, proof: p.proof } });
+    for (let i = 0; i < 4; i++) {
+      if (i) await new Promise(r => setTimeout(r, 1500 * i));
+      try { if ((await post(data)).ok) return true; } catch (err) {}
+    }
+    return false;
+  }
+
   /* Razorpay Checkout opens on this page. The server made the Razorpay order and checks the signature. */
   function loadCheckout() {
     if (window.Razorpay) return Promise.resolve();
@@ -265,13 +291,19 @@
     });
   }
 
-  async function openCheckout(orderId, rz, o, btn, mk) {
+  async function openCheckout(orderId, rz, o, btn, mk, save) {
     const reset = msg => {
       btn.disabled = false; btn.textContent = "Pay " + fmt(mk, price());
       $('[data-for="consent"]').textContent = msg || "";
     };
     try { await loadCheckout(); } catch (err) { return reset("Payment page didn't load. Please check your internet and try again."); }
     btn.textContent = "Opening payment…";
+    let paid = false, saveFailed = false;
+    const thanks = "thanks?order=" + encodeURIComponent(orderId);
+    try { sessionStorage.setItem("toobiWa", C.WHATSAPP_NUMBER || ""); } catch (err) {}
+    [thanks, "assets/celebrate.jpg"].forEach(href => {          // so the thank-you page is there at once
+      const l = document.createElement("link"); l.rel = "prefetch"; l.href = href; document.head.appendChild(l);
+    });
     const rzp = new window.Razorpay({
       key: rz.key,
       order_id: rz.orderId,
@@ -283,20 +315,40 @@
       prefill: { email: o.email, contact: o.whatsapp },
       notes: { order_id: orderId },
       theme: { color: "#FF5A4E" },
-      handler: r => {
+      handler: async r => {
+        paid = true;
+        prepared = null; btn.onclick = null;                   // the next order gets its own number
+        showPaid();
         // Go to the thanks page at once. It confirms the payment with the server in the background
         // (the server check is slow; the parent shouldn't wait on it).
         const verify = JSON.stringify({ action: "verify", orderId, ...r });
         try { sessionStorage.setItem("toobiVerify", verify); } catch (err) {}
+        // The order must be with us before leaving this page (it nearly always is by now).
+        if (save && !(await saved)) await save();
         try { fetch(C.ORDER_ENDPOINT, { method: "POST", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: verify }); } catch (err) {}
-        window.location.href = "thanks.html?order=" + encodeURIComponent(orderId);
+        window.location.href = thanks;
       },
-      modal: { ondismiss: () => reset("Payment not finished. Tap Pay to try again. Your order " + orderId + " is saved.") },
+      modal: { ondismiss: () => !paid && !saveFailed && reset("Payment not finished. Tap Pay to try again. Your order " + orderId + " is saved.") },
     });
     rzp.on("payment.failed", () => reset("The payment didn't go through. Please try again or use another method."));
     // Retry reuses the same Razorpay order instead of saving a new one.
     btn.onclick = ev => { if (!btn.disabled) { ev.preventDefault(); btn.disabled = true; rzp.open(); } };
     rzp.open();
+    const saved = save ? save() : null;
+    if (saved && !(await saved) && !paid) {                    // never take money for an order we don't have
+      saveFailed = true; prepared = null; btn.onclick = null;
+      try { rzp.close(); } catch (err) {}
+      reset("Sorry, we couldn't save your order. Please check your internet and tap Pay again.");
+    }
+  }
+
+  // Back from the thank-you page: start fresh, never show the paid order again.
+  window.addEventListener("pageshow", e => { if (e.persisted && $(".paid-now")) location.reload(); });
+  function showPaid() {
+    const d = document.createElement("div");
+    d.className = "paid-now"; d.setAttribute("role", "status");
+    d.innerHTML = "<div><h2>Payment received! 🎉</h2><p>One moment, please keep this page open…</p></div>";
+    document.body.appendChild(d);
   }
 
   function buildPayUrl(mk, orderId, o) {
