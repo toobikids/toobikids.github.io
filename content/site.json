@@ -101,7 +101,7 @@
     "points": [
       "All 26 letters, each with a fun word to learn",
       "Their own name on the shiny number plate",
-      "Their name said out loud in the story",
+      "Their name on the winning photo card at the end",
       "Made for phones, perfect to share with grandparents",
       "A gift they'll ask to watch again and again"
     ]
@@ -115,9 +115,9 @@
     "usd_was": 39,
     "offer_ends": "2026-12-31",
     "features": [
-      "3-minute animated A to Z adventure",
+      "2-minute animated A to Z adventure",
       "Your little one's face behind the wheel",
-      "Their name on the plate and in the story",
+      "Their name on the number plate and the winning photo card",
       "Fun English narration",
       "Sent straight to your WhatsApp or email"
     ]
@@ -237,7 +237,7 @@
       },
       {
         "question": "What if it doesn't look like my child?",
-        "answer": "Just message us. We'll remake it once with a new photo for free, or give your money back."
+        "answer": "Message us within 24 hours of getting your video. We'll remake it once for free, and you can send a new photo. We don't give refunds."
       },
       {
         "question": "How do I receive it?",
@@ -268,8 +268,8 @@
     "items": [
       {
         "icon": "🔁",
-        "title": "Remakes and refunds",
-        "text": "Something not right? Message us within **24 hours** of getting your video. We'll remake it once for free. No refunds after the video is delivered."
+        "title": "Free remake, no refunds",
+        "text": "Something not right? Message us within **24 hours** of getting your video. We'll remake it once for free. We don't give refunds."
       },
       {
         "icon": "📸",
@@ -284,7 +284,7 @@
       {
         "icon": "🔤",
         "title": "Name spelling",
-        "text": "The name goes on the video exactly as you type it. Changes after the video is made count as your one free remake."
+        "text": "The name goes on the car's number plate and the last photo card exactly as you type it. Changes after the video is made count as your one free remake."
       },
       {
         "icon": "📲",

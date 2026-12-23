@@ -28,9 +28,9 @@
   };
 
   const DEFAULT_FEATURES = [
-    "3-minute animated A to Z adventure",
+    "2-minute animated A to Z adventure",
     "Your little one's face behind the wheel",
-    "Their name on the plate and in the story",
+    "Their name on the number plate and the winning photo card",
     "Fun English narration",
     "Sent straight to your WhatsApp or email",
   ];
