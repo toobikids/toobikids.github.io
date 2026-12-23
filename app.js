@@ -154,7 +154,11 @@
   }
 
   const cleanName = () => $("#childName").value.trim().replace(/\s+/g, " ");
-  const phoneDigits = () => $("#whatsapp").value.replace(/[^\d]/g, "");
+  // Digits with the country code. In India most parents type only 10 digits (or 0 first): add 91.
+  const phoneDigits = () => {
+    const raw = $("#whatsapp").value.trim(), d = raw.replace(/\D/g, "").replace(/^00/, "");
+    return state.market === "india" && !/^(\+|00)/.test(raw) && /^0?[6-9]\d{9}$/.test(d) ? "91" + d.slice(-10) : d;
+  };
 
   function validate(step) {
     if (step === 1) {
@@ -187,7 +191,7 @@
       <img src="${state.photo}" alt="">
       <dl>
         <dt>Name</dt><dd>${esc(cleanName())}</dd>
-        <dt>WhatsApp</dt><dd>${esc($("#whatsapp").value.trim())}</dd>
+        <dt>WhatsApp</dt><dd>+${esc(phoneDigits())}</dd>
         <dt>Price</dt><dd>${fmt(m(), price())}</dd>
       </dl>`;
   }
