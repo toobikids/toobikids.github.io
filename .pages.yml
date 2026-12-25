@@ -60,9 +60,9 @@ content:
           - { name: title, type: string }
           - { name: subtitle, type: string }
           - name: steps
-            label: Step texts (4 steps)
+            label: Step texts (3 steps)
             type: string
-            list: { min: 4, max: 4 }
+            list: { min: 3, max: 3 }
 
       - name: ride
         label: A to Z ride pictures
