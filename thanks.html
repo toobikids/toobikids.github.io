@@ -82,7 +82,7 @@
 
       <div class="eta">
         <span class="eta-num"><b>30</b><small>minutes</small></span>
-        <span><b>Your video is being prepared!</b> It lands on your WhatsApp in about 30 minutes. That's just one bedtime story and a snack away. 🍪</span>
+        <span id="etaText"><b>Your video is in the queue!</b> We make videos in the order they come in, so yours will take about 30 minutes. It comes straight to your WhatsApp.</span>
       </div>
 
       <div class="build" role="status" aria-live="polite">
@@ -108,7 +108,7 @@
     <div class="must-card">
       <span class="must-step">Last step ✋</span>
       <h2 id="mustTitle">Send us a quick WhatsApp to get your video</h2>
-      <p>Your video lands in that chat in <b>about 30 minutes</b>. 🎁 Tap below and press <b>Send</b>. Your order number is already typed for you.</p>
+      <p>Your video is in the queue and will come to that chat in <b>about 30 minutes</b>. Tap below and press <b>Send</b>. Your order number is already typed for you.</p>
       <a class="btn btn-wa" id="mustBtn" href="#" rel="noopener">💬 Send on WhatsApp</a>
       <p class="must-count" id="mustCount"></p>
     </div>
@@ -136,13 +136,22 @@
         sub.append(b, " ready for the big ride.");
       }
 
+      // The server says other videos really are being made now: tell the parent why it takes a while.
+      const busyKey = "toobiBusy:" + orderId;
+      const showBusy = () => {
+        const b = document.createElement("b"); b.textContent = "Lots of little stars today!";
+        document.getElementById("etaText").replaceChildren(b, " Other videos are being made right now, so yours will take about 30 minutes.");
+        try { sessionStorage.setItem(busyKey, "1"); } catch (e) {}
+      };
+      try { if (sessionStorage.getItem(busyKey) === "1") showBusy(); } catch (e) {}
+
       // Confirm the payment with the server in the background (the payment page also tries; the server ignores repeats).
       const C = window.SITE_CONFIG || {};
       let verify = "";
       try { verify = sessionStorage.getItem("toobiVerify") || ""; } catch (e) {}
       if (verify && C.ORDER_ENDPOINT) {
         const send = (tries) => fetch(C.ORDER_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: verify })
-          .then(r => r.json()).then(v => { if (v.ok) { try { sessionStorage.removeItem("toobiVerify"); } catch (e) {} } else throw 0; })
+          .then(r => r.json()).then(v => { if (v.ok) { if (v.busy) showBusy(); try { sessionStorage.removeItem("toobiVerify"); } catch (e) {} } else throw 0; })
           .catch(() => { if (tries > 1) setTimeout(() => send(tries - 1), 3000); });
         send(3);
       }
