@@ -694,3 +694,21 @@ html.win-open { overflow: hidden; }
 /* Shown the moment the payment goes through, until the thank-you page opens */
 .paid-now { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; padding: 20px; background: var(--cream, #FFF8EC); text-align: center; }
 .paid-now p { margin-top: 10px; color: var(--muted); font-weight: 700; }
+
+/* Phones: the little labels stand beside the video, never on top of it */
+@media (max-width: 599px) {
+  .hero-media .chip {
+    --side: calc(50% + 23vw + 9px);
+    width: calc(27vw - var(--gutter) - 11px); max-width: 104px; padding: 7px 4px;
+    flex-direction: column; align-items: center; gap: 4px; border-radius: 14px; text-align: center;
+  }
+  .hero-media .chip b { font-size: clamp(.7rem, 3.3vw, .85rem); line-height: 1.15; }
+  .hero-media .chip small { font-size: .66rem; }
+  .hero-media .chip-face { top: 27%; left: auto; right: var(--side); }
+  .hero-media .chip-face img { width: 40px; height: 40px; }
+  .hero-media .chip-face small { display: none; }
+  .hero-media .chip-az { top: 68%; left: auto; right: var(--side); gap: 0; }
+  .hero-media .chip-az b { font-size: 1rem; }
+  .hero-media .chip-plate { top: 40%; bottom: auto; right: auto; left: var(--side); }
+  .hero-media .plate { min-width: 0; width: 100%; padding: 4px 0; font-size: clamp(.6rem, 3vw, .78rem); letter-spacing: 0; }
+}
