@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=22">
+  <link rel="stylesheet" href="styles.css?v=26">
   <link rel="stylesheet" href="festive.css?v=1">
   <style>
     .yay { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 20px 16px 32px; position: relative; overflow: hidden; }
@@ -44,7 +44,10 @@
     .yay .btn { margin-top: 18px; }
     .yay .btn-wa { display: flex; justify-content: center; background: #25D366; color: #fff; }
     .yay .btn-wa + .wa-tip { margin: 8px 0 0; color: var(--muted); font-size: .88rem; font-weight: 600; }
-    .yay .btn-ghost { margin-top: 12px; }
+    /* Always on screen, so a parent is never stuck on this page */
+    .again { position: fixed; z-index: 10; left: 0; right: 0; bottom: 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--cream); box-shadow: 0 -8px 20px -14px rgba(30, 42, 74, .5); }
+    .yay .again .btn { display: flex; justify-content: center; max-width: 440px; margin: 0 auto; background: var(--paper); }
+    .yay { padding-bottom: 96px; }
     /* Last step: the parent must message us on WhatsApp so we can deliver there. No close button. */
     .must-wa { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 20px; background: rgba(30, 42, 74, .55); backdrop-filter: blur(4px); }
     .must-wa[hidden] { display: none; }
@@ -81,7 +84,7 @@
       <p class="order-line" id="orderLine" hidden>Order number <span class="order-id" id="orderId"></span></p>
 
       <div class="eta">
-        <span class="eta-num"><b>30</b><small>minutes</small></span>
+        <span class="eta-num" id="etaNum"><b>30</b><small>minutes</small></span>
         <span id="etaText"><b>Your video is in the queue!</b> We make videos in the order they come in, so yours will take about 30 minutes. It comes straight to your WhatsApp.</span>
       </div>
 
@@ -100,7 +103,7 @@
 
       <a class="btn btn-wa" id="waBtn" href="#" target="_blank" rel="noopener" hidden>💬 Say hi on WhatsApp</a>
       <p class="wa-tip" id="waTip" hidden>Tap to send us your order number, so your video comes straight to this chat.</p>
-      <a class="btn btn-ghost" href="index.html">Back to home</a>
+      <div class="again"><a class="btn btn-ghost" href="index.html?new=1">Make another video</a></div>
     </div>
   </main>
 
@@ -128,7 +131,10 @@
       const orderId = id && /^[A-Za-z0-9-]{3,20}$/.test(id) ? id : "";
 
       let name = "";
-      try { name = sessionStorage.getItem("toobiChild") || ""; } catch (e) {}
+      let last = null;                                         // this phone's last order, for a parent who comes back later
+      try { last = JSON.parse(localStorage.getItem("toobiOrder")); } catch (e) {}
+      if (!last || !orderId || last.id !== orderId) last = null;
+      try { name = sessionStorage.getItem("toobiChild") || (last && last.name) || ""; } catch (e) {}
       if (name && /^[\p{L}\p{M} .'-]{1,12}$/u.test(name)) {
         const b = document.createElement("b"); b.textContent = name;
         const sub = document.getElementById("yaySub");
@@ -144,6 +150,25 @@
         try { sessionStorage.setItem(busyKey, "1"); } catch (e) {}
       };
       try { if (sessionStorage.getItem(busyKey) === "1") showBusy(); } catch (e) {}
+      // Coming back later: show the time that is left, and never a time that has already passed.
+      let late = false;
+      const etaTick = () => {
+        const gone = last && last.paid ? (Date.now() - last.paid) / 60000 : 0;
+        if (gone < 5) return;
+        const num = document.getElementById("etaNum"), text = document.getElementById("etaText");
+        if (gone >= 30) {
+          if (late) return;
+          late = true; num.hidden = true; num.style.display = "none";
+          const b = document.createElement("b"); b.textContent = "Your video is taking a little longer.";
+          text.replaceChildren(b, " It will come to your WhatsApp as soon as it's ready. Questions? Message us on WhatsApp.");
+          return;
+        }
+        const mins = Math.max(5, 30 - Math.floor(gone / 5) * 5);
+        num.firstElementChild.textContent = mins;
+        text.lastChild.textContent = text.lastChild.textContent.replace(/about \d+ minutes/, "about " + mins + " minutes");
+      };
+      etaTick(); setInterval(etaTick, 30000);
+      document.addEventListener("visibilitychange", etaTick);
 
       // Confirm the payment with the server in the background (the payment page also tries; the server ignores repeats).
       const C = window.SITE_CONFIG || {};
@@ -151,7 +176,7 @@
       try { verify = sessionStorage.getItem("toobiVerify") || ""; } catch (e) {}
       if (verify && C.ORDER_ENDPOINT) {
         const send = (tries) => fetch(C.ORDER_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: verify })
-          .then(r => r.json()).then(v => { if (v.ok) { if (v.busy) showBusy(); try { sessionStorage.removeItem("toobiVerify"); } catch (e) {} } else throw 0; })
+          .then(r => r.json()).then(v => { if (v.ok) { if (v.busy && !late) { showBusy(); etaTick(); } try { sessionStorage.removeItem("toobiVerify"); } catch (e) {} } else throw 0; })
           .catch(() => { if (tries > 1) setTimeout(() => send(tries - 1), 3000); });
         send(3);
       }

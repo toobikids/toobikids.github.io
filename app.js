@@ -473,7 +473,24 @@
     };
     try { await loadCheckout(); } catch (err) { return reset("Payment page didn't load. Please check your internet and try again."); }
     btn.textContent = "Opening payment…";
-    let paid = false, saveFailed = false;
+    let paid = false, saveFailed = false, left = false;
+    keepOrder({ id: orderId, rzp: rz.orderId, name: o.childName, at: Date.now() });
+    // Back from Google Pay or another payment app: ask our server, which asks Razorpay. Often faster than the checkout itself.
+    const back = async () => {
+      if (document.hidden) { left = true; return; }
+      if (!left) return;
+      left = false;
+      for (let i = 0; i < 20 && !paid && !document.hidden; i++) {
+        const s = await askPaid(orderId, rz.orderId);
+        if (s.paid && !paid) {
+          paid = true; prepared = null; btn.onclick = null;
+          try { rzp.close(); } catch (err) {}
+          return goThanks(orderId, s.busy);
+        }
+        await new Promise(r => setTimeout(r, 3000));
+      }
+    };
+    document.addEventListener("visibilitychange", back);
     const thanks = "thanks?order=" + encodeURIComponent(orderId);
     try { sessionStorage.setItem("toobiWa", C.WHATSAPP_NUMBER || ""); } catch (err) {}
     [thanks, "assets/celebrate.jpg"].forEach(href => {          // so the thank-you page is there at once
@@ -491,6 +508,7 @@
       notes: { order_id: orderId },
       theme: { color: "#FF5A4E" },
       handler: async r => {
+        if (paid) return;
         paid = true;
         prepared = null; btn.onclick = null;                   // the next order gets its own number
         showPaid();
@@ -501,7 +519,7 @@
         // The order must be with us before leaving this page (it nearly always is by now).
         if (save && !(await saved)) await save();
         try { fetch(C.ORDER_ENDPOINT, { method: "POST", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: verify }); } catch (err) {}
-        window.location.href = thanks;
+        goThanks(orderId);
       },
       modal: { ondismiss: () => !paid && !saveFailed && reset("Payment not finished. Tap Pay to try again. Your order " + orderId + " is saved.") },
     });
@@ -515,6 +533,36 @@
       try { rzp.close(); } catch (err) {}
       reset("Sorry, we couldn't save your order. Please check your internet and tap Pay again.");
     }
+  }
+
+  /* ---------- The parent's last order, remembered on this phone (number and first name only) ---------- */
+  function keepOrder(o) { try { localStorage.setItem("toobiOrder", JSON.stringify(o)); } catch (err) {} }
+  function lastOrder() { try { return JSON.parse(localStorage.getItem("toobiOrder")); } catch (err) { return null; } }
+  const askPaid = (orderId, rzpOrder) => post({ action: "status", orderId, rzpOrder }).catch(() => ({}));
+  function goThanks(orderId, busy) {
+    const o = lastOrder();
+    if (o && o.id === orderId) keepOrder({ id: o.id, name: o.name, at: o.at, paid: Date.now() });
+    try { if (busy) sessionStorage.setItem("toobiBusy:" + orderId, "1"); } catch (err) {}
+    if (!$(".paid-now")) showPaid();
+    window.location.href = "thanks?order=" + encodeURIComponent(orderId);
+  }
+  // Paid in another app, then opened the website again: find the payment and show the waiting page.
+  async function resumeOrder() {
+    const o = lastOrder();
+    if (!C.ORDER_ENDPOINT || !o || !o.rzp || o.paid || Date.now() - o.at > 864e5) return;
+    let note;
+    if (Date.now() - o.at < 30 * 60000) {
+      note = document.createElement("p");
+      note.className = "pay-check"; note.setAttribute("role", "status"); note.textContent = "Checking your payment…";
+      document.body.appendChild(note);
+    }
+    for (let i = 0; i < 4; i++) {
+      if (i) await new Promise(r => setTimeout(r, 4000));
+      const now = lastOrder();
+      if (state.photo || !now || now.id !== o.id || now.paid) break;   // they are busy with something new
+      if ((await askPaid(o.id, o.rzp).then(s => { if (s.paid && !state.photo) { goThanks(o.id, s.busy); return true; } }))) return;
+    }
+    if (note) note.remove();
   }
 
   // Back from the thank-you page: start fresh, never show the paid order again.
@@ -638,6 +686,7 @@
   (window.contentReady || Promise.resolve()).catch(() => {}).then(start);
 
   function start() {
+    resumeOrder();
   setupPlate();
   renderPrices();
   setupCountdown();

@@ -15,11 +15,24 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=25">
+  <link rel="stylesheet" href="styles.css?v=26">
   <link rel="stylesheet" href="festive.css?v=1">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://toobikids.com/#site", "name": "Toobi Kids", "alternateName": "Toobi", "url": "https://toobikids.com/"}, {"@type": "Organization", "@id": "https://toobikids.com/#brand", "name": "Toobi Kids", "alternateName": "Toobi", "url": "https://toobikids.com/", "logo": "https://toobikids.com/assets/keyart.jpg", "description": "Turn your child's photo into a fun A to Z cartoon video, with their face and name in it. Add a photo, type the name, and get the video on WhatsApp."}]}</script>
 </head>
 <body>
+<script>
+  // Just paid: show the order's waiting page while the video is being made, not an empty order form. "Make another video" (?new=1) ends this for good.
+  (function () {
+    function go() {
+      try {
+        var o = JSON.parse(localStorage.getItem("toobiOrder"));
+        if (o && o.paid && /[?&]new=1/.test(location.search)) { o.left = true; localStorage.setItem("toobiOrder", JSON.stringify(o)); }
+        if (o && o.paid && !o.left && Date.now() - o.paid < 27e5) location.replace("thanks?order=" + encodeURIComponent(o.id));
+      } catch (e) {}
+    }
+    go(); addEventListener("pageshow", function (e) { if (e.persisted) go(); });
+  })();
+</script>
 
 <header class="topbar">
   <a class="logo" href="#top" aria-label="Toobi home"><img src="assets/toobi-logo.svg" alt="toobi" width="96" height="34"></a>
@@ -379,6 +392,6 @@
 <script src="config.js?v=13"></script>
 <script src="festive.js?v=1"></script>
 <script src="content.js?v=4"></script>
-<script src="app.js?v=22"></script>
+<script src="app.js?v=23"></script>
 </body>
 </html>

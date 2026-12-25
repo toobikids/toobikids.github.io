@@ -712,3 +712,5 @@ html.win-open { overflow: hidden; }
   .hero-media .chip-plate { top: 40%; bottom: auto; right: auto; left: var(--side); }
   .hero-media .plate { min-width: 0; width: 100%; padding: 4px 0; font-size: clamp(.6rem, 3vw, .78rem); letter-spacing: 0; }
 }
+
+.pay-check { position: fixed; z-index: 60; left: 50%; bottom: 90px; transform: translateX(-50%); margin: 0; padding: 12px 20px; border-radius: 999px; background: var(--navy); color: var(--cream); font-weight: 800; white-space: nowrap; box-shadow: var(--shadow); }
