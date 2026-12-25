@@ -275,6 +275,7 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.1; ma
 .summary img { width: 76px; height: 76px; object-fit: cover; border-radius: 16px; flex: none; }
 .summary dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; font-size: .95rem; }
 .summary dt { color: var(--muted); font-weight: 700; }
+.summary dd s { margin-left: 6px; color: var(--muted); font-weight: 600; }
 .summary dd { margin: 0; font-weight: 800; overflow-wrap: anywhere; }
 .consent { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 12px; font-size: .95rem; cursor: pointer; }
 .consent input { width: 22px; height: 22px; flex: none; margin-top: 2px; accent-color: var(--navy); }
@@ -594,6 +595,11 @@ a.ct:hover { transform: translateY(-2px); }
 /* ---------- Details step: short hints ---------- */
 .hint-row { display: flex; justify-content: space-between; gap: 10px; }
 .hint-tip { font-size: .84rem; }
+.field input[aria-invalid] { border-color: var(--red); background: #FFF4F3; }
+.fix { min-height: 32px; padding: 0 8px; border: 0; background: none; color: var(--red-ink); font: 800 .95rem var(--text); text-decoration: underline; cursor: pointer; }
+.order-win .summary { flex-wrap: wrap; }
+.order-win .summary dl { flex: 1; min-width: 0; }
+.sum-check { flex: 1 0 100%; margin: 0; padding-top: 8px; border-top: 1px solid var(--line); font-size: .92rem; font-weight: 700; }
 .photo-ok { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; padding: 8px 12px 8px 8px; border-radius: var(--r-sm); background: var(--cream); }
 .photo-ok img { width: 48px; height: 48px; flex: none; border-radius: 12px; object-fit: cover; }
 .photo-ok b { flex: 1; }

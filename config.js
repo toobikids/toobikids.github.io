@@ -4,8 +4,8 @@ window.SITE_CONFIG = {
   // Google Apps Script web app URL (part 2). Receives the order + photo, returns { ok, orderId }.
   ORDER_ENDPOINT: "https://script.google.com/macros/s/AKfycbwr9-z43VaqnNSAKYSDiIMYtj4vb8y2VQOsArOIio-VVUdlSZA1frzQwhhP_sMRB8vmPA/exec",
 
-  // Launch offer end (fixed date, never resets). India time.
-  OFFER_ENDS: "2026-12-31T23:59:59+05:30",
+  // Christmas + New Year offer end (fixed date, never resets). India time.
+  OFFER_ENDS: "2027-01-07T23:59:59+05:30",
 
   // Owner's WhatsApp for questions, digits only with country code, e.g. "919876543210".
   WHATSAPP_NUMBER: "916282865048",
@@ -23,8 +23,8 @@ window.SITE_CONFIG = {
   MARKETS: {
     india: {
       currency: "₹",
-      price: 499,
-      was: 749,
+      price: 1199,
+      was: 1500,
       // Razorpay Payment Page long URL, e.g. https://pages.razorpay.com/pl_XXXX/view
       payUrl: "",
       provider: "razorpay",

@@ -1,0 +1,88 @@
+/* Christmas + New Year look: only active while <html> has the class "xmas" (set by festive.js until the offer ends) */
+.fx-strip { position: relative; z-index: 21; display: block; padding: 8px 14px; background: linear-gradient(90deg, #1F7A4C, #2E9E62); color: #fff; font-weight: 700; font-size: .92rem; text-align: center; text-decoration: none; }
+.fx-lights { position: relative; height: 34px; overflow: hidden; pointer-events: none; }
+.fx-lights::before, .fx-lights::after { content: ""; position: absolute; inset: 0; background-repeat: repeat-x; background-size: 160px 34px; background-position: 50% 0; animation: fx-glow 1.6s ease-in-out infinite; }
+.fx-lights::before { background-image: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%2234%22 viewBox=%220 0 160 34%22%3E%3Cpath d=%22M0 3Q40 24 80 3T160 3%22 fill=%22none%22/%3E%3Cpath d=%22M0 3Q40 24 80 3Q120 24 160 3%22 fill=%22none%22 stroke=%22%232E5E46%22 stroke-width=%222%22/%3E%3Crect x=%2218%22 y=%2210%22 width=%224%22 height=%224%22 fill=%22%232E5E46%22/%3E%3Cpath d=%22M20 27c-4 0-5-4-4-7 1-3 2-6 4-6s3 3 4 6c1 3 0 7-4 7z%22 fill=%22%23E8403A%22/%3E%3Crect x=%2258%22 y=%2210%22 width=%224%22 height=%224%22 fill=%22%232E5E46%22/%3E%3Cpath d=%22M60 27c-4 0-5-4-4-7 1-3 2-6 4-6s3 3 4 6c1 3 0 7-4 7z%22 fill=%22%23FFC93C%22/%3E%3Crect x=%2298%22 y=%2210%22 width=%224%22 height=%224%22 fill=%22%232E5E46%22/%3E%3Cpath d=%22M100 27c-4 0-5-4-4-7 1-3 2-6 4-6s3 3 4 6c1 3 0 7-4 7z%22 fill=%22%233DB8F5%22/%3E%3Crect x=%22138%22 y=%2210%22 width=%224%22 height=%224%22 fill=%22%232E5E46%22/%3E%3Cpath d=%22M140 27c-4 0-5-4-4-7 1-3 2-6 4-6s3 3 4 6c1 3 0 7-4 7z%22 fill=%22%233CC47C%22/%3E%3C/svg%3E'); }
+.fx-lights::after { background-image: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%2234%22 viewBox=%220 0 160 34%22%3E%3Crect x=%2238%22 y=%2213%22 width=%224%22 height=%224%22 fill=%22%232E5E46%22/%3E%3Cpath d=%22M40 30c-4 0-5-4-4-7 1-3 2-6 4-6s3 3 4 6c1 3 0 7-4 7z%22 fill=%22%233CC47C%22/%3E%3Crect x=%2278%22 y=%223%22 width=%224%22 height=%224%22 fill=%22%232E5E46%22/%3E%3Cpath d=%22M80 20c-4 0-5-4-4-7 1-3 2-6 4-6s3 3 4 6c1 3 0 7-4 7z%22 fill=%22%23E8403A%22/%3E%3Crect x=%22118%22 y=%2213%22 width=%224%22 height=%224%22 fill=%22%232E5E46%22/%3E%3Cpath d=%22M120 30c-4 0-5-4-4-7 1-3 2-6 4-6s3 3 4 6c1 3 0 7-4 7z%22 fill=%22%238C5CF0%22/%3E%3C/svg%3E'); animation-delay: -.8s; }
+@keyframes fx-glow { 50% { filter: brightness(1.25) saturate(1.3); opacity: .55; } }
+
+.fx-snow { position: fixed; inset: 0; z-index: 4; overflow: hidden; pointer-events: none; color: #8FCDEE; }
+.fx-snow i { position: absolute; top: -30px; opacity: .75; animation: fx-fall linear infinite; }
+.fx-snow svg { width: 100%; }
+@keyframes fx-fall { to { transform: translate(var(--dx), calc(100vh + 60px)) rotate(240deg); } }
+.win-open .fx-snow { display: none; }
+
+/* Hero */
+.xmas .hero { padding-top: 8px; }
+.phone .fx-hat { position: absolute; z-index: 3; top: -40px; left: -30px; width: 96px; transform: rotate(-22deg); filter: drop-shadow(0 4px 6px rgba(30,42,74,.18)); }
+.xmas .hero .phone { overflow: visible; }
+.fx-gifts { position: absolute; z-index: 3; display: flex; align-items: flex-end; pointer-events: none; }
+.fx-gifts .fx-gift { width: 50px; }
+.fx-gifts .fx-gift + .fx-gift { width: 38px; margin-left: -8px; }
+.hero-media .fx-gifts { right: 4px; bottom: -6px; }
+.fx-gift { filter: drop-shadow(0 4px 5px rgba(30,42,74,.16)); animation: fx-hop 3.2s ease-in-out infinite; }
+.fx-gift + .fx-gift { animation-delay: -1.4s; }
+@keyframes fx-hop { 0%, 70%, 100% { transform: none; } 78% { transform: translateY(-9px) rotate(-6deg); } 86% { transform: translateY(0) rotate(4deg); } }
+
+/* Price: candy-cane frame */
+.xmas .price-card { border: 8px solid transparent; background: linear-gradient(var(--paper), var(--paper)) padding-box, repeating-linear-gradient(-45deg, #E8403A 0 14px, #fff 14px 28px) border-box; box-shadow: var(--shadow); }
+.xmas .ribbon { top: -23px; background: #2E9E62; color: #fff; }
+.pricing { position: relative; }
+
+/* Snowy hill above the footer */
+.fx-hill { position: relative; height: 150px; margin-top: 10px; overflow: hidden; background: linear-gradient(rgba(189,230,251,0), #CDEBFB); }
+.fx-hill + .footer { margin-top: 0; }
+.fx-ground { position: absolute; left: 0; bottom: -1px; width: 100%; height: 48px; }
+.fx-hill .fx-tree { position: absolute; bottom: 20px; width: 70px; left: 5%; }
+.fx-hill .fx-tree + .fx-tree { width: 50px; left: 72%; bottom: 26px; }
+.fx-hill .fx-tree + .fx-tree + .fx-tree { width: 84px; left: auto; right: 3%; bottom: 14px; }
+.fx-drive { position: absolute; bottom: 14px; left: 0; width: 120px; animation: fx-drive 14s linear infinite; }
+@keyframes fx-drive { from { transform: translateX(-140px); } to { transform: translateX(100vw); } }
+.fx-santa { display: block; width: 100%; animation: fx-bump .5s ease-in-out infinite; }
+@keyframes fx-bump { 50% { transform: translateY(-2px); } }
+
+/* Order window */
+.ow-main > .fx-lights { flex: none; height: 26px; margin-bottom: -6px; }
+.ow-main { position: relative; }
+.ow-art .fx-lights { position: absolute; top: 0; left: 0; right: 0; }
+.xmas .summary { border: 2px dashed #2E9E62; }
+.fx-pop { position: absolute; inset: 0; z-index: 9; display: grid; place-content: center; justify-items: center; gap: 14px; background: rgba(255, 253, 247, .96); pointer-events: none; transition: opacity .3s; }
+.fx-pop.bye { opacity: 0; }
+.fx-pop > b { font: 700 1.5rem var(--display); color: #1F7A4C; animation: fx-up .4s .75s both; }
+.fx-stage { position: relative; width: 220px; height: 250px; }
+.fx-box { position: absolute; left: 35px; bottom: 0; width: 150px; overflow: visible; animation: fx-shake .5s; }
+.fx-lid { transform-origin: 100% 40%; animation: fx-lid .5s .5s cubic-bezier(.3, 1.5, .5, 1) forwards; }
+.fx-face { position: absolute; left: 55px; bottom: 20px; width: 110px; animation: fx-face .7s .55s cubic-bezier(.2, 1.5, .4, 1) both; }
+.fx-face img { width: 110px; height: 110px; border-radius: 50%; object-fit: cover; object-position: 50% 20%; border: 5px solid #fff; box-shadow: var(--shadow); }
+.fx-face .fx-hat { position: absolute; top: -34px; left: 8px; width: 82px; transform: rotate(-10deg); }
+.fx-stage i { position: absolute; left: 105px; bottom: 100px; width: 10px; height: 10px; border-radius: 3px; opacity: 0; animation: fx-burst 1s .6s ease-out; }
+@keyframes fx-shake { 25% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } 75% { transform: rotate(-3deg); } }
+@keyframes fx-lid { to { transform: translate(34px, -26px) rotate(38deg); } }
+@keyframes fx-face { from { transform: translateY(20px) scale(.2); opacity: 0; } to { transform: translateY(-88px) scale(1); opacity: 1; } }
+@keyframes fx-burst { from { opacity: 1; transform: none; } to { opacity: 0; transform: translate(var(--x), var(--y)) rotate(300deg); } }
+@keyframes fx-up { from { opacity: 0; transform: translateY(10px); } }
+.fx-paid { display: block; width: 170px; margin: 0 auto 16px; animation: fx-in-left .8s cubic-bezier(.2, 1, .4, 1) both; }
+@keyframes fx-in-left { from { transform: translateX(-70vw); } }
+
+/* Thank-you page */
+body > .fx-lights { position: absolute; top: 0; left: 0; right: 0; z-index: 3; }
+.yay-pic .fx-hat { position: absolute; z-index: 3; top: -34px; left: -30px; width: 92px; transform: rotate(-20deg); }
+.yay-pic .fx-gifts { right: -34px; bottom: -8px; }
+.fx-mini { width: 56px; }
+.fx-fly { position: fixed; z-index: 6; left: 0; top: 14%; width: 190px; pointer-events: none; animation: fx-fly 4.5s .5s ease-in-out both; }
+@keyframes fx-fly { 0% { transform: translate(-220px, 60px) rotate(-6deg); } 50% { transform: translate(45vw, -30px) rotate(-2deg); } 100% { transform: translate(calc(100vw + 40px), 30px) rotate(6deg); } }
+
+@media (min-width: 960px) {
+  .phone .fx-hat { width: 120px; top: -52px; left: -40px; }
+  .fx-gifts .fx-gift { width: 72px; }
+  .fx-gifts .fx-gift + .fx-gift { width: 54px; }
+  .fx-hill { height: 200px; }
+  .fx-hill .fx-tree { width: 104px; }
+  .fx-hill .fx-tree + .fx-tree { width: 76px; }
+  .fx-hill .fx-tree + .fx-tree + .fx-tree { width: 126px; }
+  .fx-drive { width: 170px; animation-duration: 20s; }
+}
+@media (prefers-reduced-motion: reduce) { .fx-lights::before, .fx-lights::after, .fx-gift, .fx-santa, .fx-paid { animation: none; } .fx-fly { display: none; } .fx-drive { animation: none; transform: translateX(38vw); } }
+.xmas .yay { padding-top: 48px; }
+.xmas .yay-logo { margin-bottom: 30px; }
+@media (max-width: 599px) { .xmas .yay-pic { width: 160px; } }

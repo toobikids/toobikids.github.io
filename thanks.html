@@ -10,7 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=18">
+  <link rel="stylesheet" href="styles.css?v=22">
+  <link rel="stylesheet" href="festive.css?v=1">
   <style>
     .yay { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 20px 16px 32px; position: relative; overflow: hidden; }
     #confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
@@ -31,6 +32,11 @@
     .bar { position: relative; height: 16px; border-radius: 999px; background: var(--cream-2); overflow: hidden; }
     .bar i { position: absolute; inset: 0 auto 0 0; width: 4%; border-radius: inherit; background: repeating-linear-gradient(-45deg, var(--red) 0 12px, #F2635D 12px 24px); background-size: 34px 100%; animation: stripes .8s linear infinite; transition: width 1.2s ease; }
     .stage { margin: 10px 0 0; min-height: 1.4em; color: var(--navy-2); font-weight: 700; font-size: .95rem; }
+    .eta { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; padding: 14px; border-radius: var(--r); background: #FFF3CD; text-align: left; font-weight: 600; line-height: 1.35; }
+    .eta > span > b { font-weight: 800; }
+    .eta-num { flex: none; display: grid; place-content: center; justify-items: center; width: 78px; height: 78px; border-radius: 50%; background: var(--red); color: #fff; line-height: 1; }
+    .eta-num b { font: 700 1.9rem/1 var(--display); }
+    .eta-num small { font-size: .7rem; font-weight: 800; }
     .send-note { display: flex; gap: 10px; align-items: center; margin-top: 14px; padding: 12px 14px; border-radius: var(--r-sm); background: #E3F5FE; font-weight: 700; font-size: .95rem; text-align: left; }
     .send-note svg { width: 34px; flex: none; fill: none; stroke: var(--navy); stroke-width: 2; stroke-linejoin: round; animation: float 2.4s ease-in-out infinite; }
     .order-line { margin: 0 0 14px; color: var(--muted); font-weight: 700; }
@@ -74,6 +80,11 @@
       <p class="yay-sub" id="yaySub">We're getting <b>your little star</b> ready for the big ride.</p>
       <p class="order-line" id="orderLine" hidden>Order number <span class="order-id" id="orderId"></span></p>
 
+      <div class="eta">
+        <span class="eta-num"><b>30</b><small>minutes</small></span>
+        <span><b>Your video is being prepared!</b> It lands on your WhatsApp in about 30 minutes. That's just one bedtime story and a snack away. 🍪</span>
+      </div>
+
       <div class="build" role="status" aria-live="polite">
         <div class="build-top"><span>Your video is being made</span>
           <svg class="car" viewBox="0 0 120 60" aria-hidden="true"><path d="M14 40c0-8 6-13 14-14l14-12c3-3 7-4 11-4h22c5 0 9 2 12 6l8 10c9 1 15 6 15 14v4c0 2-2 4-4 4H18c-2 0-4-2-4-4z" fill="#E8403A"/><circle cx="34" cy="48" r="9" fill="#1E2A4A"/><circle cx="94" cy="48" r="9" fill="#1E2A4A"/></svg>
@@ -84,7 +95,7 @@
 
       <div class="send-note">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg>
-        <span>We'll send it to your <b>WhatsApp or email</b> the moment it's ready. Keep an eye out! 💌</span>
+        <span>No need to wait here. You can close this page, and we'll send it <b>straight to your phone</b>. 💌</span>
       </div>
 
       <a class="btn btn-wa" id="waBtn" href="#" target="_blank" rel="noopener" hidden>💬 Say hi on WhatsApp</a>
@@ -97,13 +108,14 @@
     <div class="must-card">
       <span class="must-step">Last step ✋</span>
       <h2 id="mustTitle">Send us a quick WhatsApp to get your video</h2>
-      <p>Your video will be delivered <b>on WhatsApp</b>. Tap below and press <b>Send</b>. Your order number is already typed for you.</p>
+      <p>Your video lands in that chat in <b>about 30 minutes</b>. 🎁 Tap below and press <b>Send</b>. Your order number is already typed for you.</p>
       <a class="btn btn-wa" id="mustBtn" href="#" rel="noopener">💬 Send on WhatsApp</a>
       <p class="must-count" id="mustCount"></p>
     </div>
   </div>
 
-  <script src="config.js?v=11"></script>
+  <script src="config.js?v=13"></script>
+  <script src="festive.js?v=1"></script>
   <script>
     (() => {
       const q = new URLSearchParams(location.search);
@@ -183,7 +195,7 @@
         .catch(() => showWa((window.SITE_CONFIG || {}).WHATSAPP_NUMBER));
 
       // Progress: friendly stages, never claims the video is finished.
-      const stages = [
+      const stages = window.TOOBI_STAGES || [
         [12, "Warming up the little red car…"],
         [30, "Painting the giant letters A to Z…"],
         [48, "Fitting the shiny number plate…"],

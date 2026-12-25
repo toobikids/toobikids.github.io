@@ -44,7 +44,7 @@
     $$("#payMethods, #payMethodsPricing").forEach(el => (el.innerHTML = pills));
 
     $("#priceCard").innerHTML = `
-      ${offerLive() ? '<span class="ribbon">Launch offer</span>' : ""}
+      ${offerLive() ? '<span class="ribbon">Christmas &amp; New Year offer</span>' : ""}
       <p class="price-name">A to Z Ride</p>
       <div><span class="big">${fmt(mk, price())}</span>${offerLive() ? `<s>${fmt(mk, mk.was)}</s>` : ""}</div>
       <ul>
@@ -62,6 +62,7 @@
       const left = offerEnd().getTime() - Date.now();
       if (left <= 0) {
         $(".offer").hidden = true;
+        $("#pricing .section-sub").hidden = true;
         renderPrices();
         return clearInterval(timer);
       }
@@ -123,6 +124,7 @@
     $("#photoNext").hidden = false;
     const pick = $("#photoPick");
     pick.textContent = "Change photo"; pick.classList.replace("btn-pay", "btn-ghost");
+    if (window.toobiGift) window.toobiGift(state.photo);
     openStep(2); // photo is in: straight to the details, no scrolling
   }
 
@@ -211,11 +213,112 @@
   }
 
   const cleanName = () => $("#childName").value.trim().replace(/\s+/g, " ");
-  // Digits with the country code. In India most parents type only 10 digits (or 0 first): add 91.
-  const phoneDigits = () => {
-    const raw = $("#whatsapp").value.trim(), d = raw.replace(/\D/g, "").replace(/^00/, "");
-    return state.market === "india" && !/^(\+|00)/.test(raw) && /^0?[6-9]\d{9}$/.test(d) ? "91" + d.slice(-10) : d;
+  /* ---------- WhatsApp number: the right count of digits for its country ----------
+     code: [name, fewest digits, most digits after the code, what a mobile starts with] */
+  const PHONE = {
+    91: ["India", 10, 10, /^[6-9]/], 971: ["UAE", 9, 9, /^5/], 966: ["Saudi", 9, 9, /^5/], 974: ["Qatar", 8, 8], 965: ["Kuwait", 8, 8],
+    968: ["Oman", 8, 8], 973: ["Bahrain", 8, 8], 1: ["US / Canada", 10, 10, /^[2-9]/], 44: ["UK", 10, 10, /^7/], 353: ["Ireland", 9, 9, /^8/],
+    61: ["Australia", 9, 9, /^4/], 64: ["New Zealand", 8, 10, /^2/], 65: ["Singapore", 8, 8, /^[89]/], 60: ["Malaysia", 9, 10, /^1/],
+    49: ["Germany", 10, 11, /^1/], 33: ["France", 9, 9, /^[67]/], 39: ["Italy", 9, 10, /^3/], 34: ["Spain", 9, 9, /^[67]/], 31: ["Netherlands", 9, 9, /^6/],
+    41: ["Switzerland", 9, 9, /^7/], 46: ["Sweden", 9, 9, /^7/], 47: ["Norway", 8, 8], 45: ["Denmark", 8, 8], 92: ["Pakistan", 10, 10, /^3/],
+    94: ["Sri Lanka", 9, 9, /^7/], 880: ["Bangladesh", 10, 10, /^1/], 977: ["Nepal", 10, 10, /^9/], 27: ["South Africa", 9, 9], 254: ["Kenya", 9, 9],
+    234: ["Nigeria", 10, 10], 81: ["Japan", 10, 10], 82: ["South Korea", 9, 10], 86: ["China", 11, 11, /^1/], 852: ["Hong Kong", 8, 8],
+    62: ["Indonesia", 9, 12, /^8/], 63: ["Philippines", 10, 10, /^9/], 66: ["Thailand", 9, 9],
   };
+  // -> { digits: "919876543210", show: "+91 9876543210" } or { error: "..." }
+  function readPhone() {
+    const raw = $("#whatsapp").value.trim();
+    let d = raw.replace(/\D/g, "");
+    if (!d) return { error: "Please type your WhatsApp number." };
+    if (/[^\d\s()+.\-]/.test(raw)) return { error: "Please use only digits in the WhatsApp number." };
+    const abroad = /^(\+|00)/.test(raw);
+    d = abroad ? d.replace(/^00/, "") : d;
+    if (!abroad && state.market === "india") {
+      // Indian parents type 10 digits, sometimes with 0 or 91 in front
+      d = "91" + (d.length === 12 && d.startsWith("91") ? d.slice(2) : d.replace(/^0/, ""));
+    }
+    const code = [3, 2, 1].map(n => d.slice(0, n)).find(c => PHONE[c]);
+    if (!code) {
+      return abroad && d.length >= 10 && d.length <= 15 ? { digits: d, show: "+" + d }
+        : { error: "Please start with + and your country code, for example +971 50 123 4567." };
+    }
+    const [name, min, max, start] = PHONE[code];
+    const rest = d.slice(code.length).replace(/^0/, "");
+    const need = min === max ? min : min + " to " + max;
+    if (rest.length < min) return { error: `This number is too short. Numbers in ${name} have ${need} digits, you typed ${rest.length}.` };
+    if (rest.length > max) return { error: `This number is too long. Numbers in ${name} have ${need} digits, you typed ${rest.length}.` };
+    if ((start && !start.test(rest)) || /^(\d)\1+$/.test(rest)) return { error: "This doesn't look like a real mobile number. Please check it." };
+    return { digits: code + rest, show: "+" + code + " " + rest };
+  }
+  const phoneDigits = () => readPhone().digits || "";
+
+  /* ---------- Email: catches missing .com, typing slips and addresses that don't exist ---------- */
+  const MAILS = ["gmail.com", "yahoo.com", "hotmail.com", "outlook.com", "icloud.com", "rediffmail.com"];
+  const KNOWN = [...MAILS, "ymail.com", "mail.com", "email.com", "live.com", "msn.com", "me.com", "mac.com", "aol.com", "googlemail.com", "yahoo.co.in", "yahoo.in", "yahoo.co.uk", "hotmail.co.uk", "outlook.in", "proton.me", "protonmail.com", "zoho.com", "gmx.com"];
+  // One slip apart: a letter missing, extra, wrong, or two swapped
+  function oneSlip(a, b) {
+    if (Math.abs(a.length - b.length) > 1) return false;
+    let i = 0; while (i < a.length && a[i] === b[i]) i++;
+    const A = a.slice(i), B = b.slice(i);
+    return A.slice(1) === B.slice(1) || A.slice(1) === B || A === B.slice(1) || (A[0] === B[1] && A[1] === B[0] && A.slice(2) === B.slice(2));
+  }
+  function readEmail() {
+    const v = $("#email").value.trim(), at = v.lastIndexOf("@");
+    if (!v) return { error: "Please type your email address." };
+    if (at < 1) return { error: "The email needs an @, for example name@gmail.com." };
+    const user = v.slice(0, at), dom = v.slice(at + 1).toLowerCase();
+    if (!KNOWN.includes(dom)) {
+      const base = dom.split(".")[0];
+      const guess = MAILS.find(x => oneSlip(dom, x) || (base === "gmail" && x === "gmail.com") || (!dom.includes(".") && (x.split(".")[0] === dom || oneSlip(dom, x.split(".")[0]))));
+      if (guess) return { error: `Please check the email. Did you mean ${user}@${guess}?`, fix: user + "@" + guess };
+    }
+    if (!/^[A-Za-z0-9._%+'-]+$/.test(user) || /^\.|\.$|\.\./.test(user) || !/^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/.test(dom)) {
+      return { error: "This email is not complete. It should look like name@gmail.com." };
+    }
+    if (dom === "gmail.com" && user.split("+")[0].replace(/\./g, "").length < 6) return { error: "This Gmail address is too short. Please check it." };
+    return { email: user + "@" + dom, dom };
+  }
+  // Does this mail domain exist? Only the part after @ is looked up. No answer in time = let them pass.
+  const domains = {};
+  function domainExists(dom) {
+    if (KNOWN.includes(dom)) return Promise.resolve(true);
+    const ask = type => fetch(`https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(dom)}&type=${type}`, { headers: { accept: "application/dns-json" } }).then(r => r.json());
+    return domains[dom] = domains[dom] || Promise.race([
+      ask("MX").then(async r => r.Status === 3 ? false : r.Status !== 0 || (r.Answer || []).some(a => a.type === 15 && !/^0 \.$/.test(a.data)) || ((await ask("A")).Answer || []).length > 0),
+      new Promise(ok => setTimeout(() => ok(true), 3000)),
+    ]).catch(() => true);
+  }
+
+  // Shows what is wrong and marks the box
+  function detailsError(box, r) {
+    const e = $('[data-for="details"]');
+    e.textContent = r.error;
+    if (r.fix) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "fix"; b.textContent = "Yes, use it";
+      b.addEventListener("click", () => { $("#email").value = r.fix; clearDetails(); });
+      e.append(" ", b);
+    }
+    box.setAttribute("aria-invalid", "true");
+    box.focus({ preventScroll: true });
+    box.scrollIntoView({ block: "center" });
+    return false;
+  }
+  function clearDetails() {
+    $('[data-for="details"]').textContent = "";
+    $$("#childName, #whatsapp, #email").forEach(b => b.removeAttribute("aria-invalid"));
+  }
+  // Details -> pay: everything typed must be right first
+  async function detailsNext() {
+    if (!validate(2)) return;
+    const { email, dom } = readEmail(), b = $('[data-step="2"] [data-next]');
+    b.disabled = true;
+    const real = await domainExists(dom);
+    b.disabled = false;
+    if (state.step !== 2 || $("#orderWin").hidden || readEmail().email !== email) return;
+    if (!real) return detailsError($("#email"), { error: `We can't find “${dom}”. Please check the part after @.` });
+    openStep(3);
+  }
 
   function validate(step) {
     if (step === 1) {
@@ -223,14 +326,13 @@
       return true;
     }
     if (step === 2) {
-      const e = $('[data-for="details"]');
+      clearDetails();
       const name = cleanName();
-      if (!name || !/^[A-Za-z][A-Za-z .'-]*$/.test(name)) { e.textContent = "Please type your child's name in English letters (A–Z)."; $("#childName").focus(); return false; }
-      const d = phoneDigits();
-      if (d.length < 8 || d.length > 15) { e.textContent = "Please check the WhatsApp number."; $("#whatsapp").focus(); return false; }
-      const em = $("#email");
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em.value.trim())) { e.textContent = "Please check the email address."; em.focus(); return false; }
-      e.textContent = "";
+      if (!name || !/^[A-Za-z][A-Za-z .'-]*$/.test(name)) return detailsError($("#childName"), { error: "Please type your child's name in English letters (A–Z)." });
+      const ph = readPhone();
+      if (ph.error) return detailsError($("#whatsapp"), ph);
+      const em = readEmail();
+      if (em.error) return detailsError($("#email"), em);
       return true;
     }
     if (step === 3) {
@@ -248,9 +350,12 @@
       <img src="${state.photo}" alt="">
       <dl>
         <dt>Name</dt><dd>${esc(cleanName())}</dd>
-        <dt>WhatsApp</dt><dd>+${esc(phoneDigits())}</dd>
-        <dt>Price</dt><dd>${fmt(m(), price())}</dd>
-      </dl>`;
+        <dt>WhatsApp</dt><dd>${esc(readPhone().show || "")}</dd>
+        <dt>Email</dt><dd>${esc(readEmail().email || "")}</dd>
+        <dt>Price</dt><dd>${fmt(m(), price())}${offerLive() ? ` <s>${fmt(m(), m().was)}</s>` : ""}</dd>
+      </dl>
+      <p class="sum-check">Your video goes to this number. Is it right? <button type="button" class="fix" id="sumEdit">Change</button></p>`;
+    $("#sumEdit").addEventListener("click", () => openStep(2));
   }
 
   function setupForm() {
@@ -266,15 +371,16 @@
     };
     ["pointerdown", "focusin", "change"].forEach(ev => form.addEventListener(ev, warm, { once: true, passive: true }));
     $("#childName").addEventListener("input", () => ($("#nameCount").textContent = cleanName().length));
-    $$("[data-next]").forEach(b => b.addEventListener("click", () => validate(state.step) && openStep(state.step + 1)));
+    $$("[data-next]").forEach(b => b.addEventListener("click", () => (state.step === 2 ? detailsNext() : validate(state.step) && openStep(state.step + 1))));
     $$("[data-back]").forEach(b => b.addEventListener("click", () => openStep(state.step - 1)));
+    $$("#childName, #whatsapp, #email").forEach(b => b.addEventListener("input", clearDetails));
     // "Next" / "Go" on the phone keyboard: next box, and after the last one the next step
     const boxes = [$("#childName"), $("#whatsapp"), $("#email")];
     boxes.forEach((b, i) => b.addEventListener("keydown", e => {
       if (e.key !== "Enter" || e.isComposing) return;
       e.preventDefault();
       if (boxes[i + 1]) return boxes[i + 1].focus();
-      if (validate(2)) { b.blur(); openStep(3); }
+      b.blur(); detailsNext();
     }));
     $$("#consentParent, #consentPrivacy").forEach(c => c.addEventListener("change", () => ($('[data-for="consent"]').textContent = "")));
 
@@ -292,7 +398,7 @@
         amount: price(),
         currency: mk.currency.trim(),
         whatsapp: "+" + phoneDigits(),
-        email: $("#email").value.trim(),
+        email: readEmail().email,
         consentParent: true,
         consentPrivacy: true,
         consentAt: new Date().toISOString(),
@@ -418,6 +524,7 @@
     d.className = "paid-now"; d.setAttribute("role", "status");
     d.innerHTML = "<div><h2>Payment received! 🎉</h2><p>One moment, please keep this page open…</p></div>";
     document.body.appendChild(d);
+    if (window.toobiPaid) window.toobiPaid(d);
   }
 
   function buildPayUrl(mk, orderId, o) {
