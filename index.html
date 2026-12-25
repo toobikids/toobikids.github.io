@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=18">
+  <link rel="stylesheet" href="styles.css?v=19">
 </head>
 <body>
 
@@ -111,6 +111,7 @@
     <div class="order-head">
       <h2>Make my video</h2>
       <p class="section-sub">Three quick steps. Payment comes last.</p>
+      <a class="btn btn-pay order-start" href="#order">📷 Add their photo</a>
       <div class="morph" aria-hidden="true">
         <div class="m-layer m-photo">
           <img class="m-real" src="assets/real-photo.jpg" alt="" width="640" height="800" loading="lazy">
@@ -126,100 +127,6 @@
       </div>
     </div>
 
-    <ol class="progress" aria-hidden="true">
-      <li class="on">Photo</li><li>Details</li><li>Pay</li>
-    </ol>
-
-    <form id="orderForm" novalidate>
-      <!-- Step 1 -->
-      <fieldset class="panel" data-step="1">
-        <legend>Your little one's photo</legend>
-        <label class="drop" id="drop" for="photo">
-          <input type="file" id="photo" name="photo" accept="image/jpeg,image/png,image/heic,image/heif,image/webp" hidden>
-          <img id="photoPreview" alt="" hidden>
-          <span class="drop-empty" id="dropEmpty">
-            <span class="drop-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.5" r="3.5"/></svg></span>
-            <b>Tap to choose a photo</b>
-            <small>JPG or PNG, up to 15 MB</small>
-          </span>
-        </label>
-        <div class="photo-guide" id="photoGuide">
-          <p class="pg-note">📸 Please use a <b>clear photo where your child's face is easy to see</b>. We turn this face into the cartoon star!</p>
-          <div class="pg-cols">
-            <ul class="pg-good">
-              <li>Face looking at the camera</li>
-              <li>Bright light, sharp photo</li>
-              <li>Only your child in it</li>
-            </ul>
-            <ul class="pg-bad">
-              <li>Back turned or side face</li>
-              <li>Blurry, dark or far away</li>
-              <li>Sunglasses, masks or filters</li>
-            </ul>
-          </div>
-        </div>
-        <p class="err" data-for="photo"></p>
-        <button class="btn btn-block" type="button" data-next>Next: details</button>
-      </fieldset>
-
-      <!-- Step 2 -->
-      <fieldset class="panel" data-step="2" hidden>
-        <legend>A few details</legend>
-        <label class="field">
-          <span>Your little one's name <small>(for the number plate)</small></span>
-          <input type="text" name="childName" id="childName" maxlength="12" autocomplete="off" placeholder="e.g. Ayaan" required>
-          <small class="hint-row"><span class="hint-tip">A–Z only · check the spelling</span><span class="hint"><span id="nameCount">0</span>/12</span></small>
-        </label>
-        <label class="field">
-          <span>WhatsApp number <small>(with country code)</small></span>
-          <input type="tel" name="whatsapp" id="whatsapp" inputmode="tel" autocomplete="tel" placeholder="+91 98765 43210" required>
-          <small class="hint-tip">Your video is sent here, so please check it</small>
-        </label>
-        <label class="field">
-          <span>Email</span>
-          <input type="email" name="email" id="email" autocomplete="email" placeholder="you@example.com" required>
-          <small class="hint-tip">For your receipt and a backup link</small>
-        </label>
-        <p class="err" data-for="details"></p>
-        <div class="row">
-          <button class="btn btn-ghost" type="button" data-back>Back</button>
-          <button class="btn" type="button" data-next>Next: pay</button>
-        </div>
-      </fieldset>
-
-      <!-- Step 3 -->
-      <fieldset class="panel" data-step="3" hidden>
-        <legend>Check and pay</legend>
-        <div class="summary" id="summary"></div>
-        <label class="consent">
-          <input type="checkbox" name="consentParent" id="consentParent" required>
-          <span>I am this child's <b>parent or legal guardian</b>, and I allow Toobi to use this photo only to make this video.</span>
-        </label>
-        <label class="consent">
-          <input type="checkbox" name="consentPrivacy" id="consentPrivacy" required>
-          <span>I have read the <a href="#privacy">privacy promise</a>: the photo is <b>deleted within 7 days after delivery</b> and never used for anything else.</span>
-        </label>
-        <p class="err" data-for="consent"></p>
-        <div class="row">
-          <button class="btn btn-ghost" type="button" data-back>Back</button>
-          <button class="btn btn-pay" type="submit" id="payBtn">Pay ₹499</button>
-        </div>
-        <ul class="pay-trust">
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z"/></svg>Secure payment</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 16 0v5a2 2 0 0 1-2 2h-2v-6h4M4 13h4v6H6a2 2 0 0 1-2-2z"/></svg>WhatsApp help</li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg>Sent to your phone</li>
-        </ul>
-        <div class="pm-list pm-small" id="payMethods"></div>
-        <p class="secure">Payment by <span id="providerName">Razorpay</span>.</p>
-      </fieldset>
-
-      <!-- Done (only if payment link is missing after saving) -->
-      <div class="panel done" id="done" hidden>
-        <img class="done-logo" src="assets/toobi-logo.svg" alt="" width="120" height="43">
-        <h3 id="doneTitle">Thank you!</h3>
-        <p id="doneText"></p>
-      </div>
-    </form>
   </section>
 
   <!-- PRICING -->
@@ -346,10 +253,134 @@
   <p class="small">© 2026 Toobi. All characters and artwork are our own.</p>
 </footer>
 
+<!-- ORDER WINDOW: opens over the page, its buttons are always on screen -->
+<div class="order-win" id="orderWin" role="dialog" aria-modal="true" aria-label="Make my video" tabindex="-1" hidden>
+  <div class="ow-card">
+    <div class="ow-art" aria-hidden="true">
+      <img src="assets/poster-vertical.jpg" alt="" width="540" height="960" loading="lazy">
+      <span>✨ Your little star!</span>
+    </div>
+    <div class="ow-main">
+      <div class="ow-top">
+        <img src="assets/toobi-logo.svg" alt="" width="72" height="26">
+        <button type="button" class="ow-close" id="orderClose" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+    <ol class="progress" aria-hidden="true">
+      <li class="on">Photo</li><li>Details</li><li>Pay</li>
+    </ol>
+
+    <form id="orderForm" novalidate>
+      <!-- Step 1 -->
+      <fieldset class="panel" data-step="1">
+        <legend>Your little one's photo</legend>
+        <label class="drop" id="drop" for="photo">
+          <input type="file" id="photo" name="photo" accept="image/jpeg,image/png,image/heic,image/heif,image/webp" hidden>
+          <img id="photoPreview" alt="" hidden>
+          <span class="drop-empty" id="dropEmpty">
+            <span class="drop-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 8a2 2 0 0 1 2-2h2l1.5-2h5L16 6h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.5" r="3.5"/></svg></span>
+            <b>Tap to choose a photo</b>
+            <small>JPG or PNG, up to 15 MB</small>
+          </span>
+        </label>
+        <div class="photo-guide" id="photoGuide">
+          <p class="pg-note">📸 Please use a <b>clear photo where your child's face is easy to see</b>. We turn this face into the cartoon star!</p>
+          <div class="pg-cols">
+            <ul class="pg-good">
+              <li>Face looking at the camera</li>
+              <li>Bright light, sharp photo</li>
+              <li>Only your child in it</li>
+            </ul>
+            <ul class="pg-bad">
+              <li>Back turned or side face</li>
+              <li>Blurry, dark or far away</li>
+              <li>Sunglasses, masks or filters</li>
+            </ul>
+          </div>
+        </div>
+        <div class="next-bar">
+          <p class="err" data-for="photo"></p>
+          <div class="row">
+            <button class="btn btn-pay" type="button" id="photoPick">📷 Choose a photo</button>
+            <button class="btn" type="button" id="photoNext" data-next hidden>Next: details</button>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- Step 2 -->
+      <fieldset class="panel" data-step="2" hidden>
+        <legend>A few details</legend>
+        <div class="photo-ok">
+          <img id="photoMini" alt="">
+          <span><b>Photo added ✓</b><small>Is the face clear? If not, change it.</small></span>
+          <button type="button" id="photoChange">Change</button>
+        </div>
+        <label class="field">
+          <span>Your little one's name <small>(for the number plate)</small></span>
+          <input type="text" name="childName" id="childName" enterkeyhint="next" maxlength="12" autocomplete="off" placeholder="e.g. Ayaan" required>
+          <small class="hint-row"><span class="hint-tip">A–Z only · check the spelling</span><span class="hint"><span id="nameCount">0</span>/12</span></small>
+        </label>
+        <label class="field">
+          <span>WhatsApp number <small>(with country code)</small></span>
+          <input type="tel" name="whatsapp" id="whatsapp" enterkeyhint="next" inputmode="tel" autocomplete="tel" placeholder="+91 98765 43210" required>
+          <small class="hint-tip">Your video is sent here, so please check it</small>
+        </label>
+        <label class="field">
+          <span>Email</span>
+          <input type="email" name="email" id="email" enterkeyhint="go" autocomplete="email" placeholder="you@example.com" required>
+          <small class="hint-tip">For your receipt and a backup link</small>
+        </label>
+        <div class="next-bar">
+          <p class="err" data-for="details"></p>
+          <div class="row">
+            <button class="btn btn-ghost" type="button" data-back>Back</button>
+            <button class="btn" type="button" data-next>Next: pay</button>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- Step 3 -->
+      <fieldset class="panel" data-step="3" hidden>
+        <legend>Check and pay</legend>
+        <div class="summary" id="summary"></div>
+        <label class="consent">
+          <input type="checkbox" name="consentParent" id="consentParent" required>
+          <span>I am this child's <b>parent or legal guardian</b>, and I allow Toobi to use this photo only to make this video.</span>
+        </label>
+        <label class="consent">
+          <input type="checkbox" name="consentPrivacy" id="consentPrivacy" required>
+          <span>I have read the <a href="privacy.html" target="_blank" rel="noopener">privacy promise</a>: the photo is <b>deleted within 7 days after delivery</b> and never used for anything else.</span>
+        </label>
+        <ul class="pay-trust">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z"/></svg>Secure payment</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 16 0v5a2 2 0 0 1-2 2h-2v-6h4M4 13h4v6H6a2 2 0 0 1-2-2z"/></svg>WhatsApp help</li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg>Sent to your phone</li>
+        </ul>
+        <div class="pm-list pm-small" id="payMethods"></div>
+        <p class="secure">Payment by <span id="providerName">Razorpay</span>.</p>
+        <div class="next-bar">
+          <p class="err" data-for="consent"></p>
+          <div class="row">
+            <button class="btn btn-ghost" type="button" data-back>Back</button>
+            <button class="btn btn-pay" type="submit" id="payBtn">Pay ₹499</button>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- Done (only if payment link is missing after saving) -->
+      <div class="panel done" id="done" hidden>
+        <img class="done-logo" src="assets/toobi-logo.svg" alt="" width="120" height="43">
+        <h3 id="doneTitle">Thank you!</h3>
+        <p id="doneText"></p>
+      </div>
+    </form>
+    </div>
+  </div>
+</div>
+
 <a class="sticky-cta" id="stickyCta" href="#order">Make my little star's video ✨</a>
 
 <script src="config.js?v=11"></script>
 <script src="content.js?v=4"></script>
-<script src="app.js?v=16"></script>
+<script src="app.js?v=18"></script>
 </body>
 </html>

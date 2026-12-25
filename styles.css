@@ -596,6 +596,62 @@ a.ct:hover { transform: translateY(-2px); }
 /* ---------- Details step: short hints ---------- */
 .hint-row { display: flex; justify-content: space-between; gap: 10px; }
 .hint-tip { font-size: .84rem; }
+.photo-ok { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; padding: 8px 12px 8px 8px; border-radius: var(--r-sm); background: var(--cream); }
+.photo-ok img { width: 48px; height: 48px; flex: none; border-radius: 12px; object-fit: cover; }
+.photo-ok b { flex: 1; }
+.photo-ok button { min-height: 44px; padding: 0 10px; border: 0; background: none; color: var(--red-ink); font: 800 .95rem var(--text); text-decoration: underline; cursor: pointer; }
+
+/* ---------- Order window: full screen on phones, a card on computers ---------- */
+.order-start { margin: 0 auto; min-width: min(100%, 300px); }
+.order-head { text-align: center; }
+.photo-ok span { flex: 1; line-height: 1.25; }
+.photo-ok small { display: block; color: var(--muted); font-size: .82rem; }
+[hidden].photo-guide, [hidden].btn, [hidden].panel, [hidden].order-win { display: none; }
+html.win-open { overflow: hidden; }
+.order-win { position: fixed; left: 0; right: 0; top: 0; height: 100vh; height: 100dvh; z-index: 50; background: var(--cream); outline: 0; animation: ow-in .22s ease-out; }
+@keyframes ow-in { from { opacity: 0; transform: translateY(14px); } }
+.ow-card, .ow-main { height: 100%; }
+.ow-main { display: flex; flex-direction: column; background: var(--paper); }
+.ow-art { display: none; }
+.ow-top { flex: none; display: flex; align-items: center; justify-content: space-between; padding: calc(6px + env(safe-area-inset-top, 0px)) 8px 0 18px; }
+.ow-close { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: var(--navy); cursor: pointer; }
+.ow-close:hover { background: var(--cream-2); }
+.ow-close svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.order-win .progress { flex: none; margin: 4px 18px 0; }
+.order-win .progress li { padding: 5px 4px; }
+.order-win form { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain; }
+.order-win .panel { display: flex; flex-direction: column; flex: 1 0 auto; min-width: 0; padding: 14px 18px 0; border-radius: 0; box-shadow: none; }
+.order-win .panel legend { float: left; padding: 0; margin: 0 0 10px; }
+.order-win .panel > * { flex: none; }
+.order-win .drop { min-height: 170px; }
+.order-win .drop img { max-height: 38vh; }
+.order-win .field { gap: 4px; margin-bottom: 12px; }
+.next-bar { position: sticky; bottom: 0; z-index: 5; margin: auto -18px 0; padding: 10px 18px calc(12px + env(safe-area-inset-bottom, 0px)); background: var(--paper); box-shadow: 0 -8px 16px -12px rgba(30, 42, 74, .28); }
+.next-bar .err { min-height: 0; margin: 0 0 8px; }
+.next-bar .err:empty { display: none; }
+.order-win .pay-trust { margin-top: 4px; }
+.order-win .secure { margin: 8px 0 12px; }
+.order-win .done { justify-content: center; }
+
+@media (min-width: 960px) {
+  .order { grid-template-columns: 1fr 420px; grid-template-areas: "head"; }
+  .order-head { grid-area: auto; grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 380px; grid-template-rows: 1fr auto auto 1fr; column-gap: 64px; text-align: left; }
+  .order-head h2 { align-self: end; }
+  .order-start { justify-self: start; align-self: start; margin: 12px 0 0; }
+  .order-head .morph { grid-column: 2; grid-row: 1 / -1; width: 100%; }
+
+  .order-win { display: grid; place-items: center; padding: 24px; background: rgba(30, 42, 74, .55); animation: none; }
+  .ow-card { display: grid; grid-template-columns: 340px 520px; height: min(660px, 100%); border-radius: var(--r-lg); overflow: hidden; background: var(--paper); box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .5); animation: ow-in .22s ease-out; }
+  .ow-main { min-height: 0; }
+  .ow-art { display: block; position: relative; min-height: 0; }
+  .ow-art img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+  .ow-art span { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); padding: 8px 18px; border-radius: 999px; background: var(--yellow); font: 700 1rem var(--display); white-space: nowrap; }
+  .ow-top { padding: 12px 14px 0 28px; }
+  .order-win .progress { margin-inline: 28px; }
+  .order-win .panel { padding-inline: 28px; }
+  .next-bar { margin-inline: -28px; padding-inline: 28px; }
+}
+@media (prefers-reduced-motion: reduce) { .order-win, .ow-card { animation: none; } }
 
 /* ---------- Reviews: one draggable row ---------- */
 .review-list.dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }

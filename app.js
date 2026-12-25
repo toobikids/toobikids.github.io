@@ -91,38 +91,39 @@
   const input = $("#photo");
   function setupPhoto() {
     $("#heroUpload").addEventListener("click", () => input.click());
-    input.addEventListener("change", () => input.files[0] && takePhoto(input.files[0], true));
+    input.addEventListener("change", () => input.files[0] && takePhoto(input.files[0]));
+    ["#photoChange", "#photoPick"].forEach(id => $(id).addEventListener("click", () => input.click()));
     const drop = $("#drop");
     ["dragenter", "dragover"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("drag"); }));
     ["dragleave", "drop"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("drag"); }));
-    drop.addEventListener("drop", e => e.dataTransfer.files[0] && takePhoto(e.dataTransfer.files[0], false));
+    drop.addEventListener("drop", e => e.dataTransfer.files[0] && takePhoto(e.dataTransfer.files[0]));
   }
 
-  async function takePhoto(file, scroll) {
+  async function takePhoto(file) {
     const err = $('[data-for="photo"]');
     err.textContent = "";
+    // A photo we can't use: open the photo step with the message
+    const fail = text => { openStep(1); err.textContent = text; };
     if (!file.type.startsWith("image/") && !/\.(heic|heif)$/i.test(file.name)) {
-      err.textContent = "Please choose a photo (JPG or PNG).";
-      return;
+      return fail("Please choose a photo (JPG or PNG).");
     }
     if (file.size > 15 * 1024 * 1024) {
-      err.textContent = "That photo is too big. Please choose one under 15 MB.";
-      return;
+      return fail("That photo is too big. Please choose one under 15 MB.");
     }
     try {
       state.photo = await resize(file, 1600);
     } catch (e) {
-      state.photo = null;
-      err.textContent = "We couldn't open that photo. Please choose a JPG or PNG (on iPhone: share as 'Most Compatible').";
-      return;
+      return fail("We couldn't open that photo. Please choose a JPG or PNG (on iPhone: share as 'Most Compatible').");
     }
     const img = $("#photoPreview");
     img.src = state.photo; img.alt = "Your child's photo"; img.hidden = false;
     $("#dropEmpty").hidden = true;
-    if (scroll) {
-      goStep(1);
-      $("#order").scrollIntoView({ behavior: "smooth" });
-    }
+    $("#photoGuide").hidden = true;
+    $("#photoMini").src = state.photo;
+    $("#photoNext").hidden = false;
+    const pick = $("#photoPick");
+    pick.textContent = "Change photo"; pick.classList.replace("btn-pay", "btn-ghost");
+    openStep(2); // photo is in: straight to the details, no scrolling
   }
 
   function resize(file, max) {
@@ -151,6 +152,62 @@
       li.classList.toggle("done", i + 1 < n);
     });
     if (n === 3) { renderSummary(); prepareOrder(); }
+  }
+
+  /* ---------- Order window ----------
+     Every step is one entry in the browser history, so the phone's own Back goes one step back
+     and never leaves the site with a half-filled form. */
+  const win = $("#orderWin");
+  let opener = null;
+  function openStep(n) {
+    const now = win.hidden ? 0 : state.step;
+    if (n < now) return history.go(n - now);            // popstate shows the step
+    for (let s = now + 1; s <= n; s++) {
+      const depth = ((history.state && history.state.depth) || 0) + 1;
+      history.pushState({ win: s, depth }, "");
+    }
+    showStep(n);
+  }
+  function showStep(n) {
+    if (win.hidden) {
+      opener = document.activeElement;
+      win.hidden = false;
+      document.documentElement.classList.add("win-open");
+      $$(".topbar, main, .footer, .sticky-cta").forEach(el => (el.inert = true));
+      fitWin();
+    }
+    goStep(n);
+    $("#orderForm").scrollTop = 0;
+    win.focus({ preventScroll: true });
+  }
+  function hideWin() {
+    if (win.hidden) return;
+    win.hidden = true;
+    document.documentElement.classList.remove("win-open");
+    $$(".topbar, main, .footer, .sticky-cta").forEach(el => (el.inert = false));
+    if (opener && opener.focus) opener.focus({ preventScroll: true });
+  }
+  // Keep the window inside the part of the screen the phone keyboard leaves free
+  function fitWin() {
+    const v = window.visualViewport;
+    if (!v || win.hidden || v.scale > 1.01) return;
+    win.style.height = v.height + "px";
+    win.style.top = v.offsetTop + "px";
+    const box = document.activeElement;
+    if (box && box.matches("#orderForm .field input")) box.scrollIntoView({ block: "center" });
+  }
+  function setupWin() {
+    $$('a[href="#order"]').forEach(a => a.addEventListener("click", e => { e.preventDefault(); openStep(state.photo ? 2 : 1); }));
+    const close = () => history.go(-((history.state && history.state.depth) || 1));
+    $("#orderClose").addEventListener("click", close);
+    win.addEventListener("keydown", e => e.key === "Escape" && close());
+    window.addEventListener("popstate", e => {
+      const n = e.state && e.state.win;
+      if (n) showStep(state.photo ? n : 1); else hideWin();
+    });
+    if (window.visualViewport) ["resize", "scroll"].forEach(ev => visualViewport.addEventListener(ev, fitWin));
+    // "Make my video" on the policy pages links to index.html#order
+    if (location.hash === "#order" && !history.state) openStep(1);
   }
 
   const cleanName = () => $("#childName").value.trim().replace(/\s+/g, " ");
@@ -209,14 +266,22 @@
     };
     ["pointerdown", "focusin", "change"].forEach(ev => form.addEventListener(ev, warm, { once: true, passive: true }));
     $("#childName").addEventListener("input", () => ($("#nameCount").textContent = cleanName().length));
-    $$("[data-next]").forEach(b => b.addEventListener("click", () => validate(state.step) && goStep(state.step + 1)));
-    $$("[data-back]").forEach(b => b.addEventListener("click", () => goStep(state.step - 1)));
+    $$("[data-next]").forEach(b => b.addEventListener("click", () => validate(state.step) && openStep(state.step + 1)));
+    $$("[data-back]").forEach(b => b.addEventListener("click", () => openStep(state.step - 1)));
+    // "Next" / "Go" on the phone keyboard: next box, and after the last one the next step
+    const boxes = [$("#childName"), $("#whatsapp"), $("#email")];
+    boxes.forEach((b, i) => b.addEventListener("keydown", e => {
+      if (e.key !== "Enter" || e.isComposing) return;
+      e.preventDefault();
+      if (boxes[i + 1]) return boxes[i + 1].focus();
+      if (validate(2)) { b.blur(); openStep(3); }
+    }));
     $$("#consentParent, #consentPrivacy").forEach(c => c.addEventListener("change", () => ($('[data-for="consent"]').textContent = "")));
 
     form.addEventListener("submit", async e => {
       e.preventDefault();
-      if (!validate(1)) return goStep(1);
-      if (!validate(2)) return goStep(2);
+      if (!validate(1)) return openStep(1);
+      if (!validate(2)) return openStep(2);
       if (!validate(3)) return;
 
       const mk = m();
@@ -382,7 +447,6 @@
       $("#doneTitle").textContent = "Order saved!";
       $("#doneText").innerHTML = `Your order number is<br><span class="order-id">${esc(orderId)}</span><br>We'll message you on WhatsApp with the payment link.`;
     }
-    done.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 
   /* ---------- Sticky CTA + contact ---------- */
@@ -473,6 +537,7 @@
   setupVideo();
   setupPhoto();
   setupForm();
+  setupWin();
   setupSticky();
   setupContact();
   setupReviews();
