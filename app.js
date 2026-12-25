@@ -474,7 +474,7 @@
     try { await loadCheckout(); } catch (err) { return reset("Payment page didn't load. Please check your internet and try again."); }
     btn.textContent = "Opening payment…";
     let paid = false, saveFailed = false, left = false;
-    keepOrder({ id: orderId, rzp: rz.orderId, name: o.childName, at: Date.now() });
+    keepOrder({ id: orderId, rzp: rz.orderId, name: o.childName, at: Date.now(), amount: rz.amount, currency: rz.currency });
     // Back from Google Pay or another payment app: ask our server, which asks Razorpay. Often faster than the checkout itself.
     const back = async () => {
       if (document.hidden) { left = true; return; }
@@ -527,6 +527,7 @@
     // Retry reuses the same Razorpay order instead of saving a new one.
     btn.onclick = ev => { if (!btn.disabled) { ev.preventDefault(); btn.disabled = true; rzp.open(); } };
     rzp.open();
+    if (window.toobiTrack) window.toobiTrack("InitiateCheckout", { value: rz.amount / 100, currency: rz.currency, num_items: 1 }, orderId + "-start");
     const saved = save ? save() : null;
     if (saved && !(await saved) && !paid) {                    // never take money for an order we don't have
       saveFailed = true; prepared = null; btn.onclick = null;
@@ -541,7 +542,7 @@
   const askPaid = (orderId, rzpOrder) => post({ action: "status", orderId, rzpOrder }).catch(() => ({}));
   function goThanks(orderId, busy) {
     const o = lastOrder();
-    if (o && o.id === orderId) keepOrder({ id: o.id, name: o.name, at: o.at, paid: Date.now() });
+    if (o && o.id === orderId) keepOrder(Object.assign({}, o, { paid: Date.now() }));
     try { if (busy) sessionStorage.setItem("toobiBusy:" + orderId, "1"); } catch (err) {}
     if (!$(".paid-now")) showPaid();
     window.location.href = "thanks?order=" + encodeURIComponent(orderId);
