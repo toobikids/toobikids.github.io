@@ -358,6 +358,13 @@
     $("#sumEdit").addEventListener("click", () => openStep(2));
   }
 
+  /* Roughly which state the order comes from (functions/where.js). Never waited for: without an answer the order goes out as usual. */
+  let homeState = "";
+  function findState() {
+    try { if (localStorage.getItem("toobiNoAds") === "1") return; } catch (err) {}   // switched off on the Privacy page
+    fetch("/where", { cache: "no-store" }).then(r => r.json()).then(d => (homeState = String(d.state || "").slice(0, 60))).catch(() => {});
+  }
+
   function setupForm() {
     const form = $("#orderForm");
     // Speed: as soon as the parent starts the form, wake the order server (it sleeps when idle)
@@ -367,6 +374,7 @@
       if (warmed || !C.ORDER_ENDPOINT) return;
       warmed = true;
       fetch(C.ORDER_ENDPOINT, { mode: "no-cors", cache: "no-store" }).catch(() => {});
+      findState();
       if (state.market === "india") loadCheckout().catch(() => {});
     };
     ["pointerdown", "focusin", "change"].forEach(ev => form.addEventListener(ev, warm, { once: true, passive: true }));
@@ -402,6 +410,7 @@
         consentParent: true,
         consentPrivacy: true,
         consentAt: new Date().toISOString(),
+        state: homeState,
         from: window.toobiFrom || "", // which ad or site brought the parent (pixel.js)
         photo: state.photo, // data:image/jpeg;base64,...
       };
