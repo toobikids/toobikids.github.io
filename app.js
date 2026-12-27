@@ -402,6 +402,7 @@
         consentParent: true,
         consentPrivacy: true,
         consentAt: new Date().toISOString(),
+        from: window.toobiFrom || "", // which ad or site brought the parent (pixel.js)
         photo: state.photo, // data:image/jpeg;base64,...
       };
 

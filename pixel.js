@@ -1,7 +1,7 @@
 /* Meta Pixel: tells Meta only that a page was seen, a payment was started or an order was paid.
    Never pass names, phone numbers, emails or photos to toobiTrack: only a value, a currency and the order number. */
 (() => {
-  const ID = "2389850228431228", OFF = "toobiNoAds";
+  const ID = "2389850228431228", OFF = "toobiNoAds", FROM = "toobiFrom";
   let allowed = false;
   try {
     // Only where we advertise and can take payment (India). Other countries need a consent box first.
@@ -16,7 +16,7 @@
     const isOff = () => { try { return localStorage.getItem(OFF) === "1"; } catch (e) { return false; } };
     const show = () => (sw.textContent = isOff() ? "Ad measurement is off. Turn it on" : "Turn off ad measurement");
     sw.addEventListener("click", () => {
-      try { isOff() ? localStorage.removeItem(OFF) : localStorage.setItem(OFF, "1"); } catch (e) {}
+      try { isOff() ? localStorage.removeItem(OFF) : (localStorage.setItem(OFF, "1"), localStorage.removeItem(FROM)); } catch (e) {}
       if (isOff()) ["_fbp", "_fbc"].forEach(c => ["", "; domain=" + location.hostname, "; domain=." + location.hostname].forEach(d => (document.cookie = c + "=; path=/; max-age=0" + d)));
       show();
     });
@@ -26,6 +26,22 @@
 
   window.toobiTrack = () => {};
   if (!allowed) return;
+
+  /* Which ad or site brought the parent. Goes only into our own order list (app.js), nowhere else.
+     Our ads carry utm_campaign and utm_content (the ad name). An ad is remembered for 7 days, the same as Meta counts. */
+  try {
+    const q = new URLSearchParams(location.search), get = k => (q.get(k) || "").trim().slice(0, 80);
+    const host = document.referrer ? new URL(document.referrer).hostname.replace(/^(www|m|l|lm)\./, "") : "";
+    let from = "", ad = false;
+    if (get("utm_content") || get("utm_campaign")) { ad = true; from = "Ad: " + [get("utm_content"), get("utm_campaign")].filter(Boolean).join(" / "); }
+    else if (q.get("fbclid")) from = "Facebook or Instagram (ad or post)";
+    else if (host && host !== location.hostname && !/razorpay/.test(host)) from = host;
+    let old = null;
+    try { old = JSON.parse(localStorage.getItem(FROM)); } catch (e) {}
+    if (old && Date.now() - old.at > 7 * 86400000) old = null;
+    if (from && (ad || !old || !old.ad)) localStorage.setItem(FROM, JSON.stringify(old = { from, ad, at: Date.now() }));
+    window.toobiFrom = old ? old.from : "Direct (no link)";
+  } catch (e) {}
 
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
   if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];
