@@ -40,18 +40,18 @@ content:
         label: Top part (hero)
         type: object
         fields:
-          - { name: eyebrow, label: Small label above the title, type: string }
-          - { name: title, label: Title, type: string }
-          - { name: highlight, label: Highlighted words (yellow underline), type: string }
-          - { name: lead, label: Text under the title, type: text, description: 'Put **two stars** around words to make them bold.' }
-          - { name: video, label: Phone video path, type: string, description: 'Upload an .mp4 to assets/uploads and paste its path here, e.g. /assets/uploads/demo.mp4' }
-          - { name: poster, label: Picture shown before the video plays, type: image }
-          - { name: face_image, label: Small face picture (chip + How it works), type: image }
-          - { name: chip_title, label: Face chip title, type: string }
-          - { name: chip_sub, label: Face chip small text, type: string }
-          - { name: plate_names, label: Names that change on the number plate, type: string, list: true }
-          - { name: button_title, label: Big red button text, type: string }
-          - { name: button_sub, label: Big red button small text, type: string }
+          - { name: eyebrow, label: 'Small label above the title', type: string }
+          - { name: title, label: 'Title', type: string }
+          - { name: highlight, label: 'Highlighted words (yellow underline)', type: string }
+          - { name: lead, label: 'Text under the title', type: text, description: 'Put **two stars** around words to make them bold.' }
+          - { name: video, label: 'Demo video (upload an .mp4)', type: file, options: { extensions: [mp4] } }
+          - { name: poster, label: 'Picture shown before the video plays', type: image }
+          - { name: face_image, label: 'Small face picture (chip + How it works)', type: image }
+          - { name: chip_title, label: 'Face chip title', type: string }
+          - { name: chip_sub, label: 'Face chip small text', type: string }
+          - { name: plate_names, label: 'Names that change on the number plate', type: string, list: true }
+          - { name: button_title, label: 'Big red button text', type: string }
+          - { name: button_sub, label: 'Big red button small text', type: string }
 
       - name: how
         label: How it works
@@ -80,7 +80,7 @@ content:
             fields:
               - { name: image, type: image }
               - { name: caption, type: string }
-          - { name: points, label: Tick list, type: string, list: true }
+          - { name: points, label: 'Tick list', type: string, list: true }
 
       - name: pricing
         label: Price
@@ -88,12 +88,12 @@ content:
         fields:
           - { name: title, type: string }
           - { name: subtitle, type: string }
-          - { name: india_price, label: India price (₹), type: number }
-          - { name: india_was, label: India old price, crossed out (₹), type: number }
-          - { name: usd_price, label: Other countries price ($), type: number }
-          - { name: usd_was, label: Other countries old price, crossed out ($), type: number }
-          - { name: offer_ends, label: Offer last day (tell the developer: the charged price must be changed too), type: string, pattern: '^\d{4}-\d{2}-\d{2}$', description: 'Format YYYY-MM-DD, e.g. 2026-12-31' }
-          - { name: features, label: What's included, type: string, list: true }
+          - { name: india_price, label: 'India price (₹)', type: number }
+          - { name: india_was, label: 'India old price, crossed out (₹)', type: number }
+          - { name: usd_price, label: 'Other countries price ($)', type: number }
+          - { name: usd_was, label: 'Other countries old price, crossed out ($)', type: number }
+          - { name: offer_ends, label: 'Offer last day (tell the developer: the charged price must be changed too)', type: string, pattern: '^\d{4}-\d{2}-\d{2}$', description: 'Format YYYY-MM-DD, e.g. 2026-12-31' }
+          - { name: features, label: 'What''s included', type: string, list: true }
 
       - name: order
         label: Order form
@@ -101,10 +101,10 @@ content:
         fields:
           - { name: title, type: string }
           - { name: subtitle, type: string }
-          - { name: photo_note, label: Photo instruction, type: text, description: 'Put **two stars** around words to make them bold.' }
-          - { name: photo_good, label: Good photo tips (green), type: string, list: true }
-          - { name: photo_bad, label: Photos to avoid (red), type: string, list: true }
-          - { name: photo_example, label: Example photo in the animation (before the cartoon), type: image, description: 'Only use a photo you have permission to show.' }
+          - { name: photo_note, label: 'Photo instruction', type: text, description: 'Put **two stars** around words to make them bold.' }
+          - { name: photo_good, label: 'Good photo tips (green)', type: string, list: true }
+          - { name: photo_bad, label: 'Photos to avoid (red)', type: string, list: true }
+          - { name: photo_example, label: 'Example photo in the animation (before the cartoon)', type: image, description: 'Only use a photo you have permission to show.' }
 
       - name: reviews
         label: Reviews
@@ -119,13 +119,13 @@ content:
                 collapsed: true
                 summary: '{index}. {name}, {place}'
             fields:
-              - { name: name, label: Parent name, type: string }
-              - { name: place, label: City, type: string }
+              - { name: name, label: 'Parent name', type: string }
+              - { name: place, label: 'City', type: string }
               - { name: stars, type: number, options: { min: 1, max: 5 } }
-              - { name: text, label: Review, type: text }
-              - { name: photo, label: Parent photo (optional), type: image }
-              - { name: sample, label: Sample review (shows a "Sample review" tag), type: boolean, description: 'Untick only for real reviews from real customers.' }
-          - { name: love_title, label: Benefit cards title, type: string }
+              - { name: text, label: 'Review', type: text }
+              - { name: photo, label: 'Parent photo (optional)', type: image }
+              - { name: sample, label: 'Sample review (shows a "Sample review" tag)', type: boolean, description: 'Untick only for real reviews from real customers.' }
+          - { name: love_title, label: 'Benefit cards title', type: string }
           - name: love
             label: Benefit cards
             type: object
@@ -177,7 +177,7 @@ content:
                 collapsed: true
                 summary: '{index}. {title}'
             fields:
-              - { name: icon, label: Emoji icon, type: string }
+              - { name: icon, label: 'Emoji icon', type: string }
               - { name: title, type: string }
               - { name: text, type: text }
 
@@ -188,9 +188,9 @@ content:
           - { name: title, type: string }
           - { name: subtitle, type: string }
           - { name: email, type: string }
-          - { name: whatsapp, label: WhatsApp number with country code, type: string, description: 'e.g. 919876543210' }
-          - { name: instagram, label: Instagram handle, type: string }
-          - { name: youtube, label: YouTube channel (handle or link), type: string }
+          - { name: whatsapp, label: 'WhatsApp number with country code', type: string, description: 'e.g. 919876543210' }
+          - { name: instagram, label: 'Instagram handle', type: string }
+          - { name: youtube, label: 'YouTube channel (handle or link)', type: string }
           - { name: image, type: image }
 
       - name: footer
@@ -198,4 +198,4 @@ content:
         type: object
         fields:
           - { name: tagline, type: string }
-          - { name: sticky_button, label: Sticky red button text, type: string }
+          - { name: sticky_button, label: 'Sticky red button text', type: string }
