@@ -54,7 +54,10 @@
       "DIYA"
     ],
     "button_title": "Add your little one's photo",
-    "button_sub": "A clear face photo · pay at the end"
+    "button_sub": "A clear face photo · pay at the end",
+    "video": "assets/demo-vertical.mp4",
+    "poster": "assets/poster-vertical.jpg",
+    "face_image": "assets/kid-face.jpg"
   },
   "how": {
     "title": "How it works",
@@ -70,22 +73,28 @@
     "subtitle": "26 letters come alive along the road. Swipe to peek →",
     "scenes": [
       {
-        "caption": "A is for Apple"
+        "caption": "A is for Apple",
+        "image": "assets/ride_a.jpg"
       },
       {
-        "caption": "B is for Ball"
+        "caption": "B is for Ball",
+        "image": "assets/ride_b.jpg"
       },
       {
-        "caption": "Your little driver"
+        "caption": "Your little driver",
+        "image": "assets/ride_beach.jpg"
       },
       {
-        "caption": "S is for Sun"
+        "caption": "S is for Sun",
+        "image": "assets/ride_s.jpg"
       },
       {
-        "caption": "X is for Xylophone"
+        "caption": "X is for Xylophone",
+        "image": "assets/ride_x.jpg"
       },
       {
-        "caption": "The big finish!"
+        "caption": "The big finish!",
+        "image": "assets/ride_finish.jpg"
       }
     ],
     "points": [
@@ -125,7 +134,8 @@
       "Back turned or side face",
       "Blurry, dark or far away",
       "Sunglasses, masks or filters"
-    ]
+    ],
+    "photo_example": "assets/real-photo.jpg"
   },
   "reviews": {
     "title": "What parents say",
@@ -293,7 +303,8 @@
     "title": "Get in touch",
     "subtitle": "We're here to help, any time!",
     "email": "hellotoobi@gmail.com",
-    "whatsapp": "916282865048"
+    "whatsapp": "916282865048",
+    "image": "assets/contact.jpg"
   },
   "footer": {
     "tagline": "Little hero. Big adventure.",
