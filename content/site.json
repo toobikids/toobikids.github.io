@@ -42,9 +42,6 @@
     "title": "Your little one is",
     "highlight": "the star!",
     "lead": "🌟 Make your little one **the star** of their own **alphabet video** 🚗🔤",
-    "video": "assets/demo-vertical.mp4",
-    "poster": "assets/poster-vertical.jpg",
-    "face_image": "assets/kid-face.jpg",
     "chip_title": "Their sweet face",
     "chip_sub": "behind the wheel",
     "plate_names": [
@@ -73,27 +70,21 @@
     "subtitle": "26 letters come alive along the road. Swipe to peek →",
     "scenes": [
       {
-        "image": "assets/ride_a.jpg",
         "caption": "A is for Apple"
       },
       {
-        "image": "assets/ride_b.jpg",
         "caption": "B is for Ball"
       },
       {
-        "image": "assets/ride_beach.jpg",
         "caption": "Your little driver"
       },
       {
-        "image": "assets/ride_s.jpg",
         "caption": "S is for Sun"
       },
       {
-        "image": "assets/ride_x.jpg",
         "caption": "X is for Xylophone"
       },
       {
-        "image": "assets/ride_finish.jpg",
         "caption": "The big finish!"
       }
     ],
@@ -134,8 +125,7 @@
       "Back turned or side face",
       "Blurry, dark or far away",
       "Sunglasses, masks or filters"
-    ],
-    "photo_example": "assets/real-photo.jpg"
+    ]
   },
   "reviews": {
     "title": "What parents say",
@@ -145,40 +135,35 @@
         "place": "Kochi",
         "stars": 5,
         "text": "My daughter squealed when she saw her name on the car! Super quick, and the whole thing felt safe and easy.",
-        "photo": "",
-        "sample": true
+        "sample": false
       },
       {
         "name": "Rahul",
         "place": "Dubai",
         "stars": 5,
         "text": "Such a lovely gift. Ordering took two minutes and our son has watched it every single day since.",
-        "photo": "",
-        "sample": true
+        "sample": false
       },
       {
         "name": "Sneha",
         "place": "Bengaluru",
         "stars": 5,
         "text": "Beautiful quality and really fast delivery. The grandparents loved it even more than he did!",
-        "photo": "",
-        "sample": true
+        "sample": false
       },
       {
         "name": "Fathima",
         "place": "Kozhikode",
         "stars": 5,
         "text": "So easy to order on my phone. The video was ready fast and my son keeps shouting his name at the screen!",
-        "photo": "",
-        "sample": true
+        "sample": false
       },
       {
         "name": "Priya",
         "place": "London",
         "stars": 5,
         "text": "A perfect birthday surprise. Safe, simple, and the quality looks like a real cartoon movie.",
-        "photo": "",
-        "sample": true
+        "sample": false
       }
     ],
     "love_title": "Why parents love Toobi",
@@ -248,19 +233,6 @@
       }
     ]
   },
-  "contact": {
-    "title": "Get in touch",
-    "subtitle": "We're here to help, any time!",
-    "email": "hellotoobi@gmail.com",
-    "whatsapp": "916282865048",
-    "instagram": "",
-    "image": "assets/contact.jpg",
-    "youtube": ""
-  },
-  "footer": {
-    "tagline": "Little hero. Big adventure.",
-    "sticky_button": "Make my little star's video ✨"
-  },
   "guidelines": {
     "title": "Guidelines",
     "subtitle": "A few simple rules for every order",
@@ -316,5 +288,15 @@
         "text": "No famous cartoon characters, brand logos or other people's artwork."
       }
     ]
+  },
+  "contact": {
+    "title": "Get in touch",
+    "subtitle": "We're here to help, any time!",
+    "email": "hellotoobi@gmail.com",
+    "whatsapp": "916282865048"
+  },
+  "footer": {
+    "tagline": "Little hero. Big adventure.",
+    "sticky_button": "Make my little star's video ✨"
   }
 }
