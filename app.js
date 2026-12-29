@@ -62,10 +62,23 @@
     if (left > 0 && left < 2e9) setTimeout(renderPrices, left + 500);
   }
 
+  const small = () => window.innerWidth < 640;
+  const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   /* ---------- Sample video ---------- */
   function setupVideo() {
     const v = $("#demoVideo"), b = $("#playBtn");
-    b.addEventListener("click", () => { b.hidden = true; v.controls = true; v.play().catch(() => {}); v.focus(); });
+    // Phones get a lighter copy of our own sample (a video chosen in the edit panel is left as it is)
+    if (small() && /assets\/n\/sample\.mp4$/.test(v.getAttribute("src"))) v.src = v.dataset.small;
+    if (small() && /assets\/n\/m-map\.webp$/.test(v.poster)) v.poster = "assets/n/m-map-s.webp";
+    // Near the screen: fetch the start of the video, so a tap plays at once
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(en => { if (en[0].isIntersecting) { io.disconnect(); if (v.paused) v.preload = small() ? "metadata" : "auto"; } }, { rootMargin: "300px" });
+      io.observe(v);
+    }
+    b.addEventListener("click", () => { b.hidden = true; v.controls = true; $("#player").classList.add("wait"); v.play().catch(() => $("#player").classList.remove("wait")); v.focus(); });
+    v.addEventListener("waiting", () => $("#player").classList.add("wait"));
+    ["playing", "pause", "ended", "error"].forEach(e => v.addEventListener(e, () => $("#player").classList.remove("wait")));
     v.addEventListener("ended", () => { v.controls = false; b.hidden = false; v.load(); });
   }
 
@@ -73,7 +86,18 @@
   function setupWipe() {
     const w = $("#wipe"), i = $("input", w);
     let touched = false;
-    i.addEventListener("input", () => { touched = true; w.style.setProperty("--x", i.value + "%"); });
+    const set = v => { touched = true; i.value = v; w.style.setProperty("--x", v + "%"); };
+    i.addEventListener("input", () => set(i.value));
+    // Touch or press anywhere on the picture and slide (a phone's own slider only answers on the round knob)
+    let on = false, moved = false, x0 = 0, y0 = 0;
+    const at = e => { const r = w.getBoundingClientRect(); set(Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100)).toFixed(1)); };
+    w.addEventListener("pointerdown", e => { on = true; moved = e.pointerType === "mouse"; x0 = e.clientX; y0 = e.clientY; touched = true; try { w.setPointerCapture(e.pointerId); } catch (err) {} if (e.pointerType === "mouse") at(e); });
+    w.addEventListener("pointermove", e => { if (!on) return;
+      const dx = Math.abs(e.clientX - x0), dy = Math.abs(e.clientY - y0);
+      if (!moved && dy > 6 && dy >= dx) { on = false; return; }
+      if (moved || dx > 4) { moved = true; at(e); } });
+    w.addEventListener("pointerup", e => { if (on && !moved) at(e); on = false; });
+    w.addEventListener("pointercancel", () => { on = false; });
     if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
     // Seen for the first time: the line slides once by itself, so parents know it moves
     const io = new IntersectionObserver(en => {
@@ -108,6 +132,17 @@
     const setWait = el => (el.href = `https://wa.me/${C.WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hi Toobi! Please tell me when the ${el.dataset.wait} video is ready.`)}`);
     $$("[data-wait]").forEach(setWait);
     dragScroll($("#moments"));
+    // On a phone the three stories take turns by themselves until the parent touches one or types a name. The order button never changes by itself.
+    if (!small() || still()) return;
+    const hero = $("#hero"), turn = [["all", 7000], ["birthday", 3200], ["hero", 3200]];
+    let k = 0, timer = setTimeout(function next() {
+      if (!document.hidden && scrollY < innerHeight) hero.dataset.world = turn[k = (k + 1) % 3][0];
+      timer = setTimeout(next, turn[k][1]);
+    }, 7000);
+    const stop = back => { if (!timer) return; clearTimeout(timer); timer = 0; if (back) hero.dataset.world = "all"; };
+    $("#picks").addEventListener("click", () => stop(false), true);
+    $(".screen").addEventListener("pointerdown", () => stop(false));
+    $("#heroName").addEventListener("focus", () => stop(true));
   }
 
   /* ---------- Photo ---------- */
@@ -644,13 +679,19 @@
   /* ---------- Sticky CTA + contact ---------- */
   /* Silent clips: load and play only while on screen. No motion if the visitor turned motion off. */
   function setupLoops() {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+    const all = $$("video[data-loop]");
+    const size = (v, u) => (small() && v.dataset.poster ? u.replace(/\.(webp|mp4)$/, "-s.$1") : u);
+    const picture = v => { if (v.dataset.poster && !v.poster) v.poster = size(v, v.dataset.poster); };
+    if (!("IntersectionObserver" in window)) return all.forEach(picture);
+    const near = new IntersectionObserver(en => en.forEach(e => { if (e.isIntersecting) { picture(e.target); near.unobserve(e.target); } }), { rootMargin: "800px" });
+    all.forEach(v => near.observe(v));
+    if (still()) return;
     const io = new IntersectionObserver(en => en.forEach(({ target: v, isIntersecting }) => {
       if (!isIntersecting) return v.pause();
-      if (!v.src) v.src = v.dataset.src;
+      if (!v.src) v.src = size(v, v.dataset.src);
       v.play().catch(() => {});
     }), { threshold: 0.25 });
-    $$("video[data-loop]").forEach(v => { v.muted = true; io.observe(v); });
+    all.forEach(v => { v.muted = true; io.observe(v); });
   }
 
   function setupSticky() {
@@ -706,6 +747,12 @@
       </figure>`;
     }).join("");
     dragScroll($("#reviewList"));
+    if (list.length > 3) {   // phones: three first, the rest on a tap
+      const more = document.createElement("button");
+      more.type = "button"; more.className = "btn btn-ghost more-reviews"; more.textContent = "More reviews";
+      more.addEventListener("click", () => { $("#reviewList").classList.add("open"); more.remove(); });
+      $("#reviewList").after(more);
+    }
   }
 
   /* Drag sideways with the mouse (touch already swipes) */

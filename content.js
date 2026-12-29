@@ -53,7 +53,7 @@ window.contentReady = (async () => {
   text("#stories .section-sub", st.subtitle);
   (st.items || []).slice(0, 3).forEach((t, i) => { const el = $$("#stories .story")[i]; if (!el) return; if (has(t.title)) $("h3", el).textContent = t.title; if (has(t.text)) $("h3 + p", el).textContent = t.text; });
   if (Array.isArray(S.sample && S.sample.moments) && S.sample.moments.length) $("#moments").innerHTML = S.sample.moments.filter(m => has(m.image)).map(m =>
-    `<li><img src="${esc(m.image)}" alt="" width="1440" height="810" loading="lazy" draggable="false"><span>${esc(m.caption)}</span></li>`).join("");
+    `<li><img src="${esc(m.image)}" alt="" width="480" height="270" loading="lazy" draggable="false"><span>${esc(m.caption)}</span></li>`).join("");
 
   /* ---------- Pricing (numbers feed app.js) ---------- */
   const p = S.pricing || {};
