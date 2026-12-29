@@ -1,19 +1,27 @@
 {
   "layout": [
     {
+      "section": "magic",
+      "show": true
+    },
+    {
+      "section": "stories",
+      "show": true
+    },
+    {
+      "section": "sample",
+      "show": true
+    },
+    {
+      "section": "watch",
+      "show": true
+    },
+    {
       "section": "how",
       "show": true
     },
     {
-      "section": "order",
-      "show": true
-    },
-    {
       "section": "pricing",
-      "show": true
-    },
-    {
-      "section": "ride",
       "show": true
     },
     {
@@ -38,104 +46,73 @@
     }
   ],
   "hero": {
-    "eyebrow": "A to Z Ride",
-    "title": "Your little one is",
-    "highlight": "the star!",
-    "lead": "🌟 Make your little one **the star** of their own **alphabet video** 🚗🔤",
-    "chip_title": "Their sweet face",
-    "chip_sub": "behind the wheel",
+    "title": "Your child is the star of the cartoon",
+    "lead": "Send one photo and a name. We make a cartoon video with your child in it.",
+    "button_title": "Add their photo",
+    "button_sub": "A to Z Ride",
     "plate_names": [
       "AYAAN",
-      "ZARA",
       "AARAV",
-      "MEERA",
       "NOAH",
-      "IVAN",
-      "DIYA"
+      "ADAM",
+      "IVAN"
     ],
-    "button_title": "Add your little one's photo",
-    "button_sub": "A clear face photo · pay at the end",
-    "video": "assets/demo-vertical.mp4",
-    "poster": "assets/poster-vertical.jpg",
-    "face_image": "assets/kid-face.jpg"
+    "face_image": "assets/n/photo.webp",
+    "video": "assets/n/sample.mp4",
+    "poster": "assets/n/m-map.webp"
+  },
+  "watch": {
+    "title": "They point at the TV and shout, that's me!",
+    "points": [
+      "Their own face on the star",
+      "Their name on the little red car",
+      "Yours to keep and watch again"
+    ],
+    "clips": [
+      "Watch it together",
+      "Show it to everyone",
+      "From play car to cartoon car"
+    ]
   },
   "how": {
     "title": "How it works",
-    "subtitle": "Three little steps to a big smile",
     "steps": [
-      "Upload their photo",
-      "Enter your child's name",
-      "Get the video on WhatsApp or email"
-    ]
-  },
-  "ride": {
-    "title": "A to Z, one big ride",
-    "subtitle": "26 letters come alive along the road. Swipe to peek →",
-    "scenes": [
       {
-        "caption": "A is for Apple",
-        "image": "assets/ride_a.jpg"
+        "title": "Add a photo",
+        "text": "One clear photo from your phone."
       },
       {
-        "caption": "B is for Ball",
-        "image": "assets/ride_b.jpg"
+        "title": "Type their name and pay",
+        "text": "Google Pay, any UPI app or card."
       },
       {
-        "caption": "Your little driver",
-        "image": "assets/ride_beach.jpg"
-      },
-      {
-        "caption": "S is for Sun",
-        "image": "assets/ride_s.jpg"
-      },
-      {
-        "caption": "X is for Xylophone",
-        "image": "assets/ride_x.jpg"
-      },
-      {
-        "caption": "The big finish!",
-        "image": "assets/ride_finish.jpg"
+        "title": "Get it on WhatsApp",
+        "text": "Watch it, save it, send it to the family."
       }
-    ],
-    "points": [
-      "All 26 letters, each with a fun word to learn",
-      "Their own name on the shiny number plate",
-      "Their name on the winning photo card at the end",
-      "Made for phones, perfect to share with grandparents",
-      "A gift they'll ask to watch again and again"
     ]
   },
   "pricing": {
-    "title": "One price, one big smile",
-    "subtitle": "Our Christmas & New Year gift for little stars 🎁",
+    "title": "One video, one price",
+    "subtitle": "Everything is included. There is nothing to add later and no subscription.",
     "india_price": 1199,
     "india_was": 1500,
     "usd_price": 29,
     "usd_was": 39,
     "offer_ends": "2027-01-07",
     "features": [
-      "2-minute animated A to Z adventure",
-      "Your little one's face behind the wheel",
-      "Their name on the number plate and the winning photo card",
-      "Fun English narration",
-      "Sent straight to your WhatsApp or email"
+      "A 2-minute A to Z video, all 26 letters",
+      "Your child's face at the wheel",
+      "Their name on the number plate and on the photo at the end",
+      "English narration and music",
+      "Sent to your WhatsApp and email"
     ]
   },
   "order": {
-    "title": "Make my video",
-    "subtitle": "Three quick steps. Payment comes last.",
-    "photo_note": "📸 Please use a **clear photo where your child's face is easy to see**. We turn this face into the cartoon star!",
     "photo_good": [
-      "Face looking at the camera",
-      "Bright light, sharp photo",
+      "Face to the camera",
+      "Good light, not blurry",
       "Only your child in it"
-    ],
-    "photo_bad": [
-      "Back turned or side face",
-      "Blurry, dark or far away",
-      "Sunglasses, masks or filters"
-    ],
-    "photo_example": "assets/real-photo.jpg"
+    ]
   },
   "reviews": {
     "title": "What parents say",
@@ -145,35 +122,35 @@
         "place": "Kochi",
         "stars": 5,
         "text": "My daughter squealed when she saw her name on the car! Super quick, and the whole thing felt safe and easy.",
-        "sample": false
+        "sample": true
       },
       {
         "name": "Rahul",
         "place": "Dubai",
         "stars": 5,
         "text": "Such a lovely gift. Ordering took two minutes and our son has watched it every single day since.",
-        "sample": false
+        "sample": true
       },
       {
         "name": "Sneha",
         "place": "Bengaluru",
         "stars": 5,
         "text": "Beautiful quality and really fast delivery. The grandparents loved it even more than he did!",
-        "sample": false
+        "sample": true
       },
       {
         "name": "Fathima",
         "place": "Kozhikode",
         "stars": 5,
         "text": "So easy to order on my phone. The video was ready fast and my son keeps shouting his name at the screen!",
-        "sample": false
+        "sample": true
       },
       {
         "name": "Priya",
         "place": "London",
         "stars": 5,
         "text": "A perfect birthday surprise. Safe, simple, and the quality looks like a real cartoon movie.",
-        "sample": false
+        "sample": true
       }
     ],
     "love_title": "Why parents love Toobi",
@@ -193,29 +170,29 @@
     ]
   },
   "privacy": {
-    "title": "Your little one's photo is safe with us",
+    "title": "Before you send us a photo",
     "items": [
       {
-        "title": "Kept private",
-        "text": "Used only to make your video"
+        "title": "Checked before you get it",
+        "text": "We check the cartoon and the whole video ourselves before we send it to you."
       },
       {
-        "title": "Deleted after delivery",
-        "text": "Within 7 days, or sooner if you ask"
+        "title": "Photo deleted in 7 days",
+        "text": "We use it only to make this video, and delete it sooner if you ask."
       },
       {
-        "title": "Sent to you",
-        "text": "On WhatsApp or email"
+        "title": "Payment by Razorpay",
+        "text": "You pay with UPI or card on Razorpay's page. We never see your card or bank details."
       },
       {
-        "title": "Never shared",
-        "text": "No ads, no selling, ever"
+        "title": "Help on WhatsApp",
+        "text": "Ask us anything before or after you order."
       }
     ],
     "note": "Only a parent or legal guardian can place an order."
   },
   "faq": {
-    "title": "Questions",
+    "title": "Questions parents ask",
     "items": [
       {
         "question": "When will I get my video?",
@@ -230,8 +207,8 @@
         "answer": "It's made for ages 1 to 7, when little ones are learning their letters, but kids of any age love seeing themselves as the star."
       },
       {
-        "question": "What if it doesn't look like my child?",
-        "answer": "Message us within 24 hours of getting your video. We'll remake it once for free, and you can send a new photo. We don't give refunds."
+        "question": "Can I change or cancel my order?",
+        "answer": "Each video is made for one child, so orders are final and we don't give refunds. Please check the photo and the name before you pay."
       },
       {
         "question": "How do I receive it?",
@@ -244,13 +221,13 @@
     ]
   },
   "guidelines": {
-    "title": "Guidelines",
+    "title": "Rules for every order",
     "subtitle": "A few simple rules for every order",
     "items": [
       {
         "icon": "🔁",
-        "title": "Free remake, no refunds",
-        "text": "Something not right? Message us within **24 hours** of getting your video. We'll remake it once for free. We don't give refunds."
+        "title": "Orders are final",
+        "text": "Each video is made for one child, so we don't give refunds. Please check everything before you pay."
       },
       {
         "icon": "📸",
@@ -265,7 +242,7 @@
       {
         "icon": "🔤",
         "title": "Name spelling",
-        "text": "The name goes on the car's number plate and the last photo card exactly as you type it. Changes after the video is made count as your one free remake."
+        "text": "The name goes on the car's number plate and the last photo card exactly as you type it. It can't be changed after you order, so please check the spelling."
       },
       {
         "icon": "📲",
@@ -300,14 +277,66 @@
     ]
   },
   "contact": {
-    "title": "Get in touch",
-    "subtitle": "We're here to help, any time!",
+    "title": "Talk to us",
+    "subtitle": "Not sure about the photo, or stuck on something? Send us a message.",
     "email": "hellotoobi@gmail.com",
     "whatsapp": "916282865048",
-    "image": "assets/contact.jpg"
+    "instagram": "toobikids"
   },
   "footer": {
     "tagline": "Little hero. Big adventure.",
-    "sticky_button": "Make my little star's video ✨"
+    "sticky_button": "Make their video"
+  },
+  "sample": {
+    "title": "Watch the A to Z Ride",
+    "subtitle": "30 seconds of Ayaan's video, from the very start. The full one goes from A to Z.",
+    "moments": [
+      {
+        "image": "assets/n/m-garage.webp",
+        "caption": "Their name is on the car"
+      },
+      {
+        "image": "assets/n/m-x.webp",
+        "caption": "They wave at the cow"
+      },
+      {
+        "image": "assets/n/m-hippo.webp",
+        "caption": "A hippo says hello"
+      },
+      {
+        "image": "assets/n/m-kite.webp",
+        "caption": "A kite flies along"
+      },
+      {
+        "image": "assets/n/m-crown.webp",
+        "caption": "They get a crown"
+      },
+      {
+        "image": "assets/n/m-finish.webp",
+        "caption": "Everyone cheers at the finish"
+      }
+    ]
+  },
+  "magic": {
+    "title": "You will know that smile",
+    "subtitle": "We turn your photo into a cartoon that still looks like your child. Slide to see it."
+  },
+  "stories": {
+    "title": "Which story is theirs?",
+    "subtitle": "Every video has your child's face and name.",
+    "items": [
+      {
+        "title": "A to Z Ride",
+        "text": "They drive a little red car and meet an animal or a surprise at every letter."
+      },
+      {
+        "title": "Birthday Adventure",
+        "text": "A gift box opens, and a dragon takes them to a mountain made of cake."
+      },
+      {
+        "title": "Superhero Rescue",
+        "text": "They put on the cape and save a kitten in trouble."
+      }
+    ]
   }
 }

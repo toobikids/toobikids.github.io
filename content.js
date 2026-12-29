@@ -22,36 +22,38 @@ window.contentReady = (async () => {
 
   /* ---------- Hero ---------- */
   const h = S.hero || {};
-  text(".hero .eyebrow-text", h.eyebrow);
-  if (has(h.title) || has(h.highlight)) $(".hero h1").innerHTML = `${esc(h.title)} <span class="hl">${esc(h.highlight)}</span>`;
+  text(".hero h1", h.title);
   html(".hero .lead", h.lead);
   src("#demoVideo", h.video);
   src("#demoVideo", h.poster, "poster");
   $$("[data-face]").forEach(img => has(h.face_image) && (img.src = h.face_image));
-  text(".chip-face b", h.chip_title);
-  text(".chip-face small", h.chip_sub);
   if (Array.isArray(h.plate_names) && h.plate_names.length) {
     window.PLATE_NAMES = h.plate_names.map(n => String(n).toUpperCase().slice(0, 10));
-    $("#plate").textContent = window.PLATE_NAMES[0];
   }
-  text(".upload-text b", h.button_title);
-  text(".upload-text small", h.button_sub);
+  text(".upload-text", h.button_title);
+  text(".hero-price span", h.button_sub);
 
   /* ---------- How it works ---------- */
+  const watch = S.watch || {};
+  text("#watch h2", watch.title);
+  [["points", ".watch-points span"], ["clips", ".watch-clips span"]].forEach(([k, sel]) => document.querySelectorAll(sel).forEach((el, i) => { const t = (watch[k] || [])[i]; if (has(t)) el.textContent = t; }));
   const how = S.how || {};
   text("#how h2", how.title);
-  text("#how .section-sub", how.subtitle);
-  (how.steps || []).slice(0, 4).forEach((t, i) => text(`.hs-${i + 1} b`, t));
+  (how.steps || []).slice(0, 3).forEach((t, i) => { text(`.hs-${i + 1} .hs-t b`, t.title); text(`.hs-${i + 1} .hs-t span`, t.text); });
 
-  /* ---------- Ride ---------- */
-  const ride = S.ride || {};
-  text("#ride h2", ride.title);
-  text("#ride .section-sub", ride.subtitle);
-  if (Array.isArray(ride.scenes) && ride.scenes.length) {
-    $("#ride .strip").innerHTML = ride.scenes.map(s =>
-      `<figure><img src="${esc(s.image)}" alt="${esc(s.caption)}" loading="lazy" width="360" height="640"><figcaption>${esc(s.caption)}</figcaption></figure>`).join("");
-  }
-  if (Array.isArray(ride.points)) $("#ride .ticks").innerHTML = ride.points.map(p => `<li>${md(p)}</li>`).join("");
+  /* ---------- Sample + photo to cartoon ---------- */
+  text("#sample h2", (S.sample || {}).title);
+  text("#sample .section-sub", (S.sample || {}).subtitle);
+  text("#magic h2", (S.magic || {}).title);
+  text("#magic .section-sub", (S.magic || {}).subtitle);
+
+  /* ---------- The videos ---------- */
+  const st = S.stories || {};
+  text("#stories h2", st.title);
+  text("#stories .section-sub", st.subtitle);
+  (st.items || []).slice(0, 3).forEach((t, i) => { const el = $$("#stories .story")[i]; if (!el) return; if (has(t.title)) $("h3", el).textContent = t.title; if (has(t.text)) $("h3 + p", el).textContent = t.text; });
+  if (Array.isArray(S.sample && S.sample.moments) && S.sample.moments.length) $("#moments").innerHTML = S.sample.moments.filter(m => has(m.image)).map(m =>
+    `<li><img src="${esc(m.image)}" alt="" width="1440" height="810" loading="lazy" draggable="false"><span>${esc(m.caption)}</span></li>`).join("");
 
   /* ---------- Pricing (numbers feed app.js) ---------- */
   const p = S.pricing || {};
@@ -65,24 +67,13 @@ window.contentReady = (async () => {
   if (Array.isArray(p.features)) C.PRICE_FEATURES = p.features;
 
   /* ---------- Order ---------- */
-  text("#order h2", (S.order || {}).title);
-  text("#order .section-sub", (S.order || {}).subtitle);
   const od = S.order || {};
-  html(".pg-note", od.photo_note);
   if (Array.isArray(od.photo_good)) $(".pg-good").innerHTML = od.photo_good.map(t => `<li>${esc(t)}</li>`).join("");
-  src(".m-real", od.photo_example);
-  if (Array.isArray(od.photo_bad)) $(".pg-bad").innerHTML = od.photo_bad.map(t => `<li>${esc(t)}</li>`).join("");
 
   /* ---------- Reviews ---------- */
   const rv = S.reviews || {};
   text("#reviews h2", rv.title);
   if (Array.isArray(rv.items)) C.REVIEWS = rv.items.filter(r => has(r.text) && has(r.name));
-  text("#reviews .love-title", rv.love_title);
-  if (Array.isArray(rv.love)) {
-    const icons = $$("#reviews .love .love-ic").map(el => el.outerHTML);
-    if (icons.length) $("#reviews .love").innerHTML = rv.love.map((l, i) =>
-      `<li>${icons[i % icons.length]}<b>${esc(l.title)}</b><small>${esc(l.text)}</small></li>`).join("");
-  }
 
   /* ---------- Privacy ---------- */
   const pv = S.privacy || {};
@@ -99,8 +90,8 @@ window.contentReady = (async () => {
   text("#faq h2", fq.title);
   if (Array.isArray(fq.items)) {
     $$("#faq details").forEach(d => d.remove());
-    $("#faq").insertAdjacentHTML("beforeend", fq.items.map(q =>
-      `<details><summary>${esc(q.question)}</summary><p>${md(q.answer)}</p></details>`).join(""));
+    $("#faq .faq-list").insertAdjacentHTML("beforeend", fq.items.map((q, i) =>
+      `<details${i ? "" : " open"}><summary>${esc(q.question)}</summary><p>${md(q.answer)}</p></details>`).join(""));
   }
 
   /* ---------- Guidelines ---------- */
@@ -114,7 +105,6 @@ window.contentReady = (async () => {
   const ct = S.contact || {};
   text("#contact h2", ct.title);
   text("#contact .contact-sub", ct.subtitle);
-  src("#contact .contact-art", ct.image);
   if (has(ct.email)) C.CONTACT_EMAIL = ct.email.trim();
   if (has(ct.whatsapp)) C.WHATSAPP_NUMBER = String(ct.whatsapp).replace(/\D/g, "");
   if (has(ct.instagram)) C.INSTAGRAM = ct.instagram.replace(/^@/, "").trim();
@@ -123,7 +113,7 @@ window.contentReady = (async () => {
   /* ---------- Footer ---------- */
   const ft = S.footer || {};
   text(".foot-tag", ft.tagline);
-  text("#stickyCta", ft.sticky_button);
+  text("#stickyCta .sticky-text", ft.sticky_button);
 
   /* ---------- Section order + show/hide ---------- */
   if (Array.isArray(S.layout) && S.layout.length) {
@@ -136,5 +126,7 @@ window.contentReady = (async () => {
       el.hidden = show === false;
       main.appendChild(el);
     });
+    const last = $(".last");
+    if (last) main.appendChild(last);
   }
 })();

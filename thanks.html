@@ -3,65 +3,52 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Yay! – Toobi</title>
+  <title>Order received – Toobi</title>
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#FFF8EC">
+  <meta name="theme-color" content="#D2E2EA">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=26">
-  <link rel="stylesheet" href="festive.css?v=1">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=27">
   <style>
-    .yay { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 20px 16px 32px; position: relative; overflow: hidden; }
+    body { background: linear-gradient(#D2E2EA, #E2F0F9 420px, #fff 720px) no-repeat; }
     #confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
-    .yay-card { position: relative; z-index: 2; width: 100%; max-width: 440px; text-align: center; }
-    .yay-logo { width: 96px; margin: 0 auto 14px; }
-    .yay-pic { position: relative; width: 210px; margin: 0 auto 14px; }
-    .yay-pic img { width: 100%; aspect-ratio: 420 / 516; object-fit: cover; border-radius: 30px; box-shadow: var(--shadow), 0 0 0 6px var(--paper); animation: pop .7s cubic-bezier(.2, 1.6, .4, 1) both; }
-    .yay-pic .burst { position: absolute; width: 34px; fill: var(--yellow); animation: twinkle 1.6s ease-in-out infinite; }
-    .yay-pic .b1 { top: -10px; left: -14px; }
-    .yay-pic .b2 { top: 30%; right: -20px; width: 24px; animation-delay: -.8s; fill: var(--sky); }
-    .yay-pic .b3 { bottom: 4px; left: -18px; width: 20px; animation-delay: -.4s; fill: var(--red); }
-    .yay h1 { font-size: clamp(2rem, 9vw, 2.6rem); font-weight: 700; }
-    .yay-sub { margin: 8px 0 18px; color: var(--muted); font-size: 1.05rem; }
+    .yay { padding: 24px 20px 112px; }
+    .yay-card { position: relative; width: 100%; max-width: 460px; margin: 0 auto; }
+    .yay-logo { position: relative; z-index: 1; width: 96px; }
+    .yay-pic { position: relative; margin: -14px -10px 0; }
+    .yay-pic img { width: 100%; mask-image: linear-gradient(transparent, #000 14%, #000 88%, transparent), linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-composite: intersect; }
+    .yay-pic svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .yay-pic text { font: 700 74px Arial, Helvetica, sans-serif; fill: #22252E; }
+    .yay h1 { position: relative; z-index: 1; font-size: clamp(1.9rem, 8vw, 2.4rem); font-weight: 800; letter-spacing: -.04em; }
+    .yay-sub { margin: 10px 0 0; color: #3D4965; }
     .yay-sub b { color: var(--navy); }
-    .build { padding: 16px; border-radius: var(--r); background: var(--paper); box-shadow: var(--shadow), inset 0 0 0 1px var(--line); text-align: left; }
-    .build-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; font-weight: 800; }
-    .build-top .car { width: 36px; transform: translateX(0); }
-    .bar { position: relative; height: 16px; border-radius: 999px; background: var(--cream-2); overflow: hidden; }
-    .bar i { position: absolute; inset: 0 auto 0 0; width: 4%; border-radius: inherit; background: repeating-linear-gradient(-45deg, var(--red) 0 12px, #F2635D 12px 24px); background-size: 34px 100%; animation: stripes .8s linear infinite; transition: width 1.2s ease; }
-    .stage { margin: 10px 0 0; min-height: 1.4em; color: var(--navy-2); font-weight: 700; font-size: .95rem; }
-    .eta { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; padding: 14px; border-radius: var(--r); background: #FFF3CD; text-align: left; font-weight: 600; line-height: 1.35; }
-    .eta > span > b { font-weight: 800; }
-    .eta-num { flex: none; display: grid; place-content: center; justify-items: center; width: 78px; height: 78px; border-radius: 50%; background: var(--red); color: #fff; line-height: 1; }
-    .eta-num b { font: 700 1.9rem/1 var(--display); }
-    .eta-num small { font-size: .7rem; font-weight: 800; }
-    .send-note { display: flex; gap: 10px; align-items: center; margin-top: 14px; padding: 12px 14px; border-radius: var(--r-sm); background: #E3F5FE; font-weight: 700; font-size: .95rem; text-align: left; }
-    .send-note svg { width: 34px; flex: none; fill: none; stroke: var(--navy); stroke-width: 2; stroke-linejoin: round; animation: float 2.4s ease-in-out infinite; }
-    .order-line { margin: 0 0 14px; color: var(--muted); font-weight: 700; }
-    .demo-note { margin: 0 0 14px; padding: 8px 12px; border-radius: 12px; background: var(--yellow); font-weight: 800; font-size: .85rem; }
-    .yay .btn { margin-top: 18px; }
-    .yay .btn-wa { display: flex; justify-content: center; background: #25D366; color: #fff; }
-    .yay .btn-wa + .wa-tip { margin: 8px 0 0; color: var(--muted); font-size: .88rem; font-weight: 600; }
+    .order-line { margin: 14px 0 0; color: #3D4965; }
+    .order-line .order-id { margin: 0; padding: 0; background: none; font: 700 1.05rem var(--text); letter-spacing: 0; color: var(--navy); }
+    .next { list-style: none; margin: 26px 0 0; padding: 0; }
+    .next li { position: relative; padding: 0 0 22px 48px; line-height: 1.5; color: #3D4965; }
+    .next li b { display: block; color: var(--navy); font-weight: 700; }
+    .next li::before { content: ""; position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; border: 3px solid var(--navy); background: #fff; box-sizing: border-box; }
+    .next .ok::before { background: #1C7C4A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.500' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.500l4 4 8-9'/%3E%3C/svg%3E") center / 20px no-repeat; border: 0; }
+    .next li:not(:last-child)::after { content: ""; position: absolute; left: 13.500px; top: 34px; bottom: 4px; border-left: 3px dashed #A9BAC8; }
+    .eta-num { display: none; }
+    .demo-note { margin: 14px 0 0; padding: 10px 14px; border-radius: 12px; background: #FFE9A8; font-weight: 600; font-size: .9rem; }
+    .yay .btn-wa, .must-card .btn-wa { display: flex; justify-content: center; min-height: 58px; background: #1C7C4A; color: #fff; }
+    .wa-tip { margin: 10px 0 0; color: #3D4965; font-size: .9rem; }
     /* Always on screen, so a parent is never stuck on this page */
-    .again { position: fixed; z-index: 10; left: 0; right: 0; bottom: 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--cream); box-shadow: 0 -8px 20px -14px rgba(30, 42, 74, .5); }
-    .yay .again .btn { display: flex; justify-content: center; max-width: 440px; margin: 0 auto; background: var(--paper); }
-    .yay { padding-bottom: 96px; }
+    .again { position: fixed; z-index: 10; left: 0; right: 0; bottom: 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--line); }
+    .again .btn { display: flex; justify-content: center; max-width: 460px; margin: 0 auto; background: #fff; }
     /* Last step: the parent must message us on WhatsApp so we can deliver there. No close button. */
-    .must-wa { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 20px; background: rgba(30, 42, 74, .55); backdrop-filter: blur(4px); }
+    .must-wa { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 20px; background: rgba(27, 39, 71, .6); }
     .must-wa[hidden] { display: none; }
-    .must-card { width: 100%; max-width: 400px; padding: 26px 22px 22px; border-radius: 28px; background: var(--paper); box-shadow: var(--shadow); text-align: center; }
-    .must-step { display: inline-block; margin-bottom: 10px; padding: 4px 12px; border-radius: 999px; background: var(--yellow); font-weight: 800; font-size: .85rem; }
-    .must-card h2 { font-size: 1.6rem; line-height: 1.15; }
-    .must-card p { margin: 10px 0 0; color: var(--muted); font-weight: 600; }
+    .must-card { width: 100%; max-width: 420px; padding: 28px 24px 22px; border-radius: 24px; background: #fff; }
+    .must-step { display: block; margin-bottom: 6px; font-weight: 600; font-size: .95rem; color: #3D4965; }
+    .must-card h2 { font-size: 1.6rem; font-weight: 700; line-height: 1.15; letter-spacing: -.03em; }
+    .must-card p { margin: 12px 0 0; color: #3D4965; }
     .must-card p b { color: var(--navy); }
-    .must-card .btn-wa { display: flex; justify-content: center; margin-top: 18px; font-size: 1.15rem; padding-block: 16px; background: #25D366; color: #fff; }
-    .must-count { min-height: 1.3em; margin-top: 10px !important; font-size: .9rem; }
-    @keyframes pop { from { transform: scale(.6) rotate(-6deg); opacity: 0; } to { transform: none; opacity: 1; } }
-    @keyframes twinkle { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(1.35) rotate(20deg); } }
-    @keyframes stripes { to { background-position: 34px 0; } }
-    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    .must-card .btn-wa { margin-top: 20px; }
+    .must-count { min-height: 1.500em; font-size: .9rem; text-align: center; }
   </style>
 </head>
 <body>
@@ -73,35 +60,21 @@
       <p class="demo-note" id="demoNote" hidden>Demo mode: no order or payment was sent.</p>
 
       <div class="yay-pic">
-        <img src="assets/celebrate.jpg" alt="A happy cartoon child cheering with a gold trophy" width="420" height="516">
-        <svg class="burst b1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z"/></svg>
-        <svg class="burst b2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z"/></svg>
-        <svg class="burst b3" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z"/></svg>
+        <img src="assets/n/car-empty.webp" alt="The red car, waiting for its driver" width="1100" height="1053">
+        <svg viewBox="0 0 1536 1470" aria-hidden="true"><g transform="translate(431.6 1209) rotate(3.2)"><text id="plateName" text-anchor="middle" y="27"></text></g></svg>
       </div>
 
-      <h1>Yay! Your order is in! 🎉</h1>
-      <p class="yay-sub" id="yaySub">We're getting <b>your little star</b> ready for the big ride.</p>
+      <h1>Your order is in</h1>
+      <p class="yay-sub" id="yaySub">We're getting <b>your child's car</b> ready.</p>
       <p class="order-line" id="orderLine" hidden>Order number <span class="order-id" id="orderId"></span></p>
 
-      <div class="eta">
-        <span class="eta-num" id="etaNum"><b>30</b><small>minutes</small></span>
-        <span id="etaText"><b>Your video is in the queue!</b> We make videos in the order they come in, so yours will take about 30 minutes. It comes straight to your WhatsApp.</span>
-      </div>
+      <ol class="next" role="status" aria-live="polite">
+        <li class="ok"><b>We have your photo and order</b>You don't need to wait on this page.</li>
+        <li><span class="eta-num" id="etaNum"><b>30</b></span><span id="etaText"><b>We make the video</b> We make videos in the order they come in, so yours will take about 30 minutes.</span></li>
+        <li><b>You get it on WhatsApp</b>We send the link to your chat with us.</li>
+      </ol>
 
-      <div class="build" role="status" aria-live="polite">
-        <div class="build-top"><span>Your video is being made</span>
-          <svg class="car" viewBox="0 0 120 60" aria-hidden="true"><path d="M14 40c0-8 6-13 14-14l14-12c3-3 7-4 11-4h22c5 0 9 2 12 6l8 10c9 1 15 6 15 14v4c0 2-2 4-4 4H18c-2 0-4-2-4-4z" fill="#E8403A"/><circle cx="34" cy="48" r="9" fill="#1E2A4A"/><circle cx="94" cy="48" r="9" fill="#1E2A4A"/></svg>
-        </div>
-        <div class="bar"><i id="barFill"></i></div>
-        <p class="stage" id="stage">Warming up the little red car…</p>
-      </div>
-
-      <div class="send-note">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg>
-        <span>No need to wait here. You can close this page, and we'll send it <b>straight to your phone</b>. 💌</span>
-      </div>
-
-      <a class="btn btn-wa" id="waBtn" href="#" target="_blank" rel="noopener" hidden>💬 Say hi on WhatsApp</a>
+      <a class="btn btn-wa" id="waBtn" href="#" target="_blank" rel="noopener" hidden>Message us on WhatsApp</a>
       <p class="wa-tip" id="waTip" hidden>Tap to send us your order number, so your video comes straight to this chat.</p>
       <div class="again"><a class="btn btn-ghost" href="index.html?new=1">Make another video</a></div>
     </div>
@@ -109,16 +82,15 @@
 
   <div class="must-wa" id="mustWa" role="dialog" aria-modal="true" aria-labelledby="mustTitle" hidden>
     <div class="must-card">
-      <span class="must-step">Last step ✋</span>
-      <h2 id="mustTitle">Send us a quick WhatsApp to get your video</h2>
+      <span class="must-step">Last step</span>
+      <h2 id="mustTitle">Send us a WhatsApp message to get your video</h2>
       <p>Your video is in the queue and will come to that chat in <b>about 30 minutes</b>. Tap below and press <b>Send</b>. Your order number is already typed for you.</p>
-      <a class="btn btn-wa" id="mustBtn" href="#" rel="noopener">💬 Send on WhatsApp</a>
+      <a class="btn btn-wa" id="mustBtn" href="#" rel="noopener">Send on WhatsApp</a>
       <p class="must-count" id="mustCount"></p>
     </div>
   </div>
 
-  <script src="config.js?v=13"></script>
-  <script src="festive.js?v=1"></script>
+  <script src="config.js?v=14"></script>
   <script src="pixel.js?v=2"></script>
   <script>
     (() => {
@@ -140,7 +112,11 @@
         const b = document.createElement("b"); b.textContent = name;
         const sub = document.getElementById("yaySub");
         sub.textContent = "We're getting ";
-        sub.append(b, " ready for the big ride.");
+        sub.append(b, "'s car ready.");
+        const plate = document.getElementById("plateName");
+        plate.textContent = name.toUpperCase();
+        const k = Math.min(1, 246 / (plate.getComputedTextLength() || 246));
+        plate.setAttribute("transform", `scale(${k * .86} ${Math.max(k, .62)})`);
       }
 
       // The server says other videos really are being made now: tell the parent why it takes a while.
@@ -229,33 +205,13 @@
         .then(r => r.json()).then(j => showWa((j.contact || {}).whatsapp || (window.SITE_CONFIG || {}).WHATSAPP_NUMBER))
         .catch(() => showWa((window.SITE_CONFIG || {}).WHATSAPP_NUMBER));
 
-      // Progress: friendly stages, never claims the video is finished.
-      const stages = window.TOOBI_STAGES || [
-        [12, "Warming up the little red car…"],
-        [30, "Painting the giant letters A to Z…"],
-        [48, "Fitting the shiny number plate…"],
-        [66, "Teaching the letters to dance…"],
-        [80, "Hanging the rainbow at the finish line…"],
-        [90, "Adding a sprinkle of magic… ✨"],
-      ];
-      const fill = document.getElementById("barFill"), stage = document.getElementById("stage");
-      let s = 0;
-      const step = () => {
-        if (s >= stages.length) return;
-        fill.style.width = stages[s][0] + "%";
-        stage.textContent = stages[s][1];
-        s++;
-        setTimeout(step, 2600 + s * 700);
-      };
-      setTimeout(step, 300);
-
       // Party popper confetti, once.
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       const c = document.getElementById("confetti"), ctx = c.getContext("2d");
       const dpr = Math.min(2, window.devicePixelRatio || 1);
       const size = () => { c.width = innerWidth * dpr; c.height = innerHeight * dpr; };
       size(); addEventListener("resize", size);
-      const colors = ["#E8403A", "#FFC93C", "#3DB8F5", "#3CC47C", "#8C5CF0"];
+      const colors = ["#D8322D", "#F2BE3E", "#4A9BD1", "#1C7C4A"];
       const bits = [];
       const pop = (x, dir) => {
         for (let i = 0; i < 70; i++) {

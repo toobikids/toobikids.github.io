@@ -41,3 +41,5 @@ window.SITE_CONFIG = {
     },
   },
 };
+// Safety: a test copy of the site (any address other than toobikids.com) never sends an order or opens a payment.
+if (!/(^|\.)toobikids\.com$/.test(location.hostname)) window.SITE_CONFIG.ORDER_ENDPOINT = "";

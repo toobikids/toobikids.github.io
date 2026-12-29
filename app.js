@@ -37,55 +37,77 @@
 
   /* ---------- Prices everywhere ---------- */
   function renderPrices() {
-    const mk = m();
+    const mk = m(), live = offerLive();
+    const day = offerEnd().toLocaleDateString("en-IN", { day: "numeric", month: "long", timeZone: "Asia/Kolkata" });
     $("#payBtn").textContent = "Pay " + fmt(mk, price());
     $("#providerName").textContent = mk.provider === "razorpay" ? "Razorpay" : "Stripe";
     const pills = (mk.methods || []).map(k => PAY_ICONS[k]).join("");
-    $$("#payMethods, #payMethodsPricing").forEach(el => (el.innerHTML = pills));
-
+    $("#payMethods").innerHTML = pills;
+    $$("[data-pay]").forEach(el => (el.innerHTML = pills));
+    $$("[data-price]").forEach(el => (el.textContent = fmt(mk, price())));
+    $$("[data-was]").forEach(el => { el.textContent = fmt(mk, mk.was); el.hidden = !live; });
+    $$("[data-offer-day]").forEach(el => (el.textContent = day));
+    $("#offerStrip").hidden = !live;
+    $("#offerLine").hidden = !live;
+    $("#offerLine").textContent = `New Year offer till ${day}. After that the price is ${fmt(mk, mk.was)}.`;
     $("#priceCard").innerHTML = `
-      ${offerLive() ? '<span class="ribbon">Christmas &amp; New Year offer</span>' : ""}
       <p class="price-name">A to Z Ride</p>
-      <div><span class="big">${fmt(mk, price())}</span>${offerLive() ? `<s>${fmt(mk, mk.was)}</s>` : ""}</div>
-      <ul>
-        ${(C.PRICE_FEATURES || DEFAULT_FEATURES).map(f => `<li>${esc(f)}</li>`).join("")}
-      </ul>
-      <a class="btn btn-block" href="#order">Make my video</a>`;
+      <p class="price-now"><span class="big">${fmt(mk, price())}</span>${live ? `<s>${fmt(mk, mk.was)}</s><em>You save ${fmt(mk, mk.was - price())}</em>` : ""}</p>
+      <ul>${(C.PRICE_FEATURES || DEFAULT_FEATURES).map(f => `<li>${esc(f)}</li>`).join("")}</ul>
+      <a class="btn btn-pay btn-big btn-block" href="#order">Make their video</a>
+      <div class="pm-list">${pills}</div>
+      <p class="price-note">You pay at the last step, on Razorpay.</p>`;
+    // The offer ends while the page is open: show the new price at once
+    const left = offerEnd().getTime() - Date.now();
+    if (left > 0 && left < 2e9) setTimeout(renderPrices, left + 500);
   }
 
-  /* ---------- Countdown (fixed end date) ---------- */
-  function setupCountdown() {
-    const box = $("#countdown");
-    const units = { d: $('[data-u="d"]', box), h: $('[data-u="h"]', box), m: $('[data-u="m"]', box), s: $('[data-u="s"]', box) };
-    $("#offerEnd").textContent = "Offer price till " + offerEnd().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
-    const tick = () => {
-      const left = offerEnd().getTime() - Date.now();
-      if (left <= 0) {
-        $(".offer").hidden = true;
-        $("#pricing .section-sub").hidden = true;
-        renderPrices();
-        return clearInterval(timer);
-      }
-      const s = Math.floor(left / 1000);
-      units.d.textContent = String(Math.floor(s / 86400)).padStart(2, "0");
-      units.h.textContent = String(Math.floor(s / 3600) % 24).padStart(2, "0");
-      units.m.textContent = String(Math.floor(s / 60) % 60).padStart(2, "0");
-      units.s.textContent = String(s % 60).padStart(2, "0");
-    };
-    const timer = setInterval(tick, 1000);
-    tick();
-  }
-
-  /* ---------- Video sound ---------- */
+  /* ---------- Sample video ---------- */
   function setupVideo() {
-    const v = $("#demoVideo"), b = $("#soundBtn");
-    if (!v || !b) return;
-    b.addEventListener("click", () => {
-      v.muted = !v.muted;
-      if (!v.muted) { v.currentTime = 0; v.play(); }
-      b.textContent = v.muted ? "🔇 Tap for sound" : "🔊 Sound on";
-      b.setAttribute("aria-pressed", String(!v.muted));
-    });
+    const v = $("#demoVideo"), b = $("#playBtn");
+    b.addEventListener("click", () => { b.hidden = true; v.controls = true; v.play().catch(() => {}); v.focus(); });
+    v.addEventListener("ended", () => { v.controls = false; b.hidden = false; v.load(); });
+  }
+
+  /* ---------- Photo to cartoon slider ---------- */
+  function setupWipe() {
+    const w = $("#wipe"), i = $("input", w);
+    let touched = false;
+    i.addEventListener("input", () => { touched = true; w.style.setProperty("--x", i.value + "%"); });
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+    // Seen for the first time: the line slides once by itself, so parents know it moves
+    const io = new IntersectionObserver(en => {
+      if (!en[0].isIntersecting) return;
+      io.disconnect();
+      const t0 = performance.now();
+      const go = t => {
+        const k = (t - t0) / 2600;
+        if (touched) return;
+        if (k >= 1) return w.style.setProperty("--x", "50%");
+        w.style.setProperty("--x", (50 + 34 * Math.sin(k * Math.PI * 2) * (1 - k * .3)).toFixed(1) + "%");
+        requestAnimationFrame(go);
+      };
+      requestAnimationFrame(go);
+    }, { threshold: .6 });
+    io.observe(w);
+  }
+
+  /* ---------- Hero: pick a video, see it with their name ---------- */
+  function setupPicks() {
+    const names = { birthday: "Birthday", hero: "Superhero" };
+    const show = w => {
+      const ready = w === "az" || w === "all";
+      $("#hero").dataset.world = w;
+      $$("#picks button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.pick === w)));
+      $("#heroUpload").hidden = $("#heroPrice").hidden = !ready;
+      $("#heroWait").hidden = $("#heroSoon").hidden = ready;
+      if (!ready) { $("#heroWait").dataset.wait = names[w]; setWait($("#heroWait")); }
+    };
+    $$("#picks button").forEach(b => b.addEventListener("click", () => show(b.getAttribute("aria-pressed") === "true" ? "all" : b.dataset.pick)));
+    // Not ready yet: the parent asks on WhatsApp, we tell them when it is
+    const setWait = el => (el.href = `https://wa.me/${C.WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hi Toobi! Please tell me when the ${el.dataset.wait} video is ready.`)}`);
+    $$("[data-wait]").forEach(setWait);
+    dragScroll($("#moments"));
   }
 
   /* ---------- Photo ---------- */
@@ -124,6 +146,8 @@
     $("#photoNext").hidden = false;
     const pick = $("#photoPick");
     pick.textContent = "Change photo"; pick.classList.replace("btn-pay", "btn-ghost");
+    $("#owPhoto").src = state.photo; $("#owPrint").hidden = false;
+    $("#owNote").textContent = "This seat is theirs.";
     if (window.toobiGift) window.toobiGift(state.photo);
     openStep(2); // photo is in: straight to the details, no scrolling
   }
@@ -153,6 +177,9 @@
       li.classList.toggle("on", i + 1 === n);
       li.classList.toggle("done", i + 1 < n);
     });
+    $("#stepNum").textContent = n;
+    $("#stepName").textContent = ["Photo", "Details", "Pay"][n - 1];
+    if (n > 1) setPlates(cleanName());
     if (n === 3) { renderSummary(); prepareOrder(); }
   }
 
@@ -175,7 +202,7 @@
       opener = document.activeElement;
       win.hidden = false;
       document.documentElement.classList.add("win-open");
-      $$(".topbar, main, .footer, .sticky-cta").forEach(el => (el.inert = true));
+      $$(".offer-strip, .topbar, main, .footer, .sticky-cta").forEach(el => (el.inert = true));
       fitWin();
     }
     goStep(n);
@@ -186,7 +213,7 @@
     if (win.hidden) return;
     win.hidden = true;
     document.documentElement.classList.remove("win-open");
-    $$(".topbar, main, .footer, .sticky-cta").forEach(el => (el.inert = false));
+    $$(".offer-strip, .topbar, main, .footer, .sticky-cta").forEach(el => (el.inert = false));
     if (opener && opener.focus) opener.focus({ preventScroll: true });
   }
   // Keep the window inside the part of the screen the phone keyboard leaves free
@@ -337,7 +364,7 @@
     }
     if (step === 3) {
       const e = $('[data-for="consent"]');
-      if (!$("#consentParent").checked || !$("#consentPrivacy").checked) { e.textContent = "Please tick both boxes to continue."; return false; }
+      if (!$("#consentParent").checked) { e.textContent = "Please tick the box to say you are the parent."; $("#consentBox").classList.add("miss"); $("#consentBox").scrollIntoView({ block: "center" }); return false; }
       e.textContent = "";
       return true;
     }
@@ -346,15 +373,14 @@
   function esc(s) { return s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 
   function renderSummary() {
+    const mk = m(), live = offerLive();
     $("#summary").innerHTML = `
-      <img src="${state.photo}" alt="">
+      <div class="sum-who"><img src="${state.photo}" alt=""><span><b>${esc(cleanName())}'s A to Z Ride</b><small>A 2-minute video</small></span></div>
       <dl>
-        <dt>Name</dt><dd>${esc(cleanName())}</dd>
-        <dt>WhatsApp</dt><dd>${esc(readPhone().show || "")}</dd>
-        <dt>Email</dt><dd>${esc(readEmail().email || "")}</dd>
-        <dt>Price</dt><dd>${fmt(m(), price())}${offerLive() ? ` <s>${fmt(m(), m().was)}</s>` : ""}</dd>
+        ${live ? `<dt>Price</dt><dd>${fmt(mk, mk.was)}</dd><dt>New Year offer</dt><dd>−${fmt(mk, mk.was - price())}</dd>` : ""}
+        <dt class="total">Total</dt><dd class="total">${fmt(mk, price())}</dd>
       </dl>
-      <p class="sum-check">Your video goes to this number. Is it right? <button type="button" class="fix" id="sumEdit">Change</button></p>`;
+      <p class="sum-to"><span>We send it to <b>${esc(readPhone().show || "")}</b> on WhatsApp and to ${esc(readEmail().email || "")}</span> <button type="button" class="fix" id="sumEdit">Change</button></p>`;
     $("#sumEdit").addEventListener("click", () => openStep(2));
   }
 
@@ -390,7 +416,7 @@
       if (boxes[i + 1]) return boxes[i + 1].focus();
       b.blur(); detailsNext();
     }));
-    $$("#consentParent, #consentPrivacy").forEach(c => c.addEventListener("change", () => ($('[data-for="consent"]').textContent = "")));
+    $("#consentParent").addEventListener("change", () => { $('[data-for="consent"]').textContent = ""; $("#consentBox").classList.remove("miss"); });
 
     form.addEventListener("submit", async e => {
       e.preventDefault();
@@ -503,7 +529,7 @@
     document.addEventListener("visibilitychange", back);
     const thanks = "thanks?order=" + encodeURIComponent(orderId);
     try { sessionStorage.setItem("toobiWa", C.WHATSAPP_NUMBER || ""); } catch (err) {}
-    [thanks, "assets/celebrate.jpg"].forEach(href => {          // so the thank-you page is there at once
+    [thanks, "assets/n/car-empty.webp"].forEach(href => {          // so the thank-you page is there at once
       const l = document.createElement("link"); l.rel = "prefetch"; l.href = href; document.head.appendChild(l);
     });
     const rzp = new window.Razorpay({
@@ -516,7 +542,7 @@
       image: new URL("assets/favicon.svg", location.href).href,
       prefill: { email: o.email, contact: o.whatsapp },
       notes: { order_id: orderId },
-      theme: { color: "#FF5A4E" },
+      theme: { color: "#1B2747" },
       handler: async r => {
         if (paid) return;
         paid = true;
@@ -581,7 +607,7 @@
   function showPaid() {
     const d = document.createElement("div");
     d.className = "paid-now"; d.setAttribute("role", "status");
-    d.innerHTML = "<div><h2>Payment received! 🎉</h2><p>One moment, please keep this page open…</p></div>";
+    d.innerHTML = "<div><h2>Payment received</h2><p>One moment, please keep this page open…</p></div>";
     document.body.appendChild(d);
     if (window.toobiPaid) window.toobiPaid(d);
   }
@@ -616,9 +642,20 @@
   }
 
   /* ---------- Sticky CTA + contact ---------- */
+  /* Silent clips: load and play only while on screen. No motion if the visitor turned motion off. */
+  function setupLoops() {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(en => en.forEach(({ target: v, isIntersecting }) => {
+      if (!isIntersecting) return v.pause();
+      if (!v.src) v.src = v.dataset.src;
+      v.play().catch(() => {});
+    }), { threshold: 0.25 });
+    $$("video[data-loop]").forEach(v => { v.muted = true; io.observe(v); });
+  }
+
   function setupSticky() {
     const cta = $("#stickyCta");
-    const watch = [$("#order"), $(".hero .upload-hero")];
+    const watch = [$(".hero"), $("#pricing"), $(".last")];
     const seen = new Set();
     const io = new IntersectionObserver(entries => {
       entries.forEach(en => (en.isIntersecting ? seen.add(en.target) : seen.delete(en.target)));
@@ -647,8 +684,8 @@
   function setupContact() {
     const links = socialLinks();
     $("#contactTiles").innerHTML = links.map(([k, label, value, href]) => {
-      const inner = `<span class="ct-ic ct-${k}" aria-hidden="true">${SOCIAL_ICONS[k]}</span><span class="ct-txt"><b>${label}</b><small>${value ? esc(value) : "Coming soon"}</small></span>`;
-      return `<li>${href ? `<a class="ct" href="${esc(href)}" target="_blank" rel="noopener">${inner}</a>` : `<span class="ct ct-off">${inner}</span>`}</li>`;
+      const inner = `<span class="ct-ic ct-${k}" aria-hidden="true">${SOCIAL_ICONS[k]}</span><span class="ct-txt"><b>${label}</b><small>${value ? esc(value) : ""}</small></span>`;
+      return `<li${href ? "" : " hidden"}>${href ? `<a class="ct" href="${esc(href)}" target="_blank" rel="noopener">${inner}</a>` : `<span class="ct ct-off">${inner}</span>`}</li>`;
     }).join("");
     $("#socials").innerHTML = links.filter(l => l[3]).map(([k, label, , href]) =>
       `<a href="${esc(href)}" aria-label="${label}" target="_blank" rel="noopener">${SOCIAL_ICONS[k]}</a>`).join("");
@@ -657,7 +694,7 @@
   /* ---------- Reviews (from the admin panel). "sample" ones carry a visible Sample tag. ---------- */
   function setupReviews() {
     const list = C.REVIEWS || [];
-    if (!list.length) { $("#reviewList").hidden = true; $("#reviews h2").hidden = true; return; }
+    if (!list.length) { $("#reviews").hidden = true; return; }
     $("#reviewList").innerHTML = list.map(r => {
       const stars = Math.max(1, Math.min(5, Math.round(Number(r.stars) || 5)));
       return `
@@ -681,17 +718,37 @@
     el.addEventListener("dragstart", e => e.preventDefault());
   }
 
-  /* ---------- Hero number plate: shows that any name fits ---------- */
+  /* ---------- Number plate: the car carries the name the parent types ---------- */
+  function setPlates(name) {
+    const n = (name || "").toUpperCase().slice(0, 12);
+    $$("[data-name]").forEach(el => (el.textContent = n));
+    $$("[data-plate]").forEach(t => {
+      t.textContent = n;
+      const title = t.classList.contains("t-title"), size = parseFloat(getComputedStyle(t).fontSize) || 74;
+      const len = t.getComputedTextLength() || n.length * size * .7;   // hidden pictures can't be measured
+      const k = Math.min(1, (Number(t.dataset.w) || 246) / len);
+      t.setAttribute("transform", title ? `scale(${k.toFixed(3)})` : `scale(${(k * .86).toFixed(3)} ${Math.max(k, .62).toFixed(3)})`);
+    });
+  }
   function setupPlate() {
-    const plate = $("#plate");
-    if (!plate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const names = window.PLATE_NAMES || ["AYAAN", "ZARA", "AARAV", "MEERA", "NOAH", "IVAN", "DIYA"];
+    const names = window.PLATE_NAMES || ["AYAAN", "AARAV", "NOAH", "ADAM", "IVAN"];
+    const hero = $("#heroName"), field = $("#childName");
     let i = 0;
-    setInterval(() => {
-      i = (i + 1) % names.length;
-      plate.textContent = names[i];
-      plate.classList.remove("flip"); void plate.offsetWidth; plate.classList.add("flip");
-    }, 2200);
+    setPlates(names[0]);
+    const timer = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0
+      : setInterval(() => { if (!document.hidden && !hero.value && !field.value) setPlates(names[i = (i + 1) % names.length]); }, 2600);
+    const typed = (from, to) => {
+      clearInterval(timer);
+      from.value = from.value.replace(/[^A-Za-z .'-]/g, "");
+      to.value = from.value;
+      $("#nameCount").textContent = cleanName().length;
+      setPlates(cleanName());
+    };
+    hero.addEventListener("input", () => typed(hero, field));
+    hero.addEventListener("keydown", e => { if (e.key === "Enter") hero.blur(); });
+    field.addEventListener("input", () => { clearInterval(timer); hero.value = field.value; setPlates(cleanName()); });
+    if (field.value) setPlates(field.value);
+    if (document.fonts) document.fonts.ready.then(() => setPlates(cleanName() || names[i]));   // measure again with the real letters
   }
 
   (window.contentReady || Promise.resolve()).catch(() => {}).then(start);
@@ -700,12 +757,13 @@
     resumeOrder();
   setupPlate();
   renderPrices();
-  setupCountdown();
+  setupWipe();
+  setupPicks();
   setupVideo();
   setupPhoto();
   setupForm();
   setupWin();
-  setupSticky();
+  setupSticky(); setupLoops();
   setupContact();
   setupReviews();
   }

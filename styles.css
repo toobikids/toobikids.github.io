@@ -1,21 +1,21 @@
 /* Toobi · brand tokens (Brand Identity v2) */
 :root {
-  --cream: #FFF8EC;
-  --cream-2: #F8EBD3;
-  --paper: #FFFDF8;
-  --navy: #1E2A4A;
+  --cream: #FFFFFF;
+  --cream-2: #EFF5F8;
+  --paper: #FFFFFF;
+  --navy: #1B2747;
   --navy-2: #3B4767;
   --muted: #5D6680;
-  --red: #E8403A;
-  --red-ink: #C9302B;
+  --red: #D8322D;
+  --red-ink: #B72520;
   --yellow: #FFC93C;
   --sky: #3DB8F5;
   --green: #3CC47C;
   --purple: #8C5CF0;
-  --line: #EADCC4;
+  --line: #D5DDE6;
 
-  --display: "Fredoka", "Nunito", system-ui, sans-serif;
-  --text: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display: "Sora", system-ui, sans-serif;
+  --text: "Sora", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --r-sm: 12px;
   --r: 20px;
@@ -714,3 +714,10 @@ html.win-open { overflow: hidden; }
 }
 
 .pay-check { position: fixed; z-index: 60; left: 50%; bottom: 90px; transform: translateX(-50%); margin: 0; padding: 12px 20px; border-radius: 999px; background: var(--navy); color: var(--cream); font-weight: 800; white-space: nowrap; box-shadow: var(--shadow); }
+
+/* 2027 look: same buttons and top bar as the home page (home.css) */
+.btn { border-radius: 14px; font-weight: 600; }
+.btn-small { border-radius: 12px; min-height: 44px; }
+.topbar { background: #D2E2EA; border-bottom: 0; }
+.legal h1, .legal h2 { letter-spacing: -.03em; }
+.legal a { font-weight: 600; }

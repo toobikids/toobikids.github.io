@@ -22,15 +22,17 @@ content:
             type: select
             options:
               values:
+                - { value: sample, label: Sample video }
+                - { value: magic, label: Photo to cartoon slider }
+                - { value: stories, label: The videos }
+                - { value: watch, label: Children watching }
                 - { value: how, label: How it works }
-                - { value: ride, label: A to Z ride pictures }
                 - { value: pricing, label: Price }
-                - { value: order, label: Order form }
+                - { value: privacy, label: Before you send us a photo }
                 - { value: reviews, label: Reviews }
-                - { value: privacy, label: Photo safety }
                 - { value: faq, label: Questions }
-                - { value: guidelines, label: Guidelines }
-                - { value: contact, label: Get in touch }
+                - { value: contact, label: Talk to us }
+                - { value: guidelines, label: Rules }
           - name: show
             label: Show on website
             type: boolean
@@ -40,47 +42,70 @@ content:
         label: Top part (hero)
         type: object
         fields:
-          - { name: eyebrow, label: 'Small label above the title', type: string }
           - { name: title, label: 'Title', type: string }
-          - { name: highlight, label: 'Highlighted words (yellow underline)', type: string }
           - { name: lead, label: 'Text under the title', type: text, description: 'Put **two stars** around words to make them bold.' }
-          - { name: video, label: 'Demo video (upload an .mp4)', type: file, options: { extensions: [mp4] } }
-          - { name: poster, label: 'Picture shown before the video plays', type: image }
-          - { name: face_image, label: 'Small face picture (chip + How it works)', type: image }
-          - { name: chip_title, label: 'Face chip title', type: string }
-          - { name: chip_sub, label: 'Face chip small text', type: string }
-          - { name: plate_names, label: 'Names that change on the number plate', type: string, list: true }
           - { name: button_title, label: 'Big red button text', type: string }
-          - { name: button_sub, label: 'Big red button small text', type: string }
+          - { name: button_sub, label: 'Small text next to the price', type: string }
+          - { name: plate_names, label: 'Names that change on the number plate', type: string, list: true }
+          - { name: face_image, label: 'Small photo beside the car', type: image }
+          - { name: video, label: 'Sample video (upload an .mp4)', type: file, options: { extensions: [mp4] } }
+          - { name: poster, label: 'Picture shown before the video plays', type: image }
+
+      - name: sample
+        label: Sample video
+        type: object
+        fields:
+          - { name: title, type: string }
+          - { name: subtitle, type: string }
+          - name: moments
+            label: Pictures under the video
+            type: object
+            list: true
+            fields:
+              - { name: image, type: image }
+              - { name: caption, type: string }
+
+      - name: magic
+        label: Photo to cartoon slider
+        type: object
+        fields:
+          - { name: title, type: string }
+          - { name: subtitle, type: text }
+
+      - name: watch
+        label: Children watching
+        type: object
+        fields:
+          - { name: title, label: 'Title', type: string }
+          - { name: points, label: 'Three short points', type: string, list: { min: 3, max: 3 } }
+          - { name: clips, label: 'Words under the three videos', type: string, list: { min: 3, max: 3 } }
 
       - name: how
         label: How it works
         type: object
         fields:
           - { name: title, type: string }
-          - { name: subtitle, type: string }
           - name: steps
-            label: Step texts (3 steps)
-            type: string
+            label: Steps (3)
+            type: object
             list: { min: 3, max: 3 }
+            fields:
+              - { name: title, type: string }
+              - { name: text, type: text }
 
-      - name: ride
-        label: A to Z ride pictures
+      - name: stories
+        label: The videos
         type: object
         fields:
           - { name: title, type: string }
           - { name: subtitle, type: string }
-          - name: scenes
-            label: Pictures
+          - name: items
+            label: Videos (A to Z, Birthday, Superhero)
             type: object
-            list:
-              collapsible:
-                collapsed: true
-                summary: '{index}. {caption}'
+            list: { min: 3, max: 3 }
             fields:
-              - { name: image, type: image }
-              - { name: caption, type: string }
-          - { name: points, label: 'Tick list', type: string, list: true }
+              - { name: title, type: string }
+              - { name: text, type: text }
 
       - name: pricing
         label: Price
@@ -99,12 +124,7 @@ content:
         label: Order form
         type: object
         fields:
-          - { name: title, type: string }
-          - { name: subtitle, type: string }
-          - { name: photo_note, label: 'Photo instruction', type: text, description: 'Put **two stars** around words to make them bold.' }
           - { name: photo_good, label: 'Good photo tips (green)', type: string, list: true }
-          - { name: photo_bad, label: 'Photos to avoid (red)', type: string, list: true }
-          - { name: photo_example, label: 'Example photo in the animation (before the cartoon)', type: image, description: 'Only use a photo you have permission to show.' }
 
       - name: reviews
         label: Reviews
@@ -135,7 +155,7 @@ content:
               - { name: text, type: string }
 
       - name: privacy
-        label: Photo safety
+        label: Before you send us a photo
         type: object
         fields:
           - { name: title, type: string }
@@ -191,7 +211,6 @@ content:
           - { name: whatsapp, label: 'WhatsApp number with country code', type: string, description: 'e.g. 919876543210' }
           - { name: instagram, label: 'Instagram handle', type: string }
           - { name: youtube, label: 'YouTube channel (handle or link)', type: string }
-          - { name: image, type: image }
 
       - name: footer
         label: Footer + sticky button
