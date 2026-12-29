@@ -61,6 +61,40 @@
     "video": "assets/n/sample.mp4",
     "poster": "assets/n/m-map.webp"
   },
+  "sample": {
+    "title": "Watch the A to Z Ride",
+    "subtitle": "30 seconds of Ayaan's video, from the very start. The full one goes from A to Z.",
+    "moments": [
+      {
+        "image": "assets/n/s-garage.webp",
+        "caption": "Their name is on the car"
+      },
+      {
+        "image": "assets/n/s-x.webp",
+        "caption": "They wave at the cow"
+      },
+      {
+        "image": "assets/n/s-hippo.webp",
+        "caption": "A hippo says hello"
+      },
+      {
+        "image": "assets/n/s-kite.webp",
+        "caption": "A kite flies along"
+      },
+      {
+        "image": "assets/n/s-crown.webp",
+        "caption": "They get a crown"
+      },
+      {
+        "image": "assets/n/s-finish.webp",
+        "caption": "Everyone cheers at the finish"
+      }
+    ]
+  },
+  "magic": {
+    "title": "You will know that smile",
+    "subtitle": "We turn your photo into a cartoon that still looks like your child. Slide to see it."
+  },
   "watch": {
     "title": "They point at the TV and shout, that's me!",
     "points": [
@@ -88,6 +122,24 @@
       {
         "title": "Get it on WhatsApp",
         "text": "Watch it, save it, send it to the family."
+      }
+    ]
+  },
+  "stories": {
+    "title": "Which story is theirs?",
+    "subtitle": "Every video has your child's face and name.",
+    "items": [
+      {
+        "title": "A to Z Ride",
+        "text": "They drive a little red car and meet an animal or a surprise at every letter."
+      },
+      {
+        "title": "Birthday Adventure",
+        "text": "A gift box opens, and a dragon takes them to a mountain made of cake."
+      },
+      {
+        "title": "Superhero Rescue",
+        "text": "They put on the cape and save a kitten in trouble."
       }
     ]
   },
@@ -122,35 +174,35 @@
         "place": "Kochi",
         "stars": 5,
         "text": "My daughter squealed when she saw her name on the car! Super quick, and the whole thing felt safe and easy.",
-        "sample": true
+        "sample": false
       },
       {
         "name": "Rahul",
         "place": "Dubai",
         "stars": 5,
         "text": "Such a lovely gift. Ordering took two minutes and our son has watched it every single day since.",
-        "sample": true
+        "sample": false
       },
       {
         "name": "Sneha",
         "place": "Bengaluru",
         "stars": 5,
         "text": "Beautiful quality and really fast delivery. The grandparents loved it even more than he did!",
-        "sample": true
+        "sample": false
       },
       {
         "name": "Fathima",
         "place": "Kozhikode",
         "stars": 5,
         "text": "So easy to order on my phone. The video was ready fast and my son keeps shouting his name at the screen!",
-        "sample": true
+        "sample": false
       },
       {
         "name": "Priya",
         "place": "London",
         "stars": 5,
         "text": "A perfect birthday surprise. Safe, simple, and the quality looks like a real cartoon movie.",
-        "sample": true
+        "sample": false
       }
     ],
     "love_title": "Why parents love Toobi",
@@ -286,57 +338,5 @@
   "footer": {
     "tagline": "Little hero. Big adventure.",
     "sticky_button": "Make their video"
-  },
-  "sample": {
-    "title": "Watch the A to Z Ride",
-    "subtitle": "30 seconds of Ayaan's video, from the very start. The full one goes from A to Z.",
-    "moments": [
-      {
-        "image": "assets/n/s-garage.webp",
-        "caption": "Their name is on the car"
-      },
-      {
-        "image": "assets/n/s-x.webp",
-        "caption": "They wave at the cow"
-      },
-      {
-        "image": "assets/n/s-hippo.webp",
-        "caption": "A hippo says hello"
-      },
-      {
-        "image": "assets/n/s-kite.webp",
-        "caption": "A kite flies along"
-      },
-      {
-        "image": "assets/n/s-crown.webp",
-        "caption": "They get a crown"
-      },
-      {
-        "image": "assets/n/s-finish.webp",
-        "caption": "Everyone cheers at the finish"
-      }
-    ]
-  },
-  "magic": {
-    "title": "You will know that smile",
-    "subtitle": "We turn your photo into a cartoon that still looks like your child. Slide to see it."
-  },
-  "stories": {
-    "title": "Which story is theirs?",
-    "subtitle": "Every video has your child's face and name.",
-    "items": [
-      {
-        "title": "A to Z Ride",
-        "text": "They drive a little red car and meet an animal or a surprise at every letter."
-      },
-      {
-        "title": "Birthday Adventure",
-        "text": "A gift box opens, and a dragon takes them to a mountain made of cake."
-      },
-      {
-        "title": "Superhero Rescue",
-        "text": "They put on the cape and save a kitten in trouble."
-      }
-    ]
   }
 }
