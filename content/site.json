@@ -5,7 +5,15 @@
       "show": true
     },
     {
+      "section": "magic",
+      "show": true
+    },
+    {
       "section": "sample",
+      "show": true
+    },
+    {
+      "section": "pricing",
       "show": true
     },
     {
@@ -13,15 +21,7 @@
       "show": true
     },
     {
-      "section": "magic",
-      "show": true
-    },
-    {
       "section": "watch",
-      "show": true
-    },
-    {
-      "section": "pricing",
       "show": true
     },
     {
