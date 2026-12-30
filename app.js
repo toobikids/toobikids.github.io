@@ -55,8 +55,7 @@
       <p class="price-now"><span class="big">${fmt(mk, price())}</span>${live ? `<s>${fmt(mk, mk.was)}</s><em>You save ${fmt(mk, mk.was - price())}</em>` : ""}</p>
       <ul>${(C.PRICE_FEATURES || DEFAULT_FEATURES).map(f => `<li>${esc(f)}</li>`).join("")}</ul>
       <a class="btn btn-pay btn-big btn-block" href="#order">Make their video</a>
-      <div class="pm-list">${pills}</div>
-      <p class="price-note">You pay at the last step, on Razorpay.</p>`;
+`;
     // The offer ends while the page is open: show the new price at once
     const left = offerEnd().getTime() - Date.now();
     if (left > 0 && left < 2e9) setTimeout(renderPrices, left + 500);
@@ -127,7 +126,11 @@
       $("#heroWait").hidden = $("#heroSoon").hidden = ready;
       if (!ready) { $("#heroWait").dataset.wait = names[w]; setWait($("#heroWait")); }
     };
-    $$("#picks button").forEach(b => b.addEventListener("click", () => show(b.getAttribute("aria-pressed") === "true" ? "all" : b.dataset.pick)));
+    $$("#picks button").forEach(b => b.addEventListener("click", () => {
+      show(b.getAttribute("aria-pressed") === "true" ? "all" : b.dataset.pick);
+      // the picture is above the stories on a phone: bring it back into view
+      if (small()) $("#hero").scrollIntoView({ behavior: still() ? "auto" : "smooth" });
+    }));
     // Not ready yet: the parent asks on WhatsApp, we tell them when it is
     const setWait = el => (el.href = `https://wa.me/${C.WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hi Toobi! Please tell me when the ${el.dataset.wait} video is ready.`)}`);
     $$("[data-wait]").forEach(setWait);
@@ -696,7 +699,8 @@
 
   function setupSticky() {
     const cta = $("#stickyCta");
-    const watch = [$(".hero"), $("#pricing"), $(".last")];
+    // Hidden only while the order card, the price or the last button can be seen
+    const watch = [$(".hero-action"), $("#pricing"), $(".last")];
     const seen = new Set();
     const io = new IntersectionObserver(entries => {
       entries.forEach(en => (en.isIntersecting ? seen.add(en.target) : seen.delete(en.target)));

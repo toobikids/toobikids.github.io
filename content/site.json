@@ -1,11 +1,7 @@
 {
   "layout": [
     {
-      "section": "magic",
-      "show": true
-    },
-    {
-      "section": "stories",
+      "section": "how",
       "show": true
     },
     {
@@ -13,11 +9,15 @@
       "show": true
     },
     {
-      "section": "watch",
+      "section": "stories",
       "show": true
     },
     {
-      "section": "how",
+      "section": "magic",
+      "show": true
+    },
+    {
+      "section": "watch",
       "show": true
     },
     {
@@ -112,15 +112,15 @@
     "title": "How it works",
     "steps": [
       {
-        "title": "Add a photo",
+        "title": "Upload their photo",
         "text": "One clear photo from your phone."
       },
       {
-        "title": "Type their name and pay",
-        "text": "Google Pay, any UPI app or card."
+        "title": "Enter your child's name",
+        "text": "It goes on the car and in the video."
       },
       {
-        "title": "Get it on WhatsApp",
+        "title": "Get the video on WhatsApp",
         "text": "Watch it, save it, send it to the family."
       }
     ]
@@ -233,8 +233,8 @@
         "text": "We use it only to make this video, and delete it sooner if you ask."
       },
       {
-        "title": "Payment by Razorpay",
-        "text": "You pay with UPI or card on Razorpay's page. We never see your card or bank details."
+        "title": "Sent only to you",
+        "text": "The video goes to your own WhatsApp and email."
       },
       {
         "title": "Help on WhatsApp",

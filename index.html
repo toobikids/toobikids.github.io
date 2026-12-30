@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/n/hero-m.webp" media="(max-width: 639px)" fetchpriority="high">
-  <link rel="stylesheet" href="home.css?v=6">
+  <link rel="stylesheet" href="home.css?v=7">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://toobikids.com/#site", "name": "Toobi Kids", "alternateName": "Toobi", "url": "https://toobikids.com/"}, {"@type": "Organization", "@id": "https://toobikids.com/#brand", "name": "Toobi Kids", "alternateName": "Toobi", "url": "https://toobikids.com/", "logo": "https://toobikids.com/assets/keyart.jpg", "description": "Turn your child's photo into a cartoon video with their face and their name in it. Add a photo, type the name, and get the video on WhatsApp."}]}</script>
 </head>
 <body>
@@ -63,22 +63,21 @@
           <svg viewBox="0 0 1350 1080" aria-hidden="true"><g transform="translate(675 890)"><text class="t-title t-bd" text-anchor="middle" font-size="84">HAPPY BIRTHDAY</text></g><g transform="translate(675 1026)"><text class="t-title t-bd" data-plate data-w="1000" text-anchor="middle" font-size="150">AYAAN</text></g></svg></div>
         <div class="world w-hero"><img srcset="assets/n/world-hero-s.webp 760w, assets/n/world-hero.webp 1080w" sizes="(max-width: 639px) 250px, 700px" src="assets/n/world-hero.webp" fetchpriority="low" alt="A cartoon boy as a superhero with an orange cape" width="1080" height="864" loading="lazy">
           <svg viewBox="0 0 1350 1080" aria-hidden="true"><g transform="translate(675 890)"><text class="t-title t-sh" text-anchor="middle" font-size="100">SUPER</text></g><g transform="translate(675 1026)"><text class="t-title t-sh" data-plate data-w="1000" text-anchor="middle" font-size="150">AYAAN</text></g></svg></div>
-        <img class="from-photo" src="assets/n/photo-xs.webp" alt="The photo it was made from" width="300" height="375">
       </div>
       <div class="picks" id="picks" role="group" aria-label="Choose a video">
-        <button type="button" data-pick="birthday" aria-pressed="false"><img src="assets/n/pick-birthday.webp" alt="" width="96" height="77"><span>Birthday <small>Coming soon</small></span></button>
-        <button type="button" data-pick="az" aria-pressed="false"><img src="assets/n/pick-az.webp" alt="" width="96" height="54"><span>A to Z Ride <small>Ready to order</small></span></button>
-        <button type="button" data-pick="hero" aria-pressed="false"><img src="assets/n/pick-hero.webp" alt="" width="96" height="77"><span>Superhero <small>Coming soon</small></span></button>
+        <button type="button" data-pick="birthday" aria-pressed="false"><img src="assets/n/pick-birthday.webp" alt="" width="360" height="225"><span>Birthday <small>Coming soon</small></span></button>
+        <button type="button" data-pick="az" aria-pressed="false"><img src="assets/n/pick-az.webp" alt="" width="360" height="225"><span>A to Z Ride <small>Ready to order</small></span></button>
+        <button type="button" data-pick="hero" aria-pressed="false"><img src="assets/n/pick-hero.webp" alt="" width="360" height="225"><span>Superhero <small>Coming soon</small></span></button>
       </div>
     </div>
     <div class="hero-action">
-      <label class="plate-field" for="heroName"><span>See their name in it</span>
-        <input id="heroName" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Type a name" enterkeyhint="done"></label>
-      <button class="btn btn-pay btn-big" id="heroUpload" type="button"><span class="upload-text">Add their photo</span></button>
+      <label class="plate-field" for="heroName"><span>Type their name, see it in the picture</span>
+        <input id="heroName" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Their name" enterkeyhint="done"></label>
+      <button class="btn btn-pay btn-big" id="heroUpload" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.500a2 2 0 0 1 2-2h2l1.500-2h5l1.500 2h2a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.500" r="3.400"/></svg><span class="upload-text">Add their photo</span></button>
       <a class="btn btn-big" id="heroWait" data-wait="Birthday" target="_blank" rel="noopener" hidden>Tell me when it's ready</a>
       <p class="hero-price" id="heroPrice"><span>A to Z Ride</span> <b data-price>₹1199</b> <s data-was></s></p>
       <p class="hero-price" id="heroSoon" hidden><span>Coming soon</span></p>
-      <ul class="trust"><li>Checked before we send it</li><li>Photo deleted in 7 days</li><li>Safe payment on Razorpay</li></ul>
+      <ul class="trust"><li>Checked before we send it</li><li>Photo deleted in 7 days</li></ul>
     </div>
   </section>
 
@@ -91,7 +90,7 @@
         <a class="btn" href="#order">Add their photo</a>
       </div>
       <div class="wipe" id="wipe" style="--x:50%">
-        <img srcset="assets/n/slide-cartoon-s.webp 720w, assets/n/slide-cartoon.webp 1080w" sizes="(max-width: 639px) 240px, 540px" src="assets/n/slide-cartoon.webp" alt="The same boy as a cartoon in a sunny garden" width="1080" height="1350" loading="lazy">
+        <img srcset="assets/n/slide-cartoon2-s.webp 720w, assets/n/slide-cartoon2.webp 1080w" sizes="(max-width: 639px) 240px, 540px" src="assets/n/slide-cartoon2.webp" alt="The same boy as a cartoon in a sunny garden" width="1080" height="1350" loading="lazy">
         <img class="wipe-top" srcset="assets/n/slide-photo-s.webp 720w, assets/n/slide-photo.webp 1080w" sizes="(max-width: 639px) 240px, 540px" src="assets/n/slide-photo.webp" alt="A photo of a smiling boy" width="1080" height="1350" loading="lazy">
         <span class="wipe-line" aria-hidden="true"></span><span class="wipe-tag" aria-hidden="true">Photo</span><span class="wipe-tag wt-r" aria-hidden="true">Cartoon</span>
         <input type="range" min="0" max="100" value="50" aria-label="Slide between the photo and the cartoon">
@@ -156,22 +155,18 @@
 
   <section class="section how" id="how">
     <h2>How it works</h2>
+    <p class="section-sub">Three little steps to a big smile</p>
     <ol class="how-steps">
-      <li class="hs-1"><div class="scene" aria-hidden="true"><div class="phone">
-          <img class="ph-pic" src="assets/n/slide-photo-s.webp" alt="" width="1080" height="1350" loading="lazy">
-          <p class="ph-ok"><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Clear face</p></div></div>
-        <div class="hs-t"><b>Add a photo</b><span>One clear photo from your phone.</span></div></li>
-      <li class="hs-2"><div class="scene" aria-hidden="true"><div class="phone">
-          <small>Child's name</small><p class="ph-field" data-name>AYAAN</p>
-          <small>Pay with</small><div class="ph-pay" data-pay></div>
-          <p class="ph-btn">Pay <i data-price>₹1199</i></p></div></div>
-        <div class="hs-t"><b>Type their name and pay</b><span>Google Pay, any UPI app or card.</span></div></li>
-      <li class="hs-3"><div class="scene" aria-hidden="true"><div class="phone ph-chat">
-          <p class="bub">Your video is ready!</p>
-          <div class="bub bub-v"><img src="assets/n/s-finish.webp" alt="" width="1600" height="900" loading="lazy"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg></div>
-          <p class="bub bub-me">So cute!</p></div></div>
-        <div class="hs-t"><b>Get it on WhatsApp</b><span>Watch it, save it, send it to the family.</span></div></li>
+      <li class="hs-1"><div class="how-pic" aria-hidden="true"><img class="how-photo" src="assets/n/slide-photo-s.webp" alt="" width="720" height="900" loading="lazy">
+          <i class="how-badge"><svg viewBox="0 0 24 24"><path d="M6 9.500a1.500 1.500 0 0 1 1.500-1.500H9l1-1.500h4l1 1.500h1.500A1.500 1.500 0 0 1 18 9.500v6a1.500 1.500 0 0 1-1.500 1.500h-9A1.500 1.500 0 0 1 6 15.500z" fill="#fff"/><circle cx="12" cy="12.500" r="2.300" fill="#F27D3A"/></svg></i></div>
+        <div class="hs-t"><b>Upload their photo</b><span>One clear photo from your phone.</span></div></li>
+      <li class="hs-2"><div class="how-pic" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="14" y="10" width="36" height="46" rx="6" fill="#fff" stroke="#8C5CF0" stroke-width="3"/><rect x="24" y="6" width="16" height="9" rx="3" fill="#8C5CF0"/><circle cx="22" cy="26" r="3" fill="#E8403A"/><circle cx="22" cy="36" r="3" fill="#FFC93C"/><circle cx="22" cy="46" r="3" fill="#3DB8F5"/><path d="M29 26h13M29 36h13M29 46h9" stroke="#C9BDEB" stroke-width="3" stroke-linecap="round"/><path d="M52 30l6 6-14 14-8 2 2-8z" fill="#FFC93C" stroke="#1E2A4A" stroke-width="2" stroke-linejoin="round"/></svg></div>
+        <div class="hs-t"><b>Enter your child's name</b><span>It goes on the car and in the video.</span></div></li>
+      <li class="hs-3"><div class="how-pic" aria-hidden="true"><div class="how-phone"><img src="assets/n/slide-cartoon2-s.webp" alt="" width="720" height="900" loading="lazy"><svg viewBox="0 0 24 24"><path d="M9 6.500l8.500 5.500L9 17.500z" fill="#D8322D"/></svg></div>
+          <i class="how-badge"><svg class="wa" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.700z"/><path d="M9 9c0 3 3 6 6 6l1-1.500-2-1-1 1c-1-.5-2-1.500-2.500-2.500l1-1-1-2z"/></svg></i></div>
+        <div class="hs-t"><b>Get the video on WhatsApp</b><span>Watch it, save it, send it to the family.</span></div></li>
     </ol>
+    <a class="btn btn-pay" href="#order">Add their photo</a>
   </section>
 
   <!-- PRICE -->
@@ -192,10 +187,10 @@
     <div class="panel-in">
     <h2>Before you send us a photo</h2>
     <ul class="promise">
-      <li><span class="pr-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></svg></span><b>Checked before you get it</b><small>We check the cartoon and the whole video ourselves before we send it to you.</small></li>
-      <li><span class="pr-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></svg></span><b>Photo deleted in 7 days</b><small>We use it only to make this video, and delete it sooner if you ask.</small></li>
-      <li><span class="pr-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10V8a6 6 0 0 1 12 0v2M5 10h14v11H5zM12 14v3"/></svg></span><b>Payment by Razorpay</b><small>You pay with UPI or card on Razorpay's page. We never see your card or bank details.</small></li>
-      <li><span class="pr-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.700z"/><path d="M9 9c0 3 3 6 6 6l1-1.500-2-1-1 1c-1-.5-2-1.500-2.500-2.500l1-1-1-2z"/></svg></span><b>Help on WhatsApp</b><small>Ask us anything before or after you order.</small></li>
+      <li><span class="pr-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 7l20 7v15c0 14-8.500 23-20 28C20.500 52 12 43 12 29V14z" fill="#1FAF55"/><path d="M23 31.500l6.500 6.500L42 25.500" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Checked before you get it</b><small>We check the cartoon and the whole video ourselves before we send it to you.</small></li>
+      <li><span class="pr-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="11" y="13" width="42" height="41" rx="7" fill="#fff"/><path d="M11 25v-5a7 7 0 0 1 7-7h28a7 7 0 0 1 7 7v5z" fill="#D8322D"/><rect x="20" y="8" width="5" height="10" rx="2.500" fill="#1B2747"/><rect x="39" y="8" width="5" height="10" rx="2.500" fill="#1B2747"/><path d="M25 33h13l-8 15" fill="none" stroke="#1B2747" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Photo deleted in 7 days</b><small>We use it only to make this video, and delete it sooner if you ask.</small></li>
+      <li><span class="pr-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M21 30v-8a11 11 0 0 1 22 0v8" fill="none" stroke="#7A4BE0" stroke-width="5"/><rect x="13" y="28" width="38" height="27" rx="7" fill="#FFC93C"/><circle cx="32" cy="39" r="4" fill="#1B2747"/><rect x="30" y="40" width="4" height="8" rx="2" fill="#1B2747"/></svg></span><b>Sent only to you</b><small>The video goes to your own WhatsApp and email.</small></li>
+      <li><span class="pr-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="15" fill="#1FAF55"/><g transform="translate(15 14.500) scale(1.420)" fill="none" stroke="#fff" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.700z"/><path d="M9 9c0 3 3 6 6 6l1-1.500-2-1-1 1c-1-.5-2-1.500-2.500-2.500l1-1-1-2z"/></g></svg></span><b>Help on WhatsApp</b><small>Ask us anything before or after you order.</small></li>
     </ul>
     <p class="privacy-note">Only a parent or legal guardian can place an order.</p>
     </div>
@@ -374,6 +369,6 @@
 <script src="config.js?v=15"></script>
 <script src="content.js?v=9"></script>
 <script src="pixel.js?v=2"></script>
-<script src="app.js?v=31"></script>
+<script src="app.js?v=32"></script>
 </body>
 </html>
