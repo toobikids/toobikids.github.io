@@ -268,6 +268,13 @@ a.ct:hover { background: var(--sky); }
 
 /* ---------- Order window ---------- */
 .win-open { overflow: hidden; }
+/* Outside India only: may we measure our ads? (pixel.js) Sits above the "order" bar and under the order window. */
+.ask-ads { position: fixed; z-index: 16; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); max-width: 430px; padding: 14px 16px; border-radius: 16px; background: #fff; box-shadow: 0 8px 28px rgba(27, 39, 71, .22); font-size: .82rem; line-height: 1.45; color: var(--ink); }
+.ask-ads div { display: flex; gap: 8px; margin-top: 10px; }
+.ask-ads button { flex: 1; min-height: 44px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; color: var(--navy); font-weight: 600; cursor: pointer; }
+.ask-ads button:hover { background: #F2F6F9; }
+@media (max-width: 899px) { body:has(.sticky-cta:not(.hide)) .ask-ads { bottom: calc(80px + env(safe-area-inset-bottom)); } }
+
 .order-win { position: fixed; inset: 0; z-index: 50; background: #fff; outline: 0; }
 .ow-card { height: 100%; }
 .ow-art { display: none; }

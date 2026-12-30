@@ -523,9 +523,13 @@
         if (data.dodo && isPayPage(data.dodo.url)) {
           // Dodo's own payment page. The parent comes back to thanks?order=…&pay=dodo, or here with pay=back.
           openPay = { key: payKey(order), url: data.dodo.url, at: Date.now() };
-          keepOrder({ id: data.orderId, rzp: data.dodo.session, url: data.dodo.url, name: order.childName, at: Date.now() });
+          keepOrder({ id: data.orderId, rzp: data.dodo.session, url: data.dodo.url, name: order.childName, at: Date.now(), amount: order.amount * 100, currency: "USD" });
           try { sessionStorage.setItem("toobiWa", C.WHATSAPP_NUMBER || ""); } catch (err) {}
           btn.textContent = "Opening payment…";
+          if (window.fbq) {                                    // only when the parent allowed it; a moment so it is sent before we leave
+            window.toobiTrack("InitiateCheckout", { value: order.amount, currency: "USD", num_items: 1 }, data.orderId + "-start");
+            await new Promise(r => setTimeout(r, 350));
+          }
           window.location.href = data.dodo.url;
           return;
         }
