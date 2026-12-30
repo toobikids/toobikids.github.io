@@ -325,6 +325,9 @@ a.ct:hover { background: var(--sky); }
 .summary dl { display: grid; grid-template-columns: 1fr auto; gap: 6px 14px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); font-size: .95rem; }
 .summary dd { text-align: right; }
 .summary .total { font-weight: 700; font-size: 1.25rem; letter-spacing: -.02em; }
+/* No price is seen until the visitor's country is known (app.js, checkPlace) */
+html:not(.priced) :is([data-price], [data-was], #priceCard .price-now, #offerLine, #payBtn) { visibility: hidden; }
+.sum-usd { margin: 10px 0 0; font-size: .88rem; line-height: 1.4; }
 .sum-to { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); font-size: .92rem; line-height: 1.45; }
 .sum-to span { min-width: 0; overflow-wrap: anywhere; }
 .consent { display: grid; grid-template-columns: 30px 1fr; gap: 14px; margin-bottom: 18px; padding: 14px; border: 2px solid var(--line); border-radius: 18px; font-size: .92rem; line-height: 1.5; cursor: pointer; }

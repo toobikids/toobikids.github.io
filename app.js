@@ -3,17 +3,40 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
-  const state = { market: guessMarket(), photo: null, step: 1 };
+  // home = the price of the place this visitor is in; market = the price of this order
+  const state = { home: guessMarket(), photo: null, step: 1 };
+  state.market = state.home;
   const offerEnd = () => new Date(C.OFFER_ENDS);
   const offerLive = () => Date.now() < offerEnd().getTime();
 
-  // India time zone -> rupees, anywhere else -> US dollars. No manual switch.
+  // Rupees only when the time zone, the internet connection and the WhatsApp number are all Indian. Anything else -> US dollars.
+  // No manual switch. The order server checks it again, and a card from another country never starts a rupee order.
   function guessMarket() {
     let tz = "";
     try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
     return /Kolkata|Calcutta/.test(tz) ? "india" : "intl";
   }
 
+  function setMarket(k) {
+    if (k === state.market) return;
+    state.market = k;
+    $('[data-for="consent"]').textContent = "";
+    $("#payBtn").onclick = null;                              // a rupee payment window left open before must not come back
+    renderPrices();
+  }
+  // Asks Cloudflare (functions/where.js) once in which country the connection is. Prices stay hidden until then, 2 seconds at most.
+  async function checkPlace() {
+    const show = () => document.documentElement.classList.add("priced");
+    if (state.home !== "india") return show();
+    setTimeout(show, 2000);
+    try { placeSeen(String((await (await fetch("/where", { cache: "no-store" })).json()).state || "")); } catch (e) {}
+    show();
+  }
+  function placeSeen(place) {
+    if (!/^Outside India/.test(place) || state.home !== "india") return;
+    state.home = "intl"; setMarket("intl");
+    if (state.step === 3) renderSummary();
+  }
   const m = () => C.MARKETS[state.market];
   const price = (mk = m()) => (offerLive() ? mk.price : mk.was);
   const fmt = (mk, n) => mk.currency + n;
@@ -218,7 +241,7 @@
     $("#stepNum").textContent = n;
     $("#stepName").textContent = ["Photo", "Details", "Pay"][n - 1];
     if (n > 1) setPlates(cleanName());
-    if (n === 3) { renderSummary(); prepareOrder(); }
+    if (n === 3) { setMarket(state.home === "india" && /^91/.test(phoneDigits()) ? "india" : "intl"); renderSummary(); prepareOrder(); }
   }
 
   /* ---------- Order window ----------
@@ -298,7 +321,7 @@
     if (/[^\d\s()+.\-]/.test(raw)) return { error: "Please use only digits in the WhatsApp number." };
     const abroad = /^(\+|00)/.test(raw);
     d = abroad ? d.replace(/^00/, "") : d;
-    if (!abroad && state.market === "india") {
+    if (!abroad && state.home === "india") {
       // Indian parents type 10 digits, sometimes with 0 or 91 in front
       d = "91" + (d.length === 12 && d.startsWith("91") ? d.slice(2) : d.replace(/^0/, ""));
     }
@@ -418,6 +441,7 @@
         ${live ? `<dt>Price</dt><dd>${fmt(mk, mk.was)}</dd><dt>New Year offer</dt><dd>−${fmt(mk, mk.was - price())}</dd>` : ""}
         <dt class="total">Total</dt><dd class="total">${fmt(mk, price())}</dd>
       </dl>
+      ${state.home === "india" && state.market !== "india" ? '<p class="sum-usd">Your WhatsApp number is from outside India, so the price is in US dollars.</p>' : ""}
       <p class="sum-to"><span>We send it to <b>${esc(readPhone().show || "")}</b> on WhatsApp and to ${esc(readEmail().email || "")}</span> <button type="button" class="fix" id="sumEdit">Change</button></p>`;
     $("#sumEdit").addEventListener("click", () => openStep(2));
   }
@@ -426,7 +450,7 @@
   let homeState = "";
   function findState() {
     try { if (localStorage.getItem("toobiNoAds") === "1") return; } catch (err) {}   // switched off on the Privacy page
-    fetch("/where", { cache: "no-store" }).then(r => r.json()).then(d => (homeState = String(d.state || "").slice(0, 60))).catch(() => {});
+    fetch("/where", { cache: "no-store" }).then(r => r.json()).then(d => { homeState = String(d.state || "").slice(0, 60); placeSeen(homeState); }).catch(() => {});
   }
 
   function setupForm() {
@@ -845,6 +869,7 @@
     resumeOrder();
   setupPlate();
   renderPrices();
+  checkPlace();
   setupWipe();
   setupPicks();
   setupVideo();
