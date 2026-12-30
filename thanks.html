@@ -6,6 +6,23 @@
   <title>Order received – Toobi</title>
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#D2E2EA">
+  <script>
+    /* Back from Dodo's payment page: thanks?order=TB-1042&pay=dodo&payment_id=…&status=succeeded&email=…
+       First of all, so the email never stays in the address. Not paid: back to the home page, where one tap opens the payment again. */
+    (() => {
+      const q = new URLSearchParams(location.search), id = q.get("order") || "";
+      if (q.get("pay") !== "dodo") return;
+      if (q.get("status") !== "succeeded" || !/^TB-\d{1,8}$/.test(id)) { location.replace(q.get("status") === "processing" ? "./?pay=wait" : "./?pay=back"); return; }
+      history.replaceState(null, "", location.pathname + "?order=" + id);
+      try {
+        const o = JSON.parse(localStorage.getItem("toobiOrder"));
+        if (!o || o.id !== id) return;
+        o.paid = o.paid || Date.now(); o.url = "";
+        localStorage.setItem("toobiOrder", JSON.stringify(o));
+        sessionStorage.setItem("toobiVerify", JSON.stringify({ action: "status", orderId: id, rzpOrder: o.rzp }));   // our server asks Dodo
+      } catch (e) {}
+    })();
+  </script>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -90,7 +107,7 @@
     </div>
   </div>
 
-  <script src="config.js?v=14"></script>
+  <script src="config.js?v=16"></script>
   <script src="pixel.js?v=2"></script>
   <script>
     (() => {

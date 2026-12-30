@@ -34,9 +34,9 @@ window.SITE_CONFIG = {
       currency: "$",
       price: 29,
       was: 39,
-      // Payment link for international cards (Razorpay international or Stripe)
+      // Dodo Payments: our order server makes the payment page for each order
       payUrl: "",
-      provider: "stripe",
+      provider: "dodo",
       methods: ["visa", "mastercard", "amex"],
     },
   },

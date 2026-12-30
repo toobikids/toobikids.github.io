@@ -40,7 +40,7 @@
     const mk = m(), live = offerLive();
     const day = offerEnd().toLocaleDateString("en-IN", { day: "numeric", month: "long", timeZone: "Asia/Kolkata" });
     $("#payBtn").textContent = "Pay " + fmt(mk, price());
-    $("#providerName").textContent = mk.provider === "razorpay" ? "Razorpay" : "Stripe";
+    $("#providerName").textContent = mk.provider === "razorpay" ? "Razorpay" : "Dodo Payments";
     const pills = (mk.methods || []).map(k => PAY_ICONS[k]).join("");
     $("#payMethods").innerHTML = pills;
     $$("[data-pay]").forEach(el => (el.innerHTML = pills));
@@ -488,12 +488,23 @@
       btn.disabled = true; btn.textContent = "Saving your order…";
       try {
         // text/plain avoids a CORS preflight, which Google Apps Script does not answer.
+        const again = state.market !== "india" && openPay && openPay.key === payKey(order) && Date.now() - openPay.at < 20 * 36e5;
+        if (again) { btn.textContent = "Opening payment…"; window.location.href = openPay.url; return; }
         const ready = mk.provider === "razorpay" && await prepareOrder();
         if (ready) return openCheckout(ready.orderId, ready.razorpay, order, btn, mk, () => saveOrder(order, ready));
-        const res = await fetch(C.ORDER_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(order) });
+        const res = await fetch(C.ORDER_ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(state.market === "india" ? order : Object.assign({ dodo: 1 }, order)) });
         const data = await res.json();
         if (!data.ok || !data.orderId) throw new Error(data.error || "save failed");
         if (data.razorpay) return openCheckout(data.orderId, data.razorpay, order, btn, mk);
+        if (data.dodo && isPayPage(data.dodo.url)) {
+          // Dodo's own payment page. The parent comes back to thanks?order=…&pay=dodo, or here with pay=back.
+          openPay = { key: payKey(order), url: data.dodo.url, at: Date.now() };
+          keepOrder({ id: data.orderId, rzp: data.dodo.session, url: data.dodo.url, name: order.childName, at: Date.now() });
+          try { sessionStorage.setItem("toobiWa", C.WHATSAPP_NUMBER || ""); } catch (err) {}
+          btn.textContent = "Opening payment…";
+          window.location.href = data.dodo.url;
+          return;
+        }
         const payUrl = buildPayUrl(mk, data.orderId, order);
         if (!payUrl) return showDone(data.orderId, false);
         btn.textContent = "Opening payment…";
@@ -504,6 +515,11 @@
       }
     });
   }
+
+  /* Outside India: the payment page of the order just saved, so a second tap on Pay never saves the order twice */
+  let openPay = null;
+  const payKey = o => [o.childName, o.whatsapp, o.email, o.photo].join("|");
+  const isPayPage = u => { try { const x = new URL(u); return x.protocol === "https:" && /(^|\.)dodopayments\.com$/.test(x.hostname); } catch (err) { return false; } };
 
   /* Speed: at the last step the server makes an order number and a Razorpay order in advance (no personal data is
      sent), so "Pay" opens the payment at once. The details and photo go out when Pay is tapped, behind the payment. */
@@ -623,10 +639,12 @@
   }
   // Paid in another app, then opened the website again: find the payment and show the waiting page.
   async function resumeOrder() {
-    const o = lastOrder();
+    const o = lastOrder(), pay = new URLSearchParams(location.search).get("pay"), back = pay === "back";
+    if (pay) history.replaceState(null, "", location.pathname);   // the address must not keep the payment details
     if (!C.ORDER_ENDPOINT || !o || !o.rzp || o.paid || Date.now() - o.at > 864e5) return;
+    if (back) showUnpaid(o);
     let note;
-    if (Date.now() - o.at < 30 * 60000) {
+    if (!back && Date.now() - o.at < 30 * 60000) {
       note = document.createElement("p");
       note.className = "pay-check"; note.setAttribute("role", "status"); note.textContent = "Checking your payment…";
       document.body.appendChild(note);
@@ -636,12 +654,31 @@
       const now = lastOrder();
       if (state.photo || !now || now.id !== o.id || now.paid) break;   // they are busy with something new
       if ((await askPaid(o.id, o.rzp).then(s => { if (s.paid && !state.photo) { goThanks(o.id, s.busy); return true; } }))) return;
+      if (pay !== "wait" && isPayPage(o.url) && !state.photo) { if (note) note.remove(); showUnpaid(o); }   // offer Pay again at once, keep asking
     }
     if (note) note.remove();
+    const now = lastOrder();
+    if (!state.photo && now && now.id === o.id && !now.paid) showUnpaid(o);
+  }
+  // Outside India: left the payment page without paying. The order is saved, so one tap opens the same payment again.
+  function showUnpaid(o) {
+    if (!isPayPage(o.url) || $(".unpaid") || Date.now() - o.at > 23 * 36e5) return;   // Dodo closes the page after 24 hours
+    const d = document.createElement("div");
+    d.className = "unpaid"; d.setAttribute("role", "status");
+    d.innerHTML = `<p><b>Payment not finished</b>Your order ${esc(o.id)} is saved.</p><a class="btn btn-pay" href="${esc(o.url)}">Pay now</a><button type="button" aria-label="Close">×</button>`;
+    $("button", d).addEventListener("click", () => { d.remove(); const n = lastOrder(); if (n && n.id === o.id) keepOrder(Object.assign({}, n, { url: "" })); });
+    document.body.appendChild(d);
   }
 
   // Back from the thank-you page: start fresh, never show the paid order again.
   window.addEventListener("pageshow", e => { if (e.persisted && $(".paid-now")) location.reload(); });
+  // Back from Dodo's payment page with the phone's Back button: the form is still filled in, so Pay must work again.
+  window.addEventListener("pageshow", e => {
+    if (!e.persisted || !openPay) return;
+    const btn = $("#payBtn");
+    btn.disabled = false; btn.textContent = "Pay " + fmt(m(), price());
+    $('[data-for="consent"]').textContent = "Payment not finished. Tap Pay to try again. Your order is saved.";
+  });
   function showPaid() {
     const d = document.createElement("div");
     d.className = "paid-now"; d.setAttribute("role", "status");
