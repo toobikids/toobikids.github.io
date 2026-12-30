@@ -31,7 +31,6 @@ window.contentReady = (async () => {
     window.PLATE_NAMES = h.plate_names.map(n => String(n).toUpperCase().slice(0, 10));
   }
   text(".upload-text", h.button_title);
-  text(".hero-price span", h.button_sub);
 
   /* ---------- How it works ---------- */
   const watch = S.watch || {};

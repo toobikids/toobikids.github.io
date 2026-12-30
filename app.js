@@ -58,7 +58,7 @@
     "Sent straight to your WhatsApp or email",
   ];
 
-  /* ---------- Prices everywhere ---------- */
+  /* ---------- Price ---------- */
   function renderPrices() {
     const mk = m(), live = offerLive();
     const day = offerEnd().toLocaleDateString("en-IN", { day: "numeric", month: "long", timeZone: "Asia/Kolkata" });
@@ -67,15 +67,11 @@
     const pills = (mk.methods || []).map(k => PAY_ICONS[k]).join("");
     $("#payMethods").innerHTML = pills;
     $$("[data-pay]").forEach(el => (el.innerHTML = pills));
-    $$("[data-price]").forEach(el => (el.textContent = fmt(mk, price())));
-    $$("[data-was]").forEach(el => { el.textContent = fmt(mk, mk.was); el.hidden = !live; });
-    $$("[data-offer-day]").forEach(el => (el.textContent = day));
-    $("#offerStrip").hidden = !live;
-    $("#offerLine").hidden = !live;
-    $("#offerLine").textContent = `New Year offer till ${day}. After that the price is ${fmt(mk, mk.was)}.`;
+    // The price is shown in this one box only (and at the last order step), nowhere else on the page: user, 30 Dec 2026
     $("#priceCard").innerHTML = `
       <p class="price-name">A to Z Ride</p>
-      <p class="price-now"><span class="big">${fmt(mk, price())}</span>${live ? `<s>${fmt(mk, mk.was)}</s><em>You save ${fmt(mk, mk.was - price())}</em>` : ""}</p>
+      <p class="price-now"><span class="big">${fmt(mk, price())}</span>${live ? `<s>${fmt(mk, mk.was)}</s><em>You save ${fmt(mk, mk.was - price())}</em>` : ""}</p>${live ? `
+      <p class="offer">New Year offer till ${day}</p>` : ""}
       <ul>${(C.PRICE_FEATURES || DEFAULT_FEATURES).map(f => `<li>${esc(f)}</li>`).join("")}</ul>
       <a class="btn btn-pay btn-big btn-block" href="#order">Make their video</a>
 `;
@@ -145,7 +141,7 @@
       const ready = w === "az" || w === "all";
       $("#hero").dataset.world = w;
       $$("#picks button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.pick === w)));
-      $("#heroUpload").hidden = $("#heroPrice").hidden = !ready;
+      $("#heroUpload").hidden = !ready;
       $("#heroWait").hidden = $("#heroSoon").hidden = ready;
       if (!ready) { $("#heroWait").dataset.wait = names[w]; setWait($("#heroWait")); }
     };
@@ -263,7 +259,7 @@
       opener = document.activeElement;
       win.hidden = false;
       document.documentElement.classList.add("win-open");
-      $$(".offer-strip, .topbar, main, .footer, .sticky-cta").forEach(el => (el.inert = true));
+      $$(".topbar, main, .footer, .sticky-cta").forEach(el => (el.inert = true));
       fitWin();
     }
     goStep(n);
@@ -274,7 +270,7 @@
     if (win.hidden) return;
     win.hidden = true;
     document.documentElement.classList.remove("win-open");
-    $$(".offer-strip, .topbar, main, .footer, .sticky-cta").forEach(el => (el.inert = false));
+    $$(".topbar, main, .footer, .sticky-cta").forEach(el => (el.inert = false));
     if (opener && opener.focus) opener.focus({ preventScroll: true });
   }
   // Keep the window inside the part of the screen the phone keyboard leaves free
@@ -526,7 +522,7 @@
           keepOrder({ id: data.orderId, rzp: data.dodo.session, url: data.dodo.url, name: order.childName, at: Date.now(), amount: order.amount * 100, currency: "USD" });
           try { sessionStorage.setItem("toobiWa", C.WHATSAPP_NUMBER || ""); } catch (err) {}
           btn.textContent = "Opening payment…";
-          if (window.fbq) {                                    // only when the parent allowed it; a moment so it is sent before we leave
+          if (window.fbq) {                                    // only where ads are measured; a moment so it is sent before we leave
             window.toobiTrack("InitiateCheckout", { value: order.amount, currency: "USD", num_items: 1 }, data.orderId + "-start");
             await new Promise(r => setTimeout(r, 350));
           }

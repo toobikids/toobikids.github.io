@@ -35,8 +35,6 @@ button, input { font: inherit; color: inherit; }
 .btn-pay:hover { background: var(--red-dark); }
 .btn-big { min-height: 60px; padding: 0 34px; font-size: 1.1rem; }
 
-.offer-strip { display: block; padding: 8px var(--pad); background: var(--navy); color: #fff; font-size: .85rem; text-align: center; text-decoration: none; }
-.offer-strip b { font-weight: 600; }
 .topbar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 10px max(var(--pad), calc((100% - 1280px) / 2 + var(--pad))); background: #fff; }
 .topnav { display: none; gap: 28px; margin-left: auto; font-size: .92rem; font-weight: 600; }
 .topnav a { text-decoration: none; }
@@ -76,8 +74,6 @@ button, input { font: inherit; color: inherit; }
 .plate-field input { width: 100%; min-height: 58px; padding: 4px 12px 0; border: 3px solid #fff; border-radius: 13px; background: #103C70; box-shadow: 0 0 0 2px #B9C6D3; color: #fff; caret-color: #fff; font: 800 1.6rem/1 "Baloo 2", Arial, sans-serif !important; letter-spacing: .04em; text-align: center; text-transform: uppercase; }
 .plate-field input::placeholder { color: #C9DCF0; font-weight: 800; opacity: 1; }
 .hero-price { font-size: .92rem; text-align: center; }
-.hero-price b { font-size: 1.1rem; }
-.hero-price s { margin-right: 8px; }
 .trust { display: grid; justify-content: center; gap: 6px; margin-top: 4px; font-size: .88rem; font-weight: 600; }
 .trust li { position: relative; padding-left: 22px; }
 .trust li::before { content: ""; position: absolute; left: 2px; top: .38em; width: 13px; height: 7px; border: solid var(--navy); border-width: 0 0 2.5px 2.5px; transform: rotate(-45deg); }
@@ -98,10 +94,6 @@ button, input { font: inherit; color: inherit; }
 .s-az { background: var(--sun); color: var(--navy); }
 .s-birthday { background: var(--plum); }
 .s-hero { background: var(--leaf); }
-.story-price { margin-bottom: 14px; }
-.story-price { display: flex; align-items: baseline; gap: 12px; }
-.story-price b { font-size: 3.6rem; font-weight: 800; letter-spacing: -.055em; line-height: 1; }
-.story-price s { font-size: 1.4rem; }
 .story .btn-buy { width: 100%; min-height: 68px; border-radius: 18px; font-size: 1.3rem; font-weight: 700; }
 .soon { margin-bottom: 14px; font-weight: 700; }
 .btn-light { background: #fff; color: var(--navy); }
@@ -183,7 +175,7 @@ button, input { font: inherit; color: inherit; }
 /* ---------- Price ---------- */
 .pricing { padding-block: clamp(56px, 9vw, 104px); background: var(--blue); }
 .pricing .wrap { display: grid; gap: 28px; align-items: start; }
-.offer { margin-top: 18px; font-weight: 600; }
+.offer { margin-top: 10px; font-size: .95rem; font-weight: 600; }
 .price-pic { display: none; border-radius: 24px; }
 .price-card { padding: 28px 24px 24px; border-radius: 24px; background: #fff; }
 .price-name { font-weight: 600; }
@@ -263,18 +255,10 @@ a.ct:hover { background: var(--sky); }
 .footer .small { font-size: .85rem; color: #C9D3E6; }
 
 .sticky-cta { position: fixed; z-index: 15; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 58px; border-radius: 14px; background: var(--red); color: #fff; font-weight: 600; text-decoration: none; box-shadow: 0 8px 24px rgba(27, 39, 71, .3); transition: transform .25s, visibility .25s; }
-.sticky-cta b { padding-left: 12px; border-left: 1px solid rgba(255, 255, 255, .45); }
 .sticky-cta.hide { transform: translateY(140%); visibility: hidden; }
 
 /* ---------- Order window ---------- */
 .win-open { overflow: hidden; }
-/* Outside India only: may we measure our ads? (pixel.js) Sits above the "order" bar and under the order window. */
-.ask-ads { position: fixed; z-index: 16; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); max-width: 430px; padding: 14px 16px; border-radius: 16px; background: #fff; box-shadow: 0 8px 28px rgba(27, 39, 71, .22); font-size: .82rem; line-height: 1.45; color: var(--ink); }
-.ask-ads div { display: flex; gap: 8px; margin-top: 10px; }
-.ask-ads button { flex: 1; min-height: 44px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; color: var(--navy); font-weight: 600; cursor: pointer; }
-.ask-ads button:hover { background: #F2F6F9; }
-@media (max-width: 899px) { body:has(.sticky-cta:not(.hide)) .ask-ads { bottom: calc(80px + env(safe-area-inset-bottom)); } }
-
 .order-win { position: fixed; inset: 0; z-index: 50; background: #fff; outline: 0; }
 .ow-card { height: 100%; }
 .ow-art { display: none; }
@@ -333,7 +317,7 @@ a.ct:hover { background: var(--sky); }
 .summary dd { text-align: right; }
 .summary .total { font-weight: 700; font-size: 1.25rem; letter-spacing: -.02em; }
 /* No price is seen until the visitor's country is known (app.js, checkPlace) */
-html:not(.priced) :is([data-price], [data-was], #priceCard .price-now, #offerLine, #payBtn) { visibility: hidden; }
+html:not(.priced) :is(#priceCard .price-now, #payBtn) { visibility: hidden; }
 .sum-usd { margin: 10px 0 0; font-size: .88rem; line-height: 1.4; }
 .sum-to { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); font-size: .92rem; line-height: 1.45; }
 .sum-to span { min-width: 0; overflow-wrap: anywhere; }
@@ -390,7 +374,6 @@ details[open] > summary::after { content: "\2013"; }
   .btn-small { min-height: 44px; padding: 0 16px; }
   .btn-big { min-height: 54px; font-size: 1.05rem; }
 
-  .offer-strip { padding: 5px var(--pad); font-size: .82rem; }
   .topbar { padding-block: 6px; }
   .topbar .logo img { width: 80px; height: auto; }
 
@@ -423,8 +406,6 @@ details[open] > summary::after { content: "\2013"; }
   .plate-field input { height: 48px; min-height: 0; padding: 2px 6px 0; border-radius: 12px; font-size: 1.15rem !important; }
   .hero-action .btn { min-height: 48px; padding: 0 8px; border-radius: 12px; font-size: clamp(.86rem, 3.8vw, .97rem); white-space: nowrap; }
   .hero-price { display: flex; grid-column: 1 / -1; align-items: baseline; justify-content: center; gap: 8px; font-size: .9rem; }
-  .hero-price b { font-size: 1.05rem; }
-  .hero-price s { margin: 0; color: var(--soft); font-size: .87rem; }
   .trust { display: none; }
   @media (max-width: 345px) { .hero-action .btn svg { display: none; } .plate-field input { font-size: 1rem !important; letter-spacing: 0; } #heroWait { font-size: .8rem; } .picks small { font-size: .72rem; } }
 
@@ -462,9 +443,6 @@ details[open] > summary::after { content: "\2013"; }
   .s-az > div { display: grid; grid-template-columns: 1fr auto; align-items: baseline; column-gap: 12px; padding: 20px; }
   .s-az h3 { font-size: 1.25rem; }
   .s-az h3 + p { grid-column: 1 / -1; margin: 6px 0 16px; font-size: .93rem; }
-  .s-az .story-price { grid-row: 1; grid-column: 2; margin: 0; gap: 8px; }
-  .story-price b { font-size: 1.45rem; letter-spacing: -.03em; }
-  .story-price s { font-size: .92rem; }
   .story .btn-buy { grid-column: 1 / -1; min-height: 52px; border-radius: 14px; font-size: 1.05rem; font-weight: 600; }
 
   .magic-in { gap: 24px; }
@@ -486,7 +464,7 @@ details[open] > summary::after { content: "\2013"; }
 
   .pricing { background: #E4F4FC; }
   .pricing .wrap { gap: 24px; }
-  .offer { margin-top: 12px; font-size: .93rem; text-align: center; }
+  .offer { margin-top: 8px; font-size: .9rem; }
   .price-card { padding: 24px 20px 20px; }
   .price-now .big { font-size: 2.2rem; }
   .price-now s { font-size: 1.05rem; }
@@ -544,7 +522,6 @@ details[open] > summary::after { content: "\2013"; }
   .s-az > img { width: 58%; }
   .s-az > div { justify-content: center; padding: 48px; }
   .s-az h3 { font-size: 2.6rem; }
-  .story-price b { font-size: 4.6rem; }
   .story .btn-buy { min-height: 76px; font-size: 1.45rem; }
   .s-az .btn { margin-top: 0; }
   .story > div { padding: 28px 32px 34px; }

@@ -45,7 +45,6 @@ content:
           - { name: title, label: 'Title', type: string }
           - { name: lead, label: 'Text under the title', type: text, description: 'Put **two stars** around words to make them bold.' }
           - { name: button_title, label: 'Big red button text', type: string }
-          - { name: button_sub, label: 'Small text next to the price', type: string }
           - { name: plate_names, label: 'Names that change on the number plate', type: string, list: true }
           - { name: face_image, label: 'Small photo beside the car', type: image }
           - { name: video, label: 'Sample video (upload an .mp4)', type: file, options: { extensions: [mp4] } }

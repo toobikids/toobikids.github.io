@@ -1,18 +1,18 @@
 /* Meta Pixel: tells Meta only that a page was seen, a payment was started or an order was paid.
    Never pass names, phone numbers, emails or photos to toobiTrack: only a value, a currency and the order number. */
 (() => {
-  const ID = "2389850228431228", OFF = "toobiNoAds", YES = "toobiAds", FROM = "toobiFrom";
+  const ID = "2389850228431228", OFF = "toobiNoAds", FROM = "toobiFrom";
   const read = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
   const write = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
-  // India: on, until the parent switches it off on the Privacy page. Every other country: nothing at all until the parent taps "Allow".
-  // A browser that asks not to be tracked is always left alone, and is not asked.
-  let india = false, blocked = true;
+  // Only where we advertise: India, the Gulf and the USA. On until the parent switches it off on the Privacy page; no question is asked.
+  // Nowhere else (Europe and the UK need permission first), and never in a browser that asks not to be tracked.
+  const HERE = /^(Asia\/(Kolkata|Calcutta|Dubai|Muscat|Riyadh|Qatar|Bahrain|Kuwait)|America\/(New_York|Detroit|Chicago|Denver|Boise|Phoenix|Los_Angeles|Anchorage|Juneau|Indiana\/\w+|Indianapolis|Kentucky\/\w+|Louisville|Menominee|North_Dakota\/\w+)|Pacific\/Honolulu|US\/\w+)$/;
+  let blocked = true;
   try {
-    india = /Kolkata|Calcutta/.test(Intl.DateTimeFormat().resolvedOptions().timeZone || "");
-    blocked = !!navigator.globalPrivacyControl || navigator.doNotTrack === "1";
+    blocked = !HERE.test(Intl.DateTimeFormat().resolvedOptions().timeZone || "") || !!navigator.globalPrivacyControl || navigator.doNotTrack === "1";
     localStorage.getItem(OFF);
   } catch (e) { blocked = true; }
-  const isOn = () => !blocked && (india ? read(OFF) !== "1" : read(YES) === "yes");
+  const isOn = () => !blocked && read(OFF) !== "1";
 
   // Privacy page: the on/off button
   const sw = document.getElementById("adsOff");
@@ -20,22 +20,21 @@
     const show = () => (sw.textContent = isOn() ? "Turn off ad measurement" : "Ad measurement is off. Turn it on");
     sw.addEventListener("click", () => {
       if (isOn()) {
-        india ? write(OFF, "1") : write(YES, "no");
+        write(OFF, "1");
         write(FROM, null);
         ["_fbp", "_fbc"].forEach(c => ["", "; domain=" + location.hostname, "; domain=." + location.hostname].forEach(d => (document.cookie = c + "=; path=/; max-age=0" + d)));
-      } else india ? write(OFF, null) : write(YES, "yes");
+      } else write(OFF, null);
       show();
     });
-    if (blocked) { sw.textContent = "Ad measurement is off, as your browser asks"; sw.disabled = true; } else show();
+    if (blocked) { sw.textContent = "Ad measurement is off for you"; sw.disabled = true; } else show();
     return;                                                    // nothing is measured on the Privacy page itself
   }
 
   window.toobiTrack = () => {};
-  if (blocked) return;
 
   /* Which ad or site brought the parent. Goes only into our own order list (app.js), nowhere else.
      Our ads carry utm_campaign and utm_content (the ad name). An ad is remembered for 7 days, the same as Meta counts.
-     Without permission nothing is remembered: only the address of this visit is used. */
+     When it is switched off nothing is remembered: only the address of this visit is used. */
   const source = () => {
   try {
     const q = new URLSearchParams(location.search), get = k => (q.get(k) || "").trim().slice(0, 80);
@@ -99,14 +98,5 @@
   };
 
   source();
-  if (isOn()) return start();
-  const box = document.getElementById("askAds");               // home page, outside India: ask once
-  if (india || !box || read(YES)) return;
-  box.hidden = false;
-  box.addEventListener("click", e => {
-    const b = e.target.closest("button");
-    if (!b) return;
-    write(YES, b.value); box.hidden = true;
-    if (isOn()) { source(); start(); }
-  });
+  if (isOn()) start();
 })();

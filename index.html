@@ -34,7 +34,6 @@
   })();
 </script>
 
-<a class="offer-strip" id="offerStrip" href="#pricing" hidden><b>New Year offer</b> <span data-price></span> till <span data-offer-day></span></a>
 
 <header class="topbar">
   <a class="logo" href="#top" aria-label="Toobi home"><img src="assets/toobi-logo.svg" alt="toobi" width="96" height="34"></a>
@@ -75,7 +74,6 @@
         <input id="heroName" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Their name" enterkeyhint="done"></label>
       <button class="btn btn-pay btn-big" id="heroUpload" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.500a2 2 0 0 1 2-2h2l1.500-2h5l1.500 2h2a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.500" r="3.400"/></svg><span class="upload-text">Add their photo</span></button>
       <a class="btn btn-big" id="heroWait" data-wait="Birthday" target="_blank" rel="noopener" hidden>Tell me when it's ready</a>
-      <p class="hero-price" id="heroPrice"><span>A to Z Ride</span> <b data-price>₹1199</b> <s data-was></s></p>
       <p class="hero-price" id="heroSoon" hidden><span>Coming soon</span></p>
       <ul class="trust"><li>Checked before we send it</li><li>Photo deleted in 7 days</li></ul>
     </div>
@@ -104,7 +102,7 @@
     <p class="section-sub">Every video has your child's face and name.</p>
     <div class="story-grid">
       <article class="story s-az"><img srcset="assets/n/card-az-s.webp 760w, assets/n/card-az.webp 1200w" sizes="(max-width: 639px) 250px, 740px" src="assets/n/card-az.webp" alt="The cartoon boy waves at an octopus on the beach, beside a big letter O" width="1200" height="675" loading="lazy">
-        <div><h3>A to Z Ride</h3><p>They drive a little red car and meet an animal or a surprise at every letter.</p><p class="story-price"><b data-price>₹1199</b> <s data-was></s></p><a class="btn btn-pay btn-buy" href="#order">Make their video</a></div></article>
+        <div><h3>A to Z Ride</h3><p>They drive a little red car and meet an animal or a surprise at every letter.</p><a class="btn btn-pay btn-buy" href="#order">Make their video</a></div></article>
       <article class="story s-birthday"><img srcset="assets/n/card-birthday-s.webp 420w, assets/n/card-birthday.webp 820w" sizes="(max-width: 639px) 140px, 600px" src="assets/n/card-birthday.webp" alt="The cartoon boy with a friendly dragon and a tiny flame" width="820" height="656" loading="lazy">
         <div><h3>Birthday Adventure</h3><p>A gift box opens, and a dragon takes them to a mountain made of cake.</p><p class="soon">Coming soon</p><a class="btn btn-light" data-wait="Birthday" target="_blank" rel="noopener">Tell me when it's ready</a></div></article>
       <article class="story s-hero"><img srcset="assets/n/card-hero-s.webp 420w, assets/n/card-hero.webp 900w" sizes="(max-width: 639px) 140px, 600px" src="assets/n/card-hero.webp" alt="The cartoon boy as a superhero hugging a kitten" width="900" height="720" loading="lazy">
@@ -175,7 +173,6 @@
       <div class="pricing-copy">
         <h2>One video, one price</h2>
         <p class="section-sub">Everything is included. There is nothing to add later and no subscription.</p>
-        <p class="offer" id="offerLine" hidden></p>
         <img class="price-pic" src="assets/n/m-finish.webp" alt="The cartoon boy at the finish line with all the animals" width="960" height="540" loading="lazy">
       </div>
       <div class="price-card" id="priceCard"></div>
@@ -364,14 +361,10 @@
   </div>
 </div>
 
-<a class="sticky-cta hide" id="stickyCta" href="#order"><span class="sticky-text">Make their video</span> <b data-price></b></a>
+<a class="sticky-cta hide" id="stickyCta" href="#order"><span class="sticky-text">Make their video</span></a>
 
-<aside class="ask-ads" id="askAds" aria-label="Ad measurement" hidden>
-  <p>May we measure our ads? If you allow it, the Meta Pixel tells Facebook and Instagram when you visit or order, and can set cookies. Never your child's name or photo. <a href="privacy.html#ads">More</a></p>
-  <div><button type="button" value="no">No thanks</button><button type="button" value="yes">Allow</button></div>
-</aside>
 <script src="config.js?v=16"></script>
-<script src="content.js?v=9"></script>
+<script src="content.js?v=10"></script>
 <script src="pixel.js?v=3"></script>
 <script src="app.js?v=35"></script>
 </body>
