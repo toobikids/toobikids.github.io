@@ -327,9 +327,14 @@ html:not(.priced) :is(#priceCard .price-now, #payBtn) { visibility: hidden; }
 .consent input { width: 30px; height: 30px; margin: 0; accent-color: var(--go); }
 .consent b { font-weight: 600; }
 .pay-with { margin-top: 4px; padding-top: 14px; border-top: 1px solid var(--line); }
-.secure, .remake { font-size: .9rem; color: var(--ink); }
+.secure, .only-for, .calm { font-size: .9rem; color: var(--ink); }
 .pay-with .pm-list { margin: 10px 0; }
-.remake { margin-bottom: 18px; }
+.only-for { margin: 12px 0 16px; }
+.only-for b { color: var(--navy); }
+.calm { display: grid; gap: 8px; margin-top: 4px; }
+.calm li { position: relative; padding-left: 28px; line-height: 1.5; }
+.calm li::before { content: ""; position: absolute; left: 4px; top: .28em; width: 7px; height: 13px; border: solid var(--go); border-width: 0 2.5px 2.5px 0; transform: rotate(42deg); }
+.calm b { color: var(--navy); }
 .panel.done { text-align: center; padding-top: 60px; }
 .order-id { font-size: 1.4rem; font-weight: 700; }
 .paid-now { position: fixed; inset: 0; z-index: 99; display: grid; place-items: center; padding: 24px; background: var(--sky-low); text-align: center; }
@@ -572,7 +577,7 @@ body:has(.unpaid) .wa-fab { bottom: calc(104px + env(safe-area-inset-bottom)); }
 .ow-ask { flex: none; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 12px; background: #1FAF55; color: #fff; cursor: pointer; }
 .ow-ask svg { width: 24px; fill: currentColor; }
 .ow-ask + .ow-close { margin-left: -6px; }
-.ask-line { margin-top: 10px; font-size: .9rem; color: var(--ink); }
+.ask-line { margin: 12px 0 18px; font-size: .9rem; color: var(--ink); }
 .ask { width: min(420px, 100% - 32px); max-width: none; margin: auto auto calc(16px + env(safe-area-inset-bottom)); padding: 16px 16px 18px 20px; border: 0; border-radius: 22px; background: #fff; color: var(--navy); box-shadow: 0 16px 48px rgba(27, 39, 71, .3); }
 .ask::backdrop { background: rgba(27, 39, 71, .5); }
 .ask-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }

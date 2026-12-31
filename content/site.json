@@ -155,7 +155,7 @@
       "Your child's face at the wheel",
       "Their name on the number plate and on the photo at the end",
       "English narration and music",
-      "Sent to your WhatsApp and email"
+      "On your WhatsApp in about 30 minutes"
     ]
   },
   "order": {
@@ -247,7 +247,7 @@
     "items": [
       {
         "question": "When will I get my video?",
-        "answer": "We start on it as soon as you order, and send it to your WhatsApp or email the moment it's ready. Keep an eye out!"
+        "answer": "About 30 minutes after you order. If it's night in India, you get it in the morning. We send it to your WhatsApp or email."
       },
       {
         "question": "What kind of photo works best?",

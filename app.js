@@ -55,7 +55,7 @@
     "Your little one's face behind the wheel",
     "Their name on the number plate and the winning photo card",
     "Fun English narration",
-    "Sent straight to your WhatsApp or email",
+    "On your WhatsApp in about 30 minutes",
   ];
 
   /* ---------- Price ---------- */
@@ -439,6 +439,7 @@
       </dl>
       ${state.home === "india" && state.market !== "india" ? '<p class="sum-usd">Your WhatsApp number is from outside India, so the price is in US dollars.</p>' : ""}
       <p class="sum-to"><span>We send it to <b>${esc(readPhone().show || "")}</b> on WhatsApp and to ${esc(readEmail().email || "")}</span> <button type="button" class="fix" id="sumEdit">Change</button></p>`;
+    $("#onlyFor").textContent = cleanName();
     $("#sumEdit").addEventListener("click", () => openStep(2));
   }
 
