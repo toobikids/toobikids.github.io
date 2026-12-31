@@ -1,6 +1,9 @@
 /* Meta Pixel: tells Meta only that a page was seen, a payment was started or an order was paid.
    Never pass names, phone numbers, emails or photos to toobiTrack: only a value, a currency and the order number. */
 (() => {
+  // The link in our WhatsApp message opens the parent's own cartoon (#c=...). It is taken out of the address first, so nobody else ever gets it.
+  const mine = location.hash.match(/^#c=([0-9a-f]{32})$/);
+  if (mine) { window.toobiCartoon = mine[1]; history.replaceState(null, "", location.pathname + location.search); }
   const ID = "2389850228431228", OFF = "toobiNoAds", FROM = "toobiFrom";
   const read = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
   const write = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };

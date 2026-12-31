@@ -47,8 +47,8 @@
   ],
   "hero": {
     "title": "Your child is the star of the cartoon",
-    "lead": "Send one photo and a name. We make a cartoon video with your child in it.",
-    "button_title": "Add their photo",
+    "lead": "Add one photo and see your child as a cartoon, free. Love it? We make the whole video.",
+    "button_title": "Photo to cartoon",
     "plate_names": [
       "AYAAN",
       "AARAV",
@@ -115,12 +115,12 @@
         "text": "One clear photo from your phone."
       },
       {
-        "title": "Enter your child's name",
-        "text": "It goes on the car and in the video."
+        "title": "See the cartoon, free",
+        "text": "No payment to look."
       },
       {
         "title": "Get the video on WhatsApp",
-        "text": "Watch it, save it, send it to the family."
+        "text": "Pay only if you want the full video."
       }
     ]
   },
@@ -225,7 +225,7 @@
     "items": [
       {
         "title": "Checked before you get it",
-        "text": "We check the cartoon and the whole video ourselves before we send it to you."
+        "text": "We watch the whole video ourselves before we send it to you."
       },
       {
         "title": "Photo deleted in 7 days",
@@ -245,6 +245,10 @@
   "faq": {
     "title": "Questions parents ask",
     "items": [
+      {
+        "question": "Can I see the cartoon before I pay?",
+        "answer": "Yes, and it is free. Add a photo, your child's name and your WhatsApp number, and you see the cartoon right there. One free cartoon for each number. If something doesn't look right, message us on WhatsApp."
+      },
       {
         "question": "When will I get my video?",
         "answer": "About 30 minutes after you order. If it's night in India, you get it in the morning. We send it to your WhatsApp or email."
@@ -313,7 +317,7 @@
       {
         "icon": "🔒",
         "title": "Your photo",
-        "text": "Used only to make your video and deleted within 7 days after delivery."
+        "text": "Used only to make the cartoon and the video, and deleted within 7 days."
       },
       {
         "icon": "💸",
@@ -336,6 +340,6 @@
   },
   "footer": {
     "tagline": "Little hero. Big adventure.",
-    "sticky_button": "Make their video"
+    "sticky_button": "Photo to cartoon"
   }
 }

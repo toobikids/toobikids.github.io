@@ -35,7 +35,7 @@
   function placeSeen(place) {
     if (!/^Outside India/.test(place) || state.home !== "india") return;
     state.home = "intl"; setMarket("intl");
-    if (state.step === 3) renderSummary();
+    if (state.step === 4) renderSummary();
   }
   const m = () => C.MARKETS[state.market];
   const price = (mk = m()) => (offerLive() ? mk.price : mk.was);
@@ -73,7 +73,8 @@
       <p class="price-now"><span class="big">${fmt(mk, price())}</span>${live ? `<s>${fmt(mk, mk.was)}</s><em>You save ${fmt(mk, mk.was - price())}</em>` : ""}</p>${live ? `
       <p class="offer">New Year offer till ${day}</p>` : ""}
       <ul>${(C.PRICE_FEATURES || DEFAULT_FEATURES).map(f => `<li>${esc(f)}</li>`).join("")}</ul>
-      <a class="btn btn-pay btn-big btn-block" href="#order">Make their video</a>
+      <a class="btn btn-pay cta btn-block" href="#order">${$("#stickyCta").innerHTML.replace(" sticky-text", "")}</a>
+      <p class="price-free">${ready() ? "You have seen the cartoon. Now the whole video." : "See the cartoon first. Pay only if you want the video."}</p>
 `;
     // The offer ends while the page is open: show the new price at once
     const left = offerEnd().getTime() - Date.now();
@@ -170,9 +171,10 @@
   /* ---------- Photo ---------- */
   const input = $("#photo");
   function setupPhoto() {
-    $("#heroUpload").addEventListener("click", () => input.click());
+    $("#heroUpload").addEventListener("click", () => (locked() ? openStep(3) : input.click()));
     input.addEventListener("change", () => input.files[0] && takePhoto(input.files[0]));
-    ["#photoChange", "#photoPick"].forEach(id => $(id).addEventListener("click", () => input.click()));
+    $("#photoPick").addEventListener("click", () => input.click());
+    $("#photoChange").addEventListener("click", () => (locked() ? window.open(askUrl("Hi Toobi! I added the wrong photo for the free cartoon. Can you help me?"), "_blank", "noopener") : input.click()));
     const drop = $("#drop");
     ["dragenter", "dragover"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("drag"); }));
     ["dragleave", "drop"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("drag"); }));
@@ -180,6 +182,7 @@
   }
 
   async function takePhoto(file) {
+    if (locked()) return openStep(3);                         // one photo, one cartoon
     const err = $('[data-for="photo"]');
     err.textContent = "";
     // A photo we can't use: open the photo step with the message
@@ -206,6 +209,7 @@
     $("#owPhoto").src = state.photo; $("#owPrint").hidden = false;
     $("#owNote").textContent = "This seat is theirs.";
     if (window.toobiGift) window.toobiGift(state.photo);
+    step("photo");
     openStep(2); // photo is in: straight to the details, no scrolling
   }
 
@@ -235,9 +239,11 @@
       li.classList.toggle("done", i + 1 < n);
     });
     $("#stepNum").textContent = n;
-    $("#stepName").textContent = ["Photo", "Details", "Pay"][n - 1];
+    $("#stepName").textContent = ["Photo", "Details", "Cartoon", "Pay"][n - 1];
     if (n > 1) setPlates(cleanName());
-    if (n === 3) { setMarket(state.home === "india" && /^91/.test(phoneDigits()) ? "india" : "intl"); renderSummary(); prepareOrder(); }
+    if (n === 2) showDetails();
+    if (n === 3) showFree();
+    if (n === 4) { setMarket(state.home === "india" && /^91/.test(phoneDigits()) ? "india" : "intl"); renderSummary(); prepareOrder(); }
   }
 
   /* ---------- Order window ----------
@@ -248,7 +254,7 @@
   function openStep(n) {
     const now = win.hidden ? 0 : state.step;
     if (n < now) return history.go(n - now);            // popstate shows the step
-    for (let s = now + 1; s <= n; s++) {
+    for (let s = locked() ? Math.max(now + 1, 2) : now + 1; s <= n; s++) {      // the photo step is over once there is a cartoon
       const depth = ((history.state && history.state.depth) || 0) + 1;
       history.pushState({ win: s, depth }, "");
     }
@@ -258,6 +264,7 @@
     if (win.hidden) {
       opener = document.activeElement;
       win.hidden = false;
+      step("order");
       document.documentElement.classList.add("win-open");
       $$(".topbar, main, .footer, .sticky-cta, .wa-fab").forEach(el => (el.inert = true));
       fitWin();
@@ -283,17 +290,18 @@
     if (box && box.matches("#orderForm .field input")) box.scrollIntoView({ block: "center" });
   }
   function setupWin() {
-    $$('a[href="#order"]').forEach(a => a.addEventListener("click", e => { e.preventDefault(); openStep(state.photo ? 2 : 1); }));
+    $$('a[href="#order"]').forEach(a => a.addEventListener("click", e => { e.preventDefault(); openStep(locked() ? 3 : state.photo ? 2 : 1); }));
     const close = () => history.go(-((history.state && history.state.depth) || 1));
     $("#orderClose").addEventListener("click", close);
     win.addEventListener("keydown", e => e.key === "Escape" && close());
     window.addEventListener("popstate", e => {
       const n = e.state && e.state.win;
-      if (n) showStep(state.photo ? n : 1); else hideWin();
+      if (n) showStep(locked() ? Math.max(n, 2) : state.photo ? n : 1); else hideWin();
     });
     if (window.visualViewport) ["resize", "scroll"].forEach(ev => visualViewport.addEventListener(ev, fitWin));
     // "Make my video" on the policy pages links to index.html#order
-    if (location.hash === "#order" && !history.state) openStep(1);
+    if (location.hash === "#order" && !history.state) openStep(locked() ? 3 : 1);
+    if (state.free && state.free.link) openStep(3);          // came from the link in our WhatsApp message
   }
 
   const cleanName = () => $("#childName").value.trim().replace(/\s+/g, " ");
@@ -390,23 +398,26 @@
   }
   function clearDetails() {
     $('[data-for="details"]').textContent = "";
-    $$("#childName, #whatsapp, #email").forEach(b => b.removeAttribute("aria-invalid"));
+    $$("#childName, #whatsapp, #email, #consentParent").forEach(b => b.removeAttribute("aria-invalid"));
+    $("#consentBox").classList.remove("miss");
   }
-  // Details -> pay: everything typed must be right first
+  // Details -> the free cartoon: everything typed must be right first
   async function detailsNext() {
     if (!validate(2)) return;
-    const { email, dom } = readEmail(), b = $('[data-step="2"] [data-next]');
+    const { email, dom } = readEmail(), b = $("#detailsNext");
     b.disabled = true;
     const real = await domainExists(dom);
     b.disabled = false;
     if (state.step !== 2 || $("#orderWin").hidden || readEmail().email !== email) return;
     if (!real) return detailsError($("#email"), { error: `We can't find “${dom}”. Please check the part after @.` });
+    step("details");
+    if (locked()) { keepFree(); if (toPay) { toPay = false; return openStep(4); } }
     openStep(3);
   }
 
   function validate(step) {
     if (step === 1) {
-      if (!state.photo) { $('[data-for="photo"]').textContent = "Please add your child's photo first."; return false; }
+      if (!state.photo && !ready()) { $('[data-for="photo"]').textContent = "Please add your child's photo first."; return false; }
       return true;
     }
     if (step === 2) {
@@ -417,12 +428,7 @@
       if (ph.error) return detailsError($("#whatsapp"), ph);
       const em = readEmail();
       if (em.error) return detailsError($("#email"), em);
-      return true;
-    }
-    if (step === 3) {
-      const e = $('[data-for="consent"]');
-      if (!$("#consentParent").checked) { e.textContent = "Please tick the box to say you are the parent."; $("#consentBox").classList.add("miss"); $("#consentBox").scrollIntoView({ block: "center" }); return false; }
-      e.textContent = "";
+      if (!$("#consentParent").checked) { $("#consentBox").classList.add("miss"); return detailsError($("#consentParent"), { error: "Please tick the box to say you are the parent." }); }
       return true;
     }
   }
@@ -432,7 +438,7 @@
   function renderSummary() {
     const mk = m(), live = offerLive();
     $("#summary").innerHTML = `
-      <div class="sum-who"><img src="${state.photo}" alt=""><span><b>${esc(cleanName())}'s A to Z Ride</b><small>A 2-minute video</small></span></div>
+      <div class="sum-who"><img src="${ready() ? state.free.image : state.photo}" alt=""><span><b>${esc(cleanName())}'s A to Z Ride</b><small>A 2-minute video</small></span></div>
       <dl>
         ${live ? `<dt>Price</dt><dd>${fmt(mk, mk.was)}</dd><dt>New Year offer</dt><dd>−${fmt(mk, mk.was - price())}</dd>` : ""}
         <dt class="total">Total</dt><dd class="total">${fmt(mk, price())}</dd>
@@ -475,14 +481,17 @@
       if (boxes[i + 1]) return boxes[i + 1].focus();
       b.blur(); detailsNext();
     }));
-    $("#consentParent").addEventListener("change", () => { $('[data-for="consent"]').textContent = ""; $("#consentBox").classList.remove("miss"); });
+    $("#consentParent").addEventListener("change", clearDetails);
+    $("#freeNext").addEventListener("click", () => {
+      if (!validate(2)) { toPay = true; $('[data-for="details"]').dataset.keep = "1"; return openStep(2); }      // opened from our WhatsApp link: the number is not known here
+      openStep(4);
+    });
+    boxesTyped();
 
     form.addEventListener("submit", async e => {
       e.preventDefault();
       if (!validate(1)) return openStep(1);
       if (!validate(2)) return openStep(2);
-      if (!validate(3)) return;
-
       const mk = m();
       const order = {
         childName: cleanName(),
@@ -497,7 +506,7 @@
         consentAt: new Date().toISOString(),
         state: homeState,
         from: window.toobiFrom || "", // which ad or site brought the parent (pixel.js)
-        photo: state.photo, // data:image/jpeg;base64,...
+        ...(ready() ? { preview: { key: state.free.key } } : { photo: state.photo }), // the photo of the free cartoon is with us already
       };
 
       // The thanks page greets the child by name. Only the name is kept, never the photo.
@@ -527,6 +536,7 @@
             window.toobiTrack("InitiateCheckout", { value: order.amount, currency: "USD", num_items: 1 }, data.orderId + "-start");
             await new Promise(r => setTimeout(r, 350));
           }
+          step("pay");
           window.location.href = data.dodo.url;
           return;
         }
@@ -543,7 +553,7 @@
 
   /* Outside India: the payment page of the order just saved, so a second tap on Pay never saves the order twice */
   let openPay = null;
-  const payKey = o => [o.childName, o.whatsapp, o.email, o.photo].join("|");
+  const payKey = o => [o.childName, o.whatsapp, o.email, o.preview ? o.preview.key : o.photo].join("|");
   const isPayPage = u => { try { const x = new URL(u); return x.protocol === "https:" && /(^|\.)dodopayments\.com$/.test(x.hostname); } catch (err) { return false; } };
 
   /* Speed: at the last step the server makes an order number and a Razorpay order in advance (no personal data is
@@ -657,6 +667,7 @@
     // Retry reuses the same Razorpay order instead of saving a new one.
     btn.onclick = ev => { if (!btn.disabled) { ev.preventDefault(); btn.disabled = true; rzp.open(); } };
     rzp.open();
+    step("pay");
     if (window.toobiTrack) window.toobiTrack("InitiateCheckout", { value: rz.amount / 100, currency: rz.currency, num_items: 1 }, orderId + "-start");
     const saved = save ? save() : null;
     if (saved && !(await saved) && !paid) {                    // never take money for an order we don't have
@@ -673,6 +684,7 @@
   function goThanks(orderId, busy) {
     const o = lastOrder();
     if (o && o.id === orderId) keepOrder(Object.assign({}, o, { paid: Date.now() }));
+    forgetFree();                                            // the next order is for another child
     try { if (busy) sessionStorage.setItem("toobiBusy:" + orderId, "1"); } catch (err) {}
     if (!$(".paid-now")) showPaid();
     window.location.href = "thanks?order=" + encodeURIComponent(orderId);
@@ -715,6 +727,172 @@
     };
     $("[aria-label=Close]", d).addEventListener("click", () => { d.remove(); const n = lastOrder(); if (n && n.id === o.id) keepOrder(Object.assign({}, n, { url: "", key: "" })); });
     document.body.appendChild(d);
+  }
+
+  /* ---------- Free cartoon ----------
+     One photo and the details go to our server once and the cartoon comes back. After that the photo cannot be changed on the site and no
+     second cartoon can be made: anything else is done by us on WhatsApp. The secret key of the cartoon and the details stay on this phone
+     for 6 days, so the form fills itself. The photo and the picture are never stored here: the picture is fetched again with the key. */
+  const FREE = "toobiFree", FREE_DAYS = 6;
+  let toPay = false;                                          // "Make their video" was tapped, but the number is still missing
+  const locked = () => !!state.free;                          // a cartoon is being made or is there
+  const ready = () => !!(state.free && state.free.image);
+  function lastFree() {
+    try { const f = JSON.parse(localStorage.getItem(FREE)); return f && Date.now() - f.at < FREE_DAYS * 864e5 ? f : null; } catch (err) { return null; }
+  }
+  function keepFree() {
+    if (!state.free) return;
+    try { localStorage.setItem(FREE, JSON.stringify({ key: state.free.key, at: state.free.at, name: cleanName(), whatsapp: $("#whatsapp").value.trim(), email: $("#email").value.trim(), parent: $("#consentParent").checked })); } catch (err) {}
+  }
+  function forgetFree() { state.free = null; try { localStorage.removeItem(FREE); } catch (err) {} freeButtons(); }
+
+  /* On page load: a cartoon made on this phone, or the one in our WhatsApp link */
+  function setupFree() {
+    const link = window.toobiCartoon, mine = lastFree();
+    const f = mine && (!link || mine.key === link) ? mine : null;
+    if ((!link && !f) || !C.ORDER_ENDPOINT) return;
+    state.free = { key: link || f.key, at: f ? f.at : Date.now(), link: !!link, old: true };
+    if (f) {
+      $("#childName").value = f.name || ""; $("#heroName").value = f.name || ""; $("#whatsapp").value = f.whatsapp || ""; $("#email").value = f.email || "";
+      $("#consentParent").checked = f.parent === true;
+      $("#nameCount").textContent = cleanName().length;
+    }
+    waitFree(state.free);
+  }
+
+  function askFree() {
+    const phone = phoneDigits();
+    if (state.none && state.none.phone === phone) return;     // already answered for this number
+    state.none = null;
+    if (!C.ORDER_ENDPOINT) return noFree("full");
+    const f = state.free = { key: [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, "0")).join(""), at: Date.now() };
+    keepFree();                                               // before sending: closing the page now must not lose the cartoon
+    const data = { action: "preview", key: f.key, childName: cleanName(), whatsapp: "+" + phone, email: readEmail().email, market: state.home === "india" && /^91/.test(phone) ? "india" : "intl",
+      consentParent: true, consentPrivacy: true, consentAt: new Date().toISOString(), state: homeState, from: window.toobiFrom || "", photo: state.photo };
+    (async () => {
+      for (let i = 0; i < 3 && state.free === f; i++) {       // the same key: sending again never makes a second one
+        if (i) await new Promise(r => setTimeout(r, 2500 * i));
+        const d = await post(data).catch(() => null);
+        if (!d) continue;
+        if (d.ok && d.wait) return waitFree(f);
+        return noFree(d.none || "failed");
+      }
+      if (state.free === f) noFree("failed");
+    })();
+  }
+
+  /* Asks every 4 seconds until the cartoon is there */
+  async function waitFree(f) {
+    const until = Date.now() + 5 * 60000;
+    let bad = 0;
+    while (state.free === f && Date.now() < until && bad < 12) {
+      const d = await post({ action: "previewGet", key: f.key }).catch(() => null);
+      if (state.free !== f) return;
+      if (d && d.ok && d.image) {
+        f.image = d.image; f.id = d.id;
+        if (!cleanName()) { $("#childName").value = $("#heroName").value = d.name; $("#nameCount").textContent = cleanName().length; }
+        setPlates(cleanName());
+        if (!f.old) step("cartoon");
+        renderPrices(); freeButtons();
+        if (!win.hidden && state.step === 3) showFree();
+        if (!win.hidden && state.step === 2) showDetails();
+        return;
+      }
+      if (d && d.ok && d.gone) return f.old ? dropFree() : noFree("failed");
+      if (d && d.ok && d.none) return noFree(d.none);
+      if (!d || !d.ok) bad++;
+      await new Promise(r => setTimeout(r, 4000));
+    }
+    if (state.free === f) noFree("failed");
+  }
+  /* The cartoon was deleted after 7 days: start again with a photo, the details stay filled */
+  function dropFree() { forgetFree(); renderPrices(); if (!win.hidden && !state.photo) goStep(1); }
+  function noFree(why) {
+    state.none = { why, phone: phoneDigits() };
+    forgetFree(); renderPrices();
+    if (win.hidden) return;
+    if (!state.photo) return goStep(1);
+    if (state.step === 3) showFree();
+  }
+
+  const askUrl = text => `https://wa.me/${encodeURIComponent(C.WHATSAPP_NUMBER)}?text=${encodeURIComponent(text)}`;
+  const LINES = ["Looking at that lovely smile…", "Drawing the hair…", "Finding the right clothes…", "Adding a little sparkle to the eyes…", "Almost there…"];
+  let barTimer = 0;
+  function showFree() {
+    if (!locked()) askFree();
+    const name = cleanName() || "your child", box = $("#free"), is = ready() ? "ready" : locked() ? "making" : "none";
+    box.dataset.is = is;
+    $("#freePhoto").hidden = is === "ready" || !state.photo; if (state.photo) $("#freePhoto").src = state.photo;
+    $("#freeImg").hidden = is !== "ready";
+    $("#freeNext").hidden = is === "making";
+    clearInterval(barTimer);
+    const text = t => ($("#freeText").textContent = t);
+    if (is === "ready") {
+      const img = $("#freeImg");
+      if (img.src !== state.free.image) img.src = state.free.image;
+      img.alt = name + " as a cartoon";
+      $("#freeTitle").textContent = "Meet " + name + "!";
+      text("Next, " + name + " drives the little red car from A to Z. No payment yet: you see the price first.");
+      $("#freeNext").textContent = "Make " + name + "'s video";
+      $("#freeHelp").textContent = "Not right?";
+      $("#freeWa").href = askUrl(`Hi Toobi! I saw ${name}'s cartoon (${state.free.id}) and something is not right. Can you help me?`);
+    } else if (is === "making") {
+      $("#freeTitle").textContent = "Making " + name + "'s cartoon";
+      const bar = $(".free-bar"), go = () => {
+        const t = (Date.now() - state.free.at) / 1000, v = Math.round(96 * (1 - Math.exp(-t / 40)));
+        $("i", bar).style.width = v + "%"; bar.setAttribute("aria-valuenow", v);
+        const line = LINES[Math.min(LINES.length - 1, Math.floor(t / 14))] + " It takes 1 to 2 minutes.";
+        if ($("#freeText").textContent !== line) text(line);
+      };
+      go(); barTimer = setInterval(() => (locked() && !ready() ? go() : clearInterval(barTimer)), 500);
+      $("#freeHelp").textContent = "Any question?";
+      $("#freeWa").href = askUrl("Hi Toobi! I have a question about the free cartoon.");
+    } else {
+      const why = state.none.why;
+      $("#freeTitle").textContent = why === "used" ? "This number had its free cartoon" : why === "full" ? "No more free cartoons today" : "The cartoon didn't come this time";
+      text(why === "used" ? "Every WhatsApp number gets one. You can order the video now, or message us and we help you there."
+        : "You can order the video now. Or send us the photo on WhatsApp and we help you there.");
+      $("#freeNext").textContent = "Make " + name + "'s video";
+      $("#freeHelp").textContent = "Want to see it first?";
+      $("#freeWa").href = askUrl("Hi Toobi! I'd like to see my child as a cartoon before I order. Can I send you a photo?");
+    }
+  }
+  /* The details step: with a cartoon the photo is fixed, the typed details can still be put right */
+  function showDetails() {
+    const l = locked();
+    $("#photoMini").src = ready() ? state.free.image : state.photo || "";
+    $("#photoMini").hidden = !ready() && !state.photo;
+    $("#photoOk").textContent = l ? "Cartoon photo" : "Photo added";
+    $("#photoTip").textContent = l ? "This photo can't be changed here. Wrong photo? Message us on WhatsApp." : "Is the face clear? If not, change it now. You can't change it later.";
+    $("#photoChange").textContent = l ? "WhatsApp" : "Change";
+    $("#detailsBack").hidden = l;
+    $("#detailsNext").innerHTML = l || state.none ? "Next" : 'Make the cartoon <i class="free-pill">Free</i>';
+    const e = $('[data-for="details"]');
+    if (e.dataset.keep) { delete e.dataset.keep; } else clearDetails();
+  }
+  function freeButtons() {
+    document.documentElement.classList.toggle("has-toon", ready());      // hides "Free" and the small line
+    $$(".cta-l").forEach(el => {
+      if (!el.dataset.was) el.dataset.was = el.textContent;
+      el.textContent = ready() ? "Make their video" : el.dataset.was;
+    });
+  }
+
+  /* ---------- Where people stop ----------
+     Only the name of the step goes to our own list, once per visit: no name, no number, nothing that tells who it is. */
+  function step(s) {
+    try {
+      if (!C.ORDER_ENDPOINT || localStorage.getItem("toobiNoAds") === "1" || sessionStorage.getItem("toobiStep:" + s)) return;
+      if (s !== "open") step("open");                         // somebody who taps at once has opened the site too
+      sessionStorage.setItem("toobiStep:" + s, "1");
+      fetch(C.ORDER_ENDPOINT, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "step", s }) }).catch(() => {});
+    } catch (err) {}
+  }
+  function boxesTyped() { $$("#childName, #whatsapp, #email").forEach(b => b.addEventListener("input", () => step("typing"), { once: true })); }
+  function setupSteps() {
+    let t = 0;
+    const seen = () => { clearTimeout(t); if (!document.hidden) t = setTimeout(() => step("open"), 2000); };
+    document.addEventListener("visibilitychange", seen); seen();
   }
 
   // Back from the thank-you page: start fresh, never show the paid order again.
@@ -903,6 +1081,7 @@
   (window.contentReady || Promise.resolve()).catch(() => {}).then(start);
 
   function start() {
+    setupFree();
     resumeOrder();
   setupPlate();
   renderPrices();
@@ -915,6 +1094,6 @@
   setupWin();
   setupSticky(); setupLoops();
   setupContact(); setupAsk();
-  setupReviews();
+  setupReviews(); setupSteps();
   }
 })();

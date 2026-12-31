@@ -22,10 +22,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/n/hero-m.webp" media="(max-width: 639px)" fetchpriority="high">
-  <link rel="stylesheet" href="home.css?v=13">
+  <link rel="stylesheet" href="home.css?v=16">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://toobikids.com/#site", "name": "Toobi Kids", "alternateName": "Toobi", "url": "https://toobikids.com/"}, {"@type": "Organization", "@id": "https://toobikids.com/#brand", "name": "Toobi Kids", "alternateName": "Toobi", "url": "https://toobikids.com/", "logo": "https://toobikids.com/assets/keyart.jpg", "description": "Turn your child's photo into a cartoon video with their face and their name in it. Add a photo, type the name, and get the video on WhatsApp."}]}</script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-toon" viewBox="0 0 32 32"><path d="M20 5H8.500A4.500 4.500 0 0 0 4 9.500v14A4.500 4.500 0 0 0 8.500 28h14a4.500 4.500 0 0 0 4.500-4.500V14" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/><circle cx="11.700" cy="15" r="1.800" fill="currentColor"/><circle cx="19.300" cy="15" r="1.800" fill="currentColor"/><path d="M10.800 19.800c1.300 2 3 2.900 4.700 2.900s3.400-.9 4.700-2.900" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/><path class="spark" d="M26 1.500c.5 3 1.500 4 4.500 4.500-3 .5-4 1.500-4.500 4.500-.5-3-1.500-4-4.500-4.500 3-.5 4-1.500 4.500-4.500z" fill="#F2A900"/></symbol></svg>
+
 <script>
   // Just paid: show the order's waiting page while the video is being made, not an empty order form. "Make another video" (?new=1) ends this for good.
   (function () {
@@ -53,7 +55,7 @@
   <section class="hero" id="hero" data-world="all">
     <div class="hero-copy">
       <h1>Your child is the star of the cartoon</h1>
-      <p class="lead">Send one photo and a name. We make a cartoon video with your child in it.</p>
+      <p class="lead">Add one photo and see your child as a cartoon, free. Love it? We make the whole video.</p>
     </div>
     <div class="stage">
       <div class="screen">
@@ -78,10 +80,10 @@
     <div class="hero-action">
       <label class="plate-field" for="heroName"><span>Type their name, see it in the picture</span>
         <input id="heroName" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Their name" enterkeyhint="done"></label>
-      <button class="btn btn-pay btn-big" id="heroUpload" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.500a2 2 0 0 1 2-2h2l1.500-2h5l1.500 2h2a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="12.500" r="3.400"/></svg><span class="upload-text">Add their photo</span></button>
+      <button class="btn btn-pay cta" id="heroUpload" type="button"><span class="cta-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-toon"/></svg></span><span class="cta-t"><b><span class="cta-l upload-text">Photo to cartoon</span><i>Free</i></b><small>Add one photo of your child</small></span></button>
       <a class="btn btn-big" id="heroWait" data-wait="Birthday" target="_blank" rel="noopener" hidden>Tell me when it's ready</a>
       <p class="hero-price" id="heroSoon" hidden><span>Coming soon</span></p>
-      <ul class="trust"><li>Checked before we send it</li><li>Photo deleted in 7 days</li></ul>
+      <ul class="trust"><li>No payment to see it</li><li>Photo deleted in 7 days</li></ul>
     </div>
   </section>
 
@@ -91,7 +93,7 @@
       <div class="magic-copy">
         <h2>You will know that smile</h2>
         <p class="section-sub">We turn your photo into a cartoon that still looks like your child. Slide to see it.</p>
-        <a class="btn" href="#order">Add their photo</a>
+        <a class="btn btn-pay cta" href="#order"><span class="cta-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-toon"/></svg></span><span class="cta-t"><b><span class="cta-l">Photo to cartoon</span><i>Free</i></b><small>Add one photo of your child</small></span></a>
       </div>
       <div class="wipe" id="wipe" style="--x:50%">
         <img srcset="assets/n/slide-cartoon2-s.webp 720w, assets/n/slide-cartoon2.webp 1080w" sizes="(max-width: 639px) 240px, 540px" src="assets/n/slide-cartoon2.webp" alt="The same boy as a cartoon in a sunny garden" width="1080" height="1350" loading="lazy">
@@ -108,7 +110,7 @@
     <p class="section-sub">Every video has your child's face and name.</p>
     <div class="story-grid">
       <article class="story s-az"><img srcset="assets/n/card-az-s.webp 760w, assets/n/card-az.webp 1200w" sizes="(max-width: 639px) 250px, 740px" src="assets/n/card-az.webp" alt="The cartoon boy waves at an octopus on the beach, beside a big letter O" width="1200" height="675" loading="lazy">
-        <div><h3>A to Z Ride</h3><p>They drive a little red car and meet an animal or a surprise at every letter.</p><a class="btn btn-pay btn-buy" href="#order">Make their video</a></div></article>
+        <div><h3>A to Z Ride</h3><p>They drive a little red car and meet an animal or a surprise at every letter.</p><a class="btn btn-pay cta btn-buy" href="#order"><span class="cta-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-toon"/></svg></span><span class="cta-t"><b><span class="cta-l">Photo to cartoon</span><i>Free</i></b><small>Add one photo of your child</small></span></a></div></article>
       <article class="story s-birthday"><img srcset="assets/n/card-birthday-s.webp 420w, assets/n/card-birthday.webp 820w" sizes="(max-width: 639px) 140px, 600px" src="assets/n/card-birthday.webp" alt="The cartoon boy with a friendly dragon and a tiny flame" width="820" height="656" loading="lazy">
         <div><h3>Birthday Adventure</h3><p>A gift box opens, and a dragon takes them to a mountain made of cake.</p><p class="soon">Coming soon</p><a class="btn btn-light" data-wait="Birthday" target="_blank" rel="noopener">Tell me when it's ready</a></div></article>
       <article class="story s-hero"><img srcset="assets/n/card-hero-s.webp 420w, assets/n/card-hero.webp 900w" sizes="(max-width: 639px) 140px, 600px" src="assets/n/card-hero.webp" alt="The cartoon boy as a superhero hugging a kitten" width="900" height="720" loading="lazy">
@@ -146,7 +148,7 @@
           <li><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><span>Their name on the little red car</span></li>
           <li><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><span>Yours to keep and watch again</span></li>
         </ul>
-        <a class="btn btn-pay" href="#order">Add their photo</a>
+        <a class="btn btn-pay cta" href="#order"><span class="cta-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-toon"/></svg></span><span class="cta-t"><b><span class="cta-l">Photo to cartoon</span><i>Free</i></b><small>Add one photo of your child</small></span></a>
       </div>
       <video data-loop muted loop playsinline preload="none" data-poster="assets/n/w-tv.webp" data-src="assets/n/w-tv.mp4" width="1080" height="1350" aria-label="A boy points at his cartoon self on the TV and smiles"></video>
     </div>
@@ -164,13 +166,13 @@
       <li class="hs-1"><div class="how-pic" aria-hidden="true"><img class="how-photo" src="assets/n/slide-photo-s.webp" alt="" width="720" height="900" loading="lazy">
           <i class="how-badge"><svg viewBox="0 0 24 24"><path d="M6 9.500a1.500 1.500 0 0 1 1.500-1.500H9l1-1.500h4l1 1.500h1.500A1.500 1.500 0 0 1 18 9.500v6a1.500 1.500 0 0 1-1.500 1.500h-9A1.500 1.500 0 0 1 6 15.500z" fill="#fff"/><circle cx="12" cy="12.500" r="2.300" fill="#F27D3A"/></svg></i></div>
         <div class="hs-t"><b>Upload their photo</b><span>One clear photo from your phone.</span></div></li>
-      <li class="hs-2"><div class="how-pic" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="14" y="10" width="36" height="46" rx="6" fill="#fff" stroke="#8C5CF0" stroke-width="3"/><rect x="24" y="6" width="16" height="9" rx="3" fill="#8C5CF0"/><circle cx="22" cy="26" r="3" fill="#E8403A"/><circle cx="22" cy="36" r="3" fill="#FFC93C"/><circle cx="22" cy="46" r="3" fill="#3DB8F5"/><path d="M29 26h13M29 36h13M29 46h9" stroke="#C9BDEB" stroke-width="3" stroke-linecap="round"/><path d="M52 30l6 6-14 14-8 2 2-8z" fill="#FFC93C" stroke="#1E2A4A" stroke-width="2" stroke-linejoin="round"/></svg></div>
-        <div class="hs-t"><b>Enter your child's name</b><span>It goes on the car and in the video.</span></div></li>
+      <li class="hs-2"><div class="how-pic" aria-hidden="true"><img class="how-photo" src="assets/n/slide-cartoon2-s.webp" alt="" width="720" height="900" loading="lazy"><span class="how-badge"><svg viewBox="0 0 32 32"><path d="M14 5c1.300 7.500 3.800 10 11.300 11.300C17.800 17.600 15.300 20 14 27.500 12.700 20 10.200 17.600 2.700 16.300 10.200 15 12.700 12.500 14 5z" fill="#fff"/><path d="M25 3c.5 3 1.500 4 4.500 4.500-3 .5-4 1.500-4.500 4.500-.5-3-1.500-4-4.500-4.500 3-.5 4-1.500 4.500-4.500z" fill="#FFD449"/></svg></span></div>
+        <div class="hs-t"><b>See the cartoon, free</b><span>No payment to look.</span></div></li>
       <li class="hs-3"><div class="how-pic" aria-hidden="true"><div class="how-phone"><img src="assets/n/slide-cartoon2-s.webp" alt="" width="720" height="900" loading="lazy"><svg viewBox="0 0 24 24"><path d="M9 6.500l8.500 5.500L9 17.500z" fill="#D8322D"/></svg></div>
           <i class="how-badge"><svg class="wa" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.700z"/><path d="M9 9c0 3 3 6 6 6l1-1.500-2-1-1 1c-1-.5-2-1.500-2.500-2.500l1-1-1-2z"/></svg></i></div>
-        <div class="hs-t"><b>Get the video on WhatsApp</b><span>Watch it, save it, send it to the family.</span></div></li>
+        <div class="hs-t"><b>Get the video on WhatsApp</b><span>Pay only if you want the full video.</span></div></li>
     </ol>
-    <a class="btn btn-pay" href="#order">Add their photo</a>
+    <a class="btn btn-pay cta" href="#order"><span class="cta-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-toon"/></svg></span><span class="cta-t"><b><span class="cta-l">Photo to cartoon</span><i>Free</i></b><small>Add one photo of your child</small></span></a>
   </section>
 
   <!-- PRICE -->
@@ -190,7 +192,7 @@
     <div class="panel-in">
     <h2>Before you send us a photo</h2>
     <ul class="promise">
-      <li><span class="pr-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 7l20 7v15c0 14-8.500 23-20 28C20.500 52 12 43 12 29V14z" fill="#1FAF55"/><path d="M23 31.500l6.500 6.500L42 25.500" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Checked before you get it</b><small>We check the cartoon and the whole video ourselves before we send it to you.</small></li>
+      <li><span class="pr-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 7l20 7v15c0 14-8.500 23-20 28C20.500 52 12 43 12 29V14z" fill="#1FAF55"/><path d="M23 31.500l6.500 6.500L42 25.500" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Checked before you get it</b><small>We watch the whole video ourselves before we send it to you.</small></li>
       <li><span class="pr-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="11" y="13" width="42" height="41" rx="7" fill="#fff"/><path d="M11 25v-5a7 7 0 0 1 7-7h28a7 7 0 0 1 7 7v5z" fill="#D8322D"/><rect x="20" y="8" width="5" height="10" rx="2.500" fill="#1B2747"/><rect x="39" y="8" width="5" height="10" rx="2.500" fill="#1B2747"/><path d="M25 33h13l-8 15" fill="none" stroke="#1B2747" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></svg></span><b>Photo deleted in 7 days</b><small>We use it only to make this video, and delete it sooner if you ask.</small></li>
       <li><span class="pr-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M21 30v-8a11 11 0 0 1 22 0v8" fill="none" stroke="#7A4BE0" stroke-width="5"/><rect x="13" y="28" width="38" height="27" rx="7" fill="#FFC93C"/><circle cx="32" cy="39" r="4" fill="#1B2747"/><rect x="30" y="40" width="4" height="8" rx="2" fill="#1B2747"/></svg></span><b>Sent only to you</b><small>The video goes to your own WhatsApp and email.</small></li>
       <li><span class="pr-icon"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="8" width="48" height="48" rx="15" fill="#1FAF55"/><g transform="translate(15 14.500) scale(1.420)" fill="none" stroke="#fff" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.700z"/><path d="M9 9c0 3 3 6 6 6l1-1.500-2-1-1 1c-1-.5-2-1.500-2.500-2.500l1-1-1-2z"/></g></svg></span><b>Help on WhatsApp</b><small>Ask us anything before or after you order.</small></li>
@@ -209,6 +211,7 @@
   <section class="section faq" id="faq">
     <div class="faq-head"><h2>Questions parents ask</h2><img src="assets/n/card-az.webp" alt="The cartoon boy waves at an octopus on the beach" width="1200" height="675" loading="lazy"></div>
     <div class="faq-list">
+    <details><summary>Can I see the cartoon before I pay?</summary><p>Yes, and it is free. Add a photo, your child's name and your WhatsApp number, and you see the cartoon right there. One free cartoon for each number. If something doesn't look right, message us on WhatsApp.</p></details>
     <details><summary>When will I get my video?</summary><p>About 30 minutes after you order. If it's night in India, you get it in the morning. We send it to your WhatsApp or email.</p></details>
     <details><summary>What kind of photo works best?</summary><p>A clear, bright photo of your little one's face looking at the camera, with no sunglasses, hats over the eyes or beauty filters. Just one child in the photo.</p></details>
     <details><summary>What age is it for?</summary><p>It's made for ages 1 to 7, when little ones are learning their letters, but kids of any age love seeing themselves as the star.</p></details>
@@ -246,7 +249,7 @@
 
   <section class="last">
     <img srcset="assets/n/last-s.webp 800w, assets/n/last.webp 1600w" sizes="(max-width: 639px) 260px, 100vw" src="assets/n/last.webp" alt="The cartoon boy in a crown, driving his red car" width="1600" height="900" loading="lazy">
-    <div class="last-copy"><h2>Now make it your child</h2><a class="btn btn-pay btn-big" href="#order">Add their photo</a></div>
+    <div class="last-copy"><h2>Now make it your child</h2><a class="btn btn-pay cta" href="#order"><span class="cta-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-toon"/></svg></span><span class="cta-t"><b><span class="cta-l">Photo to cartoon</span><i>Free</i></b><small>Add one photo of your child</small></span></a></div>
   </section>
 </main>
 
@@ -271,11 +274,11 @@
     <div class="ow-main">
       <div class="ow-top">
         <img src="assets/toobi-logo.svg" alt="" width="72" height="26">
-        <p class="ow-step"><span id="stepName">Photo</span> <small>Step <span id="stepNum">1</span> of 3</small></p>
+        <p class="ow-step"><span id="stepName">Photo</span> <small>Step <span id="stepNum">1</span> of 4</small></p>
         <button type="button" class="ow-ask" data-ask aria-label="Ask us on WhatsApp" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></button>
         <button type="button" class="ow-close" id="orderClose" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
-      <ol class="progress" aria-hidden="true"><li class="on"></li><li></li><li></li></ol>
+      <ol class="progress" aria-hidden="true"><li class="on"></li><li></li><li></li><li></li></ol>
 
     <form id="orderForm" novalidate>
       <!-- Step 1 -->
@@ -311,7 +314,7 @@
         <legend>Who is the star?</legend>
         <div class="photo-ok">
           <img id="photoMini" alt="">
-          <span><b>Photo added</b><small>Is the face clear? If not, change it.</small></span>
+          <span><b id="photoOk">Photo added</b><small id="photoTip">Is the face clear? If not, change it now. You can't change it later.</small></span>
           <button type="button" id="photoChange">Change</button>
         </div>
         <label class="field">
@@ -329,24 +332,45 @@
           <input type="email" name="email" id="email" enterkeyhint="go" autocomplete="email" placeholder="you@example.com" required>
           <small class="hint-tip">For your receipt</small>
         </label>
+        <label class="consent" id="consentBox">
+          <input type="checkbox" name="consentParent" id="consentParent" required>
+          <span>I am the <b>parent or legal guardian</b>. Toobi may use this photo only to make the cartoon and the video, and <b>will delete it within 7 days</b>. <a href="privacy.html" target="_blank" rel="noopener">Privacy promise</a></span>
+        </label>
         <div class="next-bar">
           <p class="err" data-for="details"></p>
           <div class="row">
-            <button class="btn btn-ghost" type="button" data-back>Back</button>
-            <button class="btn" type="button" data-next>Next</button>
+            <button class="btn btn-ghost" type="button" data-back id="detailsBack">Back</button>
+            <button class="btn btn-pay" type="button" data-next id="detailsNext">Make the cartoon <i class="free-pill">Free</i></button>
           </div>
         </div>
       </fieldset>
 
-      <!-- Step 3 -->
+      <!-- Step 3: the free cartoon (app.js, "Free cartoon") -->
       <fieldset class="panel" data-step="3" hidden>
+        <legend id="freeTitle">Making the cartoon</legend>
+        <div class="free" id="free" data-is="making">
+          <div class="free-pic">
+            <img id="freePhoto" alt="">
+            <img id="freeImg" alt="" hidden>
+            <span class="free-tag">Free</span>
+          </div>
+          <div class="free-bar" role="progressbar" aria-label="Making the cartoon" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+          <p class="free-text" id="freeText" role="status"></p>
+        </div>
+        <div class="next-bar">
+          <p class="free-help"><span id="freeHelp">Something not right?</span> <a class="fix" id="freeWa" target="_blank" rel="noopener">Message us on WhatsApp</a></p>
+          <div class="row">
+            <button class="btn btn-ghost" type="button" data-back>Back</button>
+            <button class="btn btn-pay" type="button" id="freeNext" hidden>Make their video</button>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- Step 4 -->
+      <fieldset class="panel" data-step="4" hidden>
         <legend>Check and pay</legend>
         <div class="summary" id="summary"></div>
-        <p class="only-for">Made only for <b id="onlyFor">your child</b>, so orders are final. Are the photo and the name right?</p>
-        <label class="consent" id="consentBox">
-          <input type="checkbox" name="consentParent" id="consentParent" required>
-          <span>I am the <b>parent or legal guardian</b>. Toobi may use this photo only to make this video, and <b>will delete it within 7 days after delivery</b>. <a href="privacy.html" target="_blank" rel="noopener">Privacy promise</a></span>
-        </label>
+        <p class="only-for">Made only for <b id="onlyFor">your child</b>, so orders are final. Is the name right?</p>
         <div class="pay-with"><p class="secure">You pay on <b id="providerName">Razorpay</b>. We never see your card or bank details.</p><div class="pm-list" id="payMethods"></div></div>
         <ul class="calm">
           <li>On your WhatsApp in <b>about 30 minutes</b>. Ordered at night in India? You get it in the morning.</li>
@@ -385,11 +409,11 @@
   </ul>
 </dialog>
 
-<a class="sticky-cta hide" id="stickyCta" href="#order"><span class="sticky-text">Make their video</span></a>
+<a class="sticky-cta btn-pay cta hide" id="stickyCta" href="#order"><span class="cta-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-toon"/></svg></span><span class="cta-t"><b><span class="cta-l sticky-text">Photo to cartoon</span><i>Free</i></b><small>Add one photo of your child</small></span></a>
 
-<script src="config.js?v=16"></script>
+<script src="config.js?v=17"></script>
 <script src="content.js?v=10"></script>
-<script src="pixel.js?v=3"></script>
-<script src="app.js?v=37"></script>
+<script src="pixel.js?v=4"></script>
+<script src="app.js?v=39"></script>
 </body>
 </html>
