@@ -580,15 +580,27 @@
     });
   }
 
+  /* The browser inside Instagram and Facebook cannot open the extra window that netbanking and some cards need, so Razorpay
+     hides them there. In those browsers the bank page opens in this same window and Razorpay sends the parent to /paid (functions/paid.js). */
+  const inApp = () => /Instagram|FBAN|FBAV|FB_IAB/i.test(navigator.userAgent);
+
   async function openCheckout(orderId, rz, o, btn, mk, save) {
+    const bar = btn.closest(".unpaid");                       // "Pay now" on the home page, after coming back without paying
     const reset = msg => {
-      btn.disabled = false; btn.textContent = "Pay " + fmt(mk, price());
-      $('[data-for="consent"]').textContent = msg || "";
+      btn.disabled = false; btn.textContent = bar ? "Pay now" : "Pay " + fmt(mk, price());
+      if (!bar) $('[data-for="consent"]').textContent = msg || "";
+      else if (msg) $("p", bar).textContent = msg;
     };
+    const sameWindow = inApp();
+    // The parent may leave this page for the bank, so here the order must be with us before the payment opens.
+    if (sameWindow && save) {
+      if (!(await save())) { prepared = null; return reset("Sorry, we couldn't save your order. Please check your internet and tap Pay again."); }
+      save = null;
+    }
     try { await loadCheckout(); } catch (err) { return reset("Payment page didn't load. Please check your internet and try again."); }
     btn.textContent = "Opening payment…";
     let paid = false, saveFailed = false, left = false;
-    keepOrder({ id: orderId, rzp: rz.orderId, name: o.childName, at: Date.now(), amount: rz.amount, currency: rz.currency });
+    keepOrder({ id: orderId, rzp: rz.orderId, name: o.childName, at: Date.now(), amount: rz.amount, currency: rz.currency, key: sameWindow ? rz.key : "" });
     // Back from Google Pay or another payment app: ask our server, which asks Razorpay. Often faster than the checkout itself.
     const back = async () => {
       if (document.hidden) { left = true; return; }
@@ -605,12 +617,15 @@
       }
     };
     document.addEventListener("visibilitychange", back);
+    // Back from the bank page with the phone's Back button: start the home page again, which checks the payment and offers "Pay now".
+    if (sameWindow) window.addEventListener("pageshow", e => { if (e.persisted && !paid) location.replace("./?pay=back"); });
     const thanks = "thanks?order=" + encodeURIComponent(orderId);
     try { sessionStorage.setItem("toobiWa", C.WHATSAPP_NUMBER || ""); } catch (err) {}
     [thanks, "assets/n/car-empty.webp"].forEach(href => {          // so the thank-you page is there at once
       const l = document.createElement("link"); l.rel = "prefetch"; l.href = href; document.head.appendChild(l);
     });
     const rzp = new window.Razorpay({
+      ...(sameWindow ? { callback_url: location.origin + "/paid?order=" + encodeURIComponent(orderId), redirect: true } : {}),
       key: rz.key,
       order_id: rz.orderId,
       amount: rz.amount,
@@ -678,19 +693,26 @@
       const now = lastOrder();
       if (state.photo || !now || now.id !== o.id || now.paid) break;   // they are busy with something new
       if ((await askPaid(o.id, o.rzp).then(s => { if (s.paid && !state.photo) { goThanks(o.id, s.busy); return true; } }))) return;
-      if (pay !== "wait" && isPayPage(o.url) && !state.photo) { if (note) note.remove(); showUnpaid(o); }   // offer Pay again at once, keep asking
+      if (pay !== "wait" && (isPayPage(o.url) || (back && o.key)) && !state.photo) { if (note) note.remove(); showUnpaid(o); }   // offer Pay again at once, keep asking
     }
     if (note) note.remove();
     const now = lastOrder();
     if (!state.photo && now && now.id === o.id && !now.paid) showUnpaid(o);
   }
-  // Outside India: left the payment page without paying. The order is saved, so one tap opens the same payment again.
+  // Left the payment page (Dodo, or a bank page from Instagram and Facebook) without paying. The order is saved, so one tap opens the same payment again.
   function showUnpaid(o) {
-    if (!isPayPage(o.url) || $(".unpaid") || Date.now() - o.at > 23 * 36e5) return;   // Dodo closes the page after 24 hours
+    if (!(isPayPage(o.url) || o.key) || $(".unpaid") || Date.now() - o.at > 23 * 36e5) return;   // Dodo closes the page after 24 hours
     const d = document.createElement("div");
     d.className = "unpaid"; d.setAttribute("role", "status");
-    d.innerHTML = `<p><b>Payment not finished</b>Your order ${esc(o.id)} is saved.</p><a class="btn btn-pay" href="${esc(o.url)}">Pay now</a><button type="button" aria-label="Close">×</button>`;
-    $("button", d).addEventListener("click", () => { d.remove(); const n = lastOrder(); if (n && n.id === o.id) keepOrder(Object.assign({}, n, { url: "" })); });
+    d.innerHTML = `<p><b>Payment not finished</b>Your order ${esc(o.id)} is saved.</p>${o.key ? '<a class="btn btn-pay" href="#" role="button">Pay now</a>' : `<a class="btn btn-pay" href="${esc(o.url)}">Pay now</a>`}<button type="button" aria-label="Close">×</button>`;
+    if (o.key) $(".btn-pay", d).onclick = e => {              // Razorpay's own order again: it can be paid only once
+      const b = e.currentTarget;
+      e.preventDefault();
+      if (b.disabled) return;
+      b.disabled = true; b.textContent = "Opening payment…";
+      openCheckout(o.id, { key: o.key, orderId: o.rzp, amount: o.amount, currency: o.currency }, { childName: o.name, email: "", whatsapp: "" }, b, m());
+    };
+    $("[aria-label=Close]", d).addEventListener("click", () => { d.remove(); const n = lastOrder(); if (n && n.id === o.id) keepOrder(Object.assign({}, n, { url: "", key: "" })); });
     document.body.appendChild(d);
   }
 
