@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/n/hero-m.webp" media="(max-width: 639px)" fetchpriority="high">
-  <link rel="stylesheet" href="home.css?v=16">
+  <link rel="stylesheet" href="home.css?v=17">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://toobikids.com/#site", "name": "Toobi Kids", "alternateName": "Toobi", "url": "https://toobikids.com/"}, {"@type": "Organization", "@id": "https://toobikids.com/#brand", "name": "Toobi Kids", "alternateName": "Toobi", "url": "https://toobikids.com/", "logo": "https://toobikids.com/assets/keyart.jpg", "description": "Turn your child's photo into a cartoon video with their face and their name in it. Add a photo, type the name, and get the video on WhatsApp."}]}</script>
 </head>
 <body>
@@ -55,7 +55,7 @@
   <section class="hero" id="hero" data-world="all">
     <div class="hero-copy">
       <h1>Your child is the star of the cartoon</h1>
-      <p class="lead">Add one photo and see your child as a cartoon, free. Love it? We make the whole video.</p>
+      <p class="lead">Add one photo. Preview your child’s cartoon for free or order the full video right away.</p>
     </div>
     <div class="stage">
       <div class="screen">
@@ -167,7 +167,7 @@
           <i class="how-badge"><svg viewBox="0 0 24 24"><path d="M6 9.500a1.500 1.500 0 0 1 1.500-1.500H9l1-1.500h4l1 1.500h1.500A1.500 1.500 0 0 1 18 9.500v6a1.500 1.500 0 0 1-1.500 1.500h-9A1.500 1.500 0 0 1 6 15.500z" fill="#fff"/><circle cx="12" cy="12.500" r="2.300" fill="#F27D3A"/></svg></i></div>
         <div class="hs-t"><b>Upload their photo</b><span>One clear photo from your phone.</span></div></li>
       <li class="hs-2"><div class="how-pic" aria-hidden="true"><img class="how-photo" src="assets/n/slide-cartoon2-s.webp" alt="" width="720" height="900" loading="lazy"><span class="how-badge"><svg viewBox="0 0 32 32"><path d="M14 5c1.300 7.500 3.800 10 11.300 11.300C17.800 17.600 15.300 20 14 27.500 12.700 20 10.200 17.600 2.700 16.300 10.200 15 12.700 12.500 14 5z" fill="#fff"/><path d="M25 3c.5 3 1.500 4 4.500 4.500-3 .5-4 1.500-4.500 4.500-.5-3-1.500-4-4.500-4.500 3-.5 4-1.500 4.500-4.500z" fill="#FFD449"/></svg></span></div>
-        <div class="hs-t"><b>See the cartoon, free</b><span>No payment to look.</span></div></li>
+        <div class="hs-t"><b>See the cartoon, free</b><span>Or skip the preview and order the video.</span></div></li>
       <li class="hs-3"><div class="how-pic" aria-hidden="true"><div class="how-phone"><img src="assets/n/slide-cartoon2-s.webp" alt="" width="720" height="900" loading="lazy"><svg viewBox="0 0 24 24"><path d="M9 6.500l8.500 5.500L9 17.500z" fill="#D8322D"/></svg></div>
           <i class="how-badge"><svg class="wa" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.700z"/><path d="M9 9c0 3 3 6 6 6l1-1.500-2-1-1 1c-1-.5-2-1.500-2.500-2.500l1-1-1-2z"/></svg></i></div>
         <div class="hs-t"><b>Get the video on WhatsApp</b><span>Pay only if you want the full video.</span></div></li>
@@ -338,9 +338,12 @@
         </label>
         <div class="next-bar">
           <p class="err" data-for="details"></p>
-          <div class="row">
+          <div class="row order-choices">
             <button class="btn btn-ghost" type="button" data-back id="detailsBack">Back</button>
-            <button class="btn btn-pay" type="button" data-next id="detailsNext">Make the cartoon <i class="free-pill">Free</i></button>
+            <div class="order-paths">
+              <button class="btn" type="button" data-next id="detailsNext">Preview cartoon <i class="free-pill">Free</i></button>
+              <button class="btn btn-pay" type="button" id="directVideo">Order video directly</button>
+            </div>
           </div>
         </div>
       </fieldset>
@@ -415,6 +418,6 @@
 <script src="config.js?v=17"></script>
 <script src="content.js?v=10"></script>
 <script src="pixel.js?v=4"></script>
-<script src="app.js?v=40"></script>
+<script src="app.js?v=41"></script>
 </body>
 </html>

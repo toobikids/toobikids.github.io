@@ -251,12 +251,14 @@
      and never leaves the site with a half-filled form. */
   const win = $("#orderWin");
   let opener = null;
-  function openStep(n) {
+  function openStep(n, direct = false) {
     const now = win.hidden ? 0 : state.step;
+    if (n < now && now === 4 && history.state?.direct && n >= 2) return history.back();
     if (n < now) return history.go(n - now);            // popstate shows the step
     for (let s = locked() ? Math.max(now + 1, 2) : now + 1; s <= n; s++) {      // the photo step is over once there is a cartoon
       const depth = ((history.state && history.state.depth) || 0) + 1;
-      history.pushState({ win: s, depth }, "");
+      if (direct && s === 3) continue; // Back from direct checkout must never request a cartoon.
+      history.pushState({ win: s, depth, direct }, "");
     }
     showStep(n);
   }
@@ -401,17 +403,21 @@
     $$("#childName, #whatsapp, #email, #consentParent").forEach(b => b.removeAttribute("aria-invalid"));
     $("#consentBox").classList.remove("miss");
   }
-  // Details -> the free cartoon: everything typed must be right first
-  async function detailsNext() {
-    if (!validate(2)) return;
-    const { email, dom } = readEmail(), b = $("#detailsNext");
-    b.disabled = true;
-    const real = await domainExists(dom);
-    b.disabled = false;
-    if (state.step !== 2 || $("#orderWin").hidden || readEmail().email !== email) return;
+  // Validate the same details and consent for either route.
+  async function detailsNext(direct = false) {
+    const preview = $("#detailsNext"), video = $("#directVideo");
+    if (preview.disabled || !validate(2)) return;
+    const { email, dom } = readEmail();
+    preview.disabled = video.disabled = true;
+    let real;
+    try { real = await domainExists(dom); }
+    finally { preview.disabled = video.disabled = false; }
+    if (state.step !== 2 || win.hidden || readEmail().email !== email || !validate(2)) return;
     if (!real) return detailsError($("#email"), { error: `We can't find “${dom}”. Please check the part after @.` });
     step("details");
-    if (locked()) { keepFree(); if (toPay) { toPay = false; return openStep(4); } }
+    if (locked()) keepFree();
+    if (direct || (locked() && toPay)) { toPay = false; return openStep(4, true); }
+    if (state.none?.why === "failed") state.none = null;
     openStep(3);
   }
 
@@ -479,8 +485,9 @@
       if (e.key !== "Enter" || e.isComposing) return;
       e.preventDefault();
       if (boxes[i + 1]) return boxes[i + 1].focus();
-      b.blur(); detailsNext();
+      b.blur(); $("#consentParent").focus();
     }));
+    $("#directVideo").addEventListener("click", () => detailsNext(true));
     $("#consentParent").addEventListener("change", clearDetails);
     $("#freeRetry").addEventListener("click", () => {
       if (locked() || !state.none || state.none.why !== "failed") return;
@@ -497,6 +504,7 @@
 
     form.addEventListener("submit", async e => {
       e.preventDefault();
+      if (state.step !== 4) return;
       if (!validate(1)) return openStep(1);
       if (!validate(2)) return openStep(2);
       const mk = m();
@@ -876,7 +884,8 @@
     $("#photoTip").textContent = l ? "This photo can't be changed here. Wrong photo? Message us on WhatsApp." : "Is the face clear? If not, change it now. You can't change it later.";
     $("#photoChange").textContent = l ? "WhatsApp" : "Change";
     $("#detailsBack").hidden = l;
-    $("#detailsNext").innerHTML = l || state.none ? "Next" : 'Make the cartoon <i class="free-pill">Free</i>';
+    $("#directVideo").hidden = l && (toPay || !state.photo);
+    $("#detailsNext").innerHTML = l ? (toPay ? "Continue to checkout" : "View cartoon") : 'Preview cartoon <i class="free-pill">Free</i>';
     const e = $('[data-for="details"]');
     if (e.dataset.keep) { delete e.dataset.keep; } else clearDetails();
   }
