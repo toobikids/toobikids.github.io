@@ -482,6 +482,13 @@
       b.blur(); detailsNext();
     }));
     $("#consentParent").addEventListener("change", clearDetails);
+    $("#freeRetry").addEventListener("click", () => {
+      if (locked() || !state.none || state.none.why !== "failed") return;
+      if (!state.photo) return openStep(1);
+      if (!validate(2)) return openStep(2);
+      state.none = null;
+      showFree();
+    });
     $("#freeNext").addEventListener("click", () => {
       if (!validate(2)) { toPay = true; $('[data-for="details"]').dataset.keep = "1"; return openStep(2); }      // opened from our WhatsApp link: the number is not known here
       openStep(4);
@@ -764,7 +771,7 @@
     const phone = phoneDigits();
     if (state.none && state.none.phone === phone) return;     // already answered for this number
     state.none = null;
-    if (!C.ORDER_ENDPOINT) return noFree("full");
+    if (!C.ORDER_ENDPOINT) { state.none = { why: "full", phone }; return; }
     const f = state.free = { key: [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, "0")).join(""), at: Date.now() };
     keepFree();                                               // before sending: closing the page now must not lose the cartoon
     const data = { action: "preview", key: f.key, childName: cleanName(), whatsapp: "+" + phone, email: readEmail().email, market: state.home === "india" && /^91/.test(phone) ? "india" : "intl",
@@ -773,6 +780,7 @@
       for (let i = 0; i < 3 && state.free === f; i++) {       // the same key: sending again never makes a second one
         if (i) await new Promise(r => setTimeout(r, 2500 * i));
         const d = await post(data).catch(() => null);
+        if (state.free !== f) return;
         if (!d) continue;
         if (d.ok && d.wait) return waitFree(f);
         return noFree(d.none || "failed");
@@ -822,7 +830,9 @@
     if (!locked()) askFree();
     const name = cleanName() || "your child", box = $("#free"), is = ready() ? "ready" : locked() ? "making" : "none";
     box.dataset.is = is;
-    $("#freePhoto").hidden = is === "ready" || !state.photo; if (state.photo) $("#freePhoto").src = state.photo;
+    box.querySelector(".free-pic").hidden = is === "none";
+    $("#freeRetry").hidden = !(is === "none" && state.none.why === "failed");
+    $("#freePhoto").hidden = is !== "making" || !state.photo; if (state.photo) $("#freePhoto").src = state.photo;
     $("#freeImg").hidden = is !== "ready";
     $("#freeNext").hidden = is === "making";
     clearInterval(barTimer);
@@ -850,7 +860,7 @@
     } else {
       const why = state.none.why;
       $("#freeTitle").textContent = why === "used" ? "This number had its free cartoon" : why === "full" ? "No more free cartoons today" : "The cartoon didn't come this time";
-      text(why === "used" ? "Every WhatsApp number gets one. You can order the video now, or message us and we help you there."
+      text(why === "failed" ? "We couldn’t make the cartoon this time. Your free preview is still available. Please try again later or message us on WhatsApp." : why === "used" ? "Every WhatsApp number gets one. You can order the video now, or message us and we help you there."
         : "You can order the video now. Or send us the photo on WhatsApp and we help you there.");
       $("#freeNext").textContent = "Make " + name + "'s video";
       $("#freeHelp").textContent = "Want to see it first?";
