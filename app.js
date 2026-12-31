@@ -259,7 +259,7 @@
       opener = document.activeElement;
       win.hidden = false;
       document.documentElement.classList.add("win-open");
-      $$(".topbar, main, .footer, .sticky-cta").forEach(el => (el.inert = true));
+      $$(".topbar, main, .footer, .sticky-cta, .wa-fab").forEach(el => (el.inert = true));
       fitWin();
     }
     goStep(n);
@@ -270,7 +270,7 @@
     if (win.hidden) return;
     win.hidden = true;
     document.documentElement.classList.remove("win-open");
-    $$(".topbar, main, .footer, .sticky-cta").forEach(el => (el.inert = false));
+    $$(".topbar, main, .footer, .sticky-cta, .wa-fab").forEach(el => (el.inert = false));
     if (opener && opener.focus) opener.focus({ preventScroll: true });
   }
   // Keep the window inside the part of the screen the phone keyboard leaves free
@@ -809,6 +809,20 @@
     ];
   }
 
+  /* The WhatsApp button: opens a small box with ready questions. Each one opens WhatsApp in a new window, so a half-filled order stays. */
+  function setupAsk() {
+    const box = $("#askBox"), num = C.WHATSAPP_NUMBER;
+    if (!num || !box.showModal) return;
+    $$("[data-ask-text]", box).forEach(a => {
+      a.href = `https://wa.me/${encodeURIComponent(num)}?text=${encodeURIComponent(a.dataset.askText)}`;
+      a.addEventListener("click", () => box.close());
+    });
+    $$("[data-ask], [data-ask-line]").forEach(b => (b.hidden = false));
+    $$("[data-ask]").forEach(b => b.addEventListener("click", () => box.showModal()));
+    $("#askClose").addEventListener("click", () => box.close());
+    box.addEventListener("click", e => e.target === box && box.close());   // a tap outside the box
+  }
+
   function setupContact() {
     const links = socialLinks();
     $("#contactTiles").innerHTML = links.map(([k, label, value, href]) => {
@@ -899,7 +913,7 @@
   setupForm();
   setupWin();
   setupSticky(); setupLoops();
-  setupContact();
+  setupContact(); setupAsk();
   setupReviews();
   }
 })();

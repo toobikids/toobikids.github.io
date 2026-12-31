@@ -562,3 +562,28 @@ details[open] > summary::after { content: "\2013"; }
 .unpaid b { display: block; font-size: .95rem; color: var(--navy); }
 .unpaid .btn { flex: none; min-height: 44px; padding: 0 18px; }
 .unpaid button { flex: none; width: 40px; height: 44px; border: 0; background: none; font-size: 1.4rem; line-height: 1; color: var(--navy); cursor: pointer; }
+
+/* WhatsApp: round button at the bottom right, beside the red button on phones, and the box with ready questions */
+.wa-fab { position: fixed; z-index: 16; right: 16px; bottom: calc(12px + env(safe-area-inset-bottom)); width: 54px; height: 54px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: #1FAF55; color: #fff; box-shadow: 0 6px 18px rgba(27, 39, 71, .28); cursor: pointer; }
+.wa-fab svg { width: 30px; fill: currentColor; }
+.wa-fab:hover, .ow-ask:hover { background: #1A9A4A; }
+.sticky-cta { right: 82px; }
+body:has(.unpaid) .wa-fab { bottom: calc(104px + env(safe-area-inset-bottom)); }
+.ow-ask { flex: none; width: 44px; height: 44px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 12px; background: #1FAF55; color: #fff; cursor: pointer; }
+.ow-ask svg { width: 24px; fill: currentColor; }
+.ow-ask + .ow-close { margin-left: -6px; }
+.ask-line { margin-top: 10px; font-size: .9rem; color: var(--ink); }
+.ask { width: min(420px, 100% - 32px); max-width: none; margin: auto auto calc(16px + env(safe-area-inset-bottom)); padding: 16px 16px 18px 20px; border: 0; border-radius: 22px; background: #fff; color: var(--navy); box-shadow: 0 16px 48px rgba(27, 39, 71, .3); }
+.ask::backdrop { background: rgba(27, 39, 71, .5); }
+.ask-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ask h2 { font-size: 1.3rem; }
+.ask > p { margin: 2px 4px 14px 0; font-size: .92rem; color: var(--ink); }
+.ask ul { display: grid; gap: 8px; margin-right: 4px; }
+.ask li a { display: flex; align-items: center; min-height: 54px; padding: 10px 16px; border-radius: 14px; background: #E6F6EC; font-weight: 600; line-height: 1.35; text-decoration: none; }
+.ask li a:hover { background: #D5EFDF; }
+@media (min-width: 640px) {
+  .wa-fab { right: 24px; bottom: 24px; width: 60px; height: 60px; }
+  .ask { margin: auto 24px 24px auto; }
+}
+.ow-step { white-space: nowrap; }
+@media (max-width: 359px) { #stepName { display: none; } }
