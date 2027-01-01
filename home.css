@@ -671,3 +671,37 @@ html[dir=rtl] input[type=tel],html[dir=rtl] input[type=email],html[dir=rtl] #chi
 html[dir=rtl] .screen,html[dir=rtl] .wipe,html[dir=rtl] .sum-who img{direction:ltr}
 html[dir=rtl] .big,html[dir=rtl] .price-now s,html[dir=rtl] .summary dd{direction:ltr;unicode-bidi:isolate}
 @media(max-width:639px){.topbar{gap:8px}.header-actions{gap:6px}.locale-control{padding:3px 5px}.locale-control select{max-width:75px}.hero-action .sample-shortcut{grid-column:1/-1;min-height:44px}.hero-action .btn{white-space:normal}.cta-t b{line-height:1.2}}
+
+/* Compact mobile purchase buttons, with a stable two-line hierarchy. */
+@media (max-width: 899px) {
+  .hero-action .btn.cta, .price-card .btn.cta {
+    min-height: 64px; padding: 10px 12px; gap: 10px;
+    border-radius: 14px; justify-content: flex-start;
+    box-shadow: 0 2px 0 #A11E1A; text-align: start;
+  }
+  .hero-action .btn.cta .cta-ic { width: 38px; height: 38px; border-radius: 10px; }
+  #heroUpload .cta-ic svg { width: 25px; height: 25px; display: block; }
+  .hero-action .btn.cta .cta-t, .price-card .btn.cta .cta-t { flex: 1; min-width: 0; gap: 4px; text-align: start; }
+  .hero-action .btn.cta .cta-t b, .price-card .btn.cta .cta-t b {
+    display: flex; flex-wrap: nowrap; justify-content: flex-start; align-items: center;
+    gap: 7px; font-size: clamp(.85rem, 3.9vw, 1rem); line-height: 1.2;
+  }
+  .cta-t b .cta-l { min-width: 0; }
+  .hero-action .btn.cta .cta-t i, .price-card .btn.cta .cta-t i, .sticky-cta.cta .cta-t i {
+    flex: none; white-space: nowrap; padding: 3px 7px; font-size: .65rem; line-height: 1.2;
+  }
+  .hero-action .btn.cta .cta-t small, .price-card .btn.cta .cta-t small { font-size: .75rem; line-height: 1.25; opacity: .94; }
+  .hero-action .sample-shortcut { min-height: 44px; padding: 8px 12px; border-radius: 12px; font-size: .9rem; }
+  .sticky-cta.cta {
+    min-height: 54px; padding: 7px 10px; gap: 8px;
+    border-radius: 14px; justify-content: flex-start; text-align: start;
+    box-shadow: 0 2px 0 #A11E1A, 0 5px 16px rgba(27,39,71,.2);
+  }
+  .sticky-cta.cta .cta-ic { width: 34px; height: 34px; border-radius: 9px; }
+  .sticky-cta.cta .cta-ic svg { width: 23px; height: 23px; }
+  .sticky-cta.cta .cta-t { flex: 1; min-width: 0; text-align: start; }
+  .sticky-cta.cta .cta-t b { flex-wrap: nowrap; gap: 6px; font-size: clamp(.78rem,3.5vw,.92rem); line-height: 1.2; }
+  .sticky-cta.cta .cta-t small { display: none; }
+  .hero-action .btn.cta:active, .price-card .btn.cta:active { transform: translateY(2px); box-shadow: none; }
+  .sticky-cta.cta:active:not(.hide) { transform: translateY(2px); }
+}
