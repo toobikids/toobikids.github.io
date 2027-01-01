@@ -78,8 +78,8 @@
       </div>
     </div>
     <div class="hero-action">
-      <label class="plate-field" for="heroName"><span>Type their name, see it in the picture</span>
-        <input id="heroName" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Their name" enterkeyhint="done"></label>
+      <label class="plate-field" for="heroName"><span>Type their name in English to see it in the picture</span>
+        <input id="heroName" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Name in English" aria-describedby="heroNameNote" enterkeyhint="done"><small id="heroNameNote" role="status" hidden></small></label>
       <button class="btn btn-pay cta" id="heroUpload" type="button"><span class="cta-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-toon"/></svg></span><span class="cta-t"><b><span class="cta-l upload-text">Photo to cartoon</span><i>Free</i></b><small>Add one photo of your child</small></span></button>
       <a class="btn btn-big" id="heroWait" data-wait="Birthday" target="_blank" rel="noopener" hidden>Tell me when it's ready</a>
       <p class="hero-price" id="heroSoon" hidden><span>Coming soon</span></p>
@@ -318,14 +318,14 @@
           <button type="button" id="photoChange">Change</button>
         </div>
         <label class="field">
-          <span>Child's first name</span>
-          <input type="text" name="childName" id="childName" enterkeyhint="next" maxlength="12" autocomplete="off" placeholder="e.g. Ayaan" required>
-          <small class="hint-row"><span class="hint-tip">This goes in the video, so check the spelling</span><span class="hint"><span id="nameCount">0</span>/12</span></small>
+          <span>Child's first name in English</span>
+          <input type="text" name="childName" id="childName" aria-describedby="childNameNote" enterkeyhint="next" maxlength="12" autocomplete="off" placeholder="e.g. Ayaan" required>
+          <small id="childNameNote" role="status" hidden></small><small class="hint-row"><span class="hint-tip">Check the spelling for the video</span><span class="hint"><span id="nameCount">0</span>/12</span></small>
         </label>
         <label class="field">
           <span>Your WhatsApp number</span>
-          <input type="tel" name="whatsapp" id="whatsapp" enterkeyhint="next" inputmode="tel" autocomplete="tel" placeholder="+91 98765 43210" required>
-          <small class="hint-tip">We send the video here</small>
+          <input type="tel" name="whatsapp" id="whatsapp" enterkeyhint="next" inputmode="tel" autocomplete="tel" dir="ltr" aria-describedby="phoneHint" placeholder="+ country code and number" required>
+          <small id="phoneHint" class="hint-tip">We send the video here</small>
         </label>
         <label class="field">
           <span>Your email</span>
@@ -418,6 +418,6 @@
 <script src="config.js?v=17"></script>
 <script src="content.js?v=10"></script>
 <script src="pixel.js?v=4"></script>
-<script src="app.js?v=41"></script>
+<script src="app.js?v=42"></script>
 </body>
 </html>

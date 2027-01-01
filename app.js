@@ -32,9 +32,22 @@
     try { placeSeen(String((await (await fetch("/where", { cache: "no-store" })).json()).state || "")); } catch (e) {}
     show();
   }
+  let uaePhone = false;
+  function phoneHint(place) {
+    uaePhone = place === "Outside India (AE)";
+    if (!place) {
+      try { uaePhone = Intl.DateTimeFormat().resolvedOptions().timeZone === "Asia/Dubai"; } catch (e) {}
+    }
+    const india = !uaePhone && state.home === "india";
+    $("#whatsapp").placeholder = uaePhone ? "+971 50 123 4567" : india ? "+91 98765 43210" : "+ country code and number";
+    $("#phoneHint").textContent = uaePhone ? "UAE: 050 or +971 50. Elsewhere, include + country code." : "We send the video here";
+  }
   function placeSeen(place) {
-    if (!/^Outside India/.test(place) || state.home !== "india") return;
-    state.home = "intl"; setMarket("intl");
+    const abroad = /^Outside India/.test(place) && state.home === "india";
+    if (abroad) state.home = "intl";
+    if (place) phoneHint(place);
+    if (!abroad) return;
+    setMarket("intl");
     if (state.step === 4) renderSummary();
   }
   const m = () => C.MARKETS[state.market];
@@ -306,6 +319,7 @@
     if (state.free && state.free.link) openStep(3);          // came from the link in our WhatsApp message
   }
 
+  const validName = name => /^[A-Za-z][A-Za-z .'-]*$/.test(name);
   const cleanName = () => $("#childName").value.trim().replace(/\s+/g, " ");
   /* ---------- WhatsApp number: the right count of digits for its country ----------
      code: [name, fewest digits, most digits after the code, what a mobile starts with] */
@@ -321,13 +335,16 @@
   };
   // -> { digits: "919876543210", show: "+91 9876543210" } or { error: "..." }
   function readPhone() {
-    const raw = $("#whatsapp").value.trim();
+    const raw = $("#whatsapp").value.replace(/[\u200e\u200f\u061c]/g, "")
+      .replace(/[٠-٩۰-۹]/g, ch => String(ch.charCodeAt(0) & 15)).trim();
     let d = raw.replace(/\D/g, "");
     if (!d) return { error: "Please type your WhatsApp number." };
     if (/[^\d\s()+.\-]/.test(raw)) return { error: "Please use only digits in the WhatsApp number." };
     const abroad = /^(\+|00)/.test(raw);
     d = abroad ? d.replace(/^00/, "") : d;
-    if (!abroad && state.home === "india") {
+    if (uaePhone && !abroad && /^0?5[0-9]{8}$/.test(d)) {
+      d = "971" + d.slice(-9);
+    } else if (!abroad && state.home === "india") {
       // Indian parents type 10 digits, sometimes with 0 or 91 in front
       d = "91" + (d.length === 12 && d.startsWith("91") ? d.slice(2) : d.replace(/^0/, ""));
     }
@@ -429,7 +446,7 @@
     if (step === 2) {
       clearDetails();
       const name = cleanName();
-      if (!name || !/^[A-Za-z][A-Za-z .'-]*$/.test(name)) return detailsError($("#childName"), { error: "Please type your child's name in English letters (A–Z)." });
+      if (!validName(name)) return detailsError($("#childName"), { error: "Please type your child's name in English letters (A–Z)." });
       const ph = readPhone();
       if (ph.error) return detailsError($("#whatsapp"), ph);
       const em = readEmail();
@@ -1066,7 +1083,13 @@
 
   /* ---------- Number plate: the car carries the name the parent types ---------- */
   function setPlates(name) {
-    const n = (name || "").toUpperCase().slice(0, 12);
+    const invalid = name && !validName(name);
+    for (const id of ["heroNameNote", "childNameNote"]) {
+      const note = $("#" + id);
+      note.hidden = !invalid;
+      note.textContent = invalid ? "Use English letters, e.g. Zoya." : "";
+    }
+    const n = invalid ? "" : (name || "").toUpperCase().slice(0, 12);
     $$("[data-name]").forEach(el => (el.textContent = n));
     $$("[data-plate]").forEach(t => {
       t.textContent = n;
@@ -1085,7 +1108,6 @@
       : setInterval(() => { if (!document.hidden && !hero.value && !field.value) setPlates(names[i = (i + 1) % names.length]); }, 2600);
     const typed = (from, to) => {
       clearInterval(timer);
-      from.value = from.value.replace(/[^A-Za-z .'-]/g, "");
       to.value = from.value;
       $("#nameCount").textContent = cleanName().length;
       setPlates(cleanName());
@@ -1104,6 +1126,7 @@
     resumeOrder();
   setupPlate();
   renderPrices();
+  phoneHint("");
   checkPlace();
   setupWipe();
   setupPicks();
