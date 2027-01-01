@@ -22,8 +22,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/n/hero-m.webp" media="(max-width: 639px)" fetchpriority="high">
-  <link rel="stylesheet" href="home.css?v=17">
+  <link rel="stylesheet" href="home.css?v=18">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://toobikids.com/#site", "name": "Toobi Kids", "alternateName": "Toobi", "url": "https://toobikids.com/"}, {"@type": "Organization", "@id": "https://toobikids.com/#brand", "name": "Toobi Kids", "alternateName": "Toobi", "url": "https://toobikids.com/", "logo": "https://toobikids.com/assets/keyart.jpg", "description": "Turn your child's photo into a cartoon video with their face and their name in it. Add a photo, type the name, and get the video on WhatsApp."}]}</script>
+<link rel="stylesheet" href="locale.css?v=1">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-toon" viewBox="0 0 32 32"><path d="M20 5H8.500A4.500 4.500 0 0 0 4 9.500v14A4.500 4.500 0 0 0 8.500 28h14a4.500 4.500 0 0 0 4.500-4.500V14" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/><circle cx="11.700" cy="15" r="1.800" fill="currentColor"/><circle cx="19.300" cy="15" r="1.800" fill="currentColor"/><path d="M10.800 19.800c1.300 2 3 2.900 4.700 2.900s3.400-.9 4.700-2.900" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/><path class="spark" d="M26 1.500c.5 3 1.500 4 4.500 4.500-3 .5-4 1.500-4.500 4.500-.5-3-1.500-4-4.500-4.500 3-.5 4-1.500 4.500-4.500z" fill="#F2A900"/></symbol></svg>
@@ -46,7 +47,7 @@
 <header class="topbar">
   <a class="logo" href="#top" aria-label="Toobi home"><img src="assets/toobi-logo.svg" alt="toobi" width="96" height="34"></a>
   <nav class="topnav" aria-label="On this page"><a href="#stories">Videos</a><a href="#sample">Watch a sample</a><a href="#pricing">Price</a><a href="#faq">Questions</a></nav>
-  <a class="btn btn-small" href="#order">Start</a>
+  <div class="header-actions"><label class="locale-control"><span aria-hidden="true">🌐</span><select data-language aria-label="Language"><option value="en">English</option><option value="ar">العربية</option><option value="hi">हिन्दी</option></select></label><a class="btn btn-small" href="#order">Start</a></div>
 </header>
 
 <main id="top">
@@ -55,7 +56,7 @@
   <section class="hero" id="hero" data-world="all">
     <div class="hero-copy">
       <h1>Your child is the star of the cartoon</h1>
-      <p class="lead">Add one photo. Preview your child’s cartoon for free or order the full video right away.</p>
+      <p class="lead">Turn one photo into a personalised 2-minute A to Z adventure. See your child as the star before you order.</p>
     </div>
     <div class="stage">
       <div class="screen">
@@ -80,41 +81,11 @@
     <div class="hero-action">
       <label class="plate-field" for="heroName"><span>Type their name in English to see it in the picture</span>
         <input id="heroName" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Name in English" aria-describedby="heroNameNote" enterkeyhint="done"><small id="heroNameNote" role="status" hidden></small></label>
-      <button class="btn btn-pay cta" id="heroUpload" type="button"><span class="cta-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-toon"/></svg></span><span class="cta-t"><b><span class="cta-l upload-text">Photo to cartoon</span><i>Free</i></b><small>Add one photo of your child</small></span></button>
+      <button class="btn btn-pay cta" id="heroUpload" type="button"><span class="cta-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-toon"/></svg></span><span class="cta-t"><b><span class="cta-l upload-text">Video character preview</span><i>Free</i></b><small>See a preview image before ordering</small></span></button>
+      <a class="btn sample-shortcut" href="#sample"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg><span>Watch sample video</span></a>
       <a class="btn btn-big" id="heroWait" data-wait="Birthday" target="_blank" rel="noopener" hidden>Tell me when it's ready</a>
       <p class="hero-price" id="heroSoon" hidden><span>Coming soon</span></p>
       <ul class="trust"><li>No payment to see it</li><li>Photo deleted in 7 days</li></ul>
-    </div>
-  </section>
-
-  <!-- PHOTO TO CARTOON -->
-  <section class="magic" id="magic">
-    <div class="panel-in magic-in">
-      <div class="magic-copy">
-        <h2>You will know that smile</h2>
-        <p class="section-sub">We turn your photo into a cartoon that still looks like your child. Slide to see it.</p>
-        <a class="btn btn-pay cta" href="#order"><span class="cta-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-toon"/></svg></span><span class="cta-t"><b><span class="cta-l">Photo to cartoon</span><i>Free</i></b><small>Add one photo of your child</small></span></a>
-      </div>
-      <div class="wipe" id="wipe" style="--x:50%">
-        <img srcset="assets/n/slide-cartoon2-s.webp 720w, assets/n/slide-cartoon2.webp 1080w" sizes="(max-width: 639px) 240px, 540px" src="assets/n/slide-cartoon2.webp" alt="The same boy as a cartoon in a sunny garden" width="1080" height="1350" loading="lazy">
-        <img class="wipe-top" srcset="assets/n/slide-photo-s.webp 720w, assets/n/slide-photo.webp 1080w" sizes="(max-width: 639px) 240px, 540px" src="assets/n/slide-photo.webp" alt="A photo of a smiling boy" width="1080" height="1350" loading="lazy">
-        <span class="wipe-line" aria-hidden="true"></span><span class="wipe-tag" aria-hidden="true">Photo</span><span class="wipe-tag wt-r" aria-hidden="true">Cartoon</span>
-        <input type="range" min="0" max="100" value="50" aria-label="Slide between the photo and the cartoon">
-      </div>
-    </div>
-  </section>
-
-  <!-- THE VIDEOS -->
-  <section class="section stories" id="stories">
-    <h2>Which story is theirs?</h2>
-    <p class="section-sub">Every video has your child's face and name.</p>
-    <div class="story-grid">
-      <article class="story s-az"><img srcset="assets/n/card-az-s.webp 760w, assets/n/card-az.webp 1200w" sizes="(max-width: 639px) 250px, 740px" src="assets/n/card-az.webp" alt="The cartoon boy waves at an octopus on the beach, beside a big letter O" width="1200" height="675" loading="lazy">
-        <div><h3>A to Z Ride</h3><p>They drive a little red car and meet an animal or a surprise at every letter.</p><a class="btn btn-pay cta btn-buy" href="#order"><span class="cta-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-toon"/></svg></span><span class="cta-t"><b><span class="cta-l">Photo to cartoon</span><i>Free</i></b><small>Add one photo of your child</small></span></a></div></article>
-      <article class="story s-birthday"><img srcset="assets/n/card-birthday-s.webp 420w, assets/n/card-birthday.webp 820w" sizes="(max-width: 639px) 140px, 600px" src="assets/n/card-birthday.webp" alt="The cartoon boy with a friendly dragon and a tiny flame" width="820" height="656" loading="lazy">
-        <div><h3>Birthday Adventure</h3><p>A gift box opens, and a dragon takes them to a mountain made of cake.</p><p class="soon">Coming soon</p><a class="btn btn-light" data-wait="Birthday" target="_blank" rel="noopener">Tell me when it's ready</a></div></article>
-      <article class="story s-hero"><img srcset="assets/n/card-hero-s.webp 420w, assets/n/card-hero.webp 900w" sizes="(max-width: 639px) 140px, 600px" src="assets/n/card-hero.webp" alt="The cartoon boy as a superhero hugging a kitten" width="900" height="720" loading="lazy">
-        <div><h3>Superhero Rescue</h3><p>They put on the cape and save a kitten in trouble.</p><p class="soon">Coming soon</p><a class="btn btn-light" data-wait="Superhero" target="_blank" rel="noopener">Tell me when it's ready</a></div></article>
     </div>
   </section>
 
@@ -138,6 +109,36 @@
     </ul>
   </section>
 
+  <!-- PHOTO TO CARTOON -->
+  <section class="magic" id="magic">
+    <div class="panel-in magic-in">
+      <div class="magic-copy">
+        <h2>You will know that smile</h2>
+        <p class="section-sub">We turn your photo into a cartoon that still looks like your child. Slide to see it.</p>
+      </div>
+      <div class="wipe" id="wipe" style="--x:50%">
+        <img srcset="assets/n/slide-cartoon2-s.webp 720w, assets/n/slide-cartoon2.webp 1080w" sizes="(max-width: 639px) 240px, 540px" src="assets/n/slide-cartoon2.webp" alt="The same boy as a cartoon in a sunny garden" width="1080" height="1350" loading="lazy">
+        <img class="wipe-top" srcset="assets/n/slide-photo-s.webp 720w, assets/n/slide-photo.webp 1080w" sizes="(max-width: 639px) 240px, 540px" src="assets/n/slide-photo.webp" alt="A photo of a smiling boy" width="1080" height="1350" loading="lazy">
+        <span class="wipe-line" aria-hidden="true"></span><span class="wipe-tag" aria-hidden="true">Photo</span><span class="wipe-tag wt-r" aria-hidden="true">Cartoon</span>
+        <input type="range" min="0" max="100" value="50" aria-label="Slide between the photo and the cartoon">
+      </div>
+    </div>
+  </section>
+
+  <!-- THE VIDEOS -->
+  <section class="section stories" id="stories">
+    <h2>Which story is theirs?</h2>
+    <p class="section-sub">Every video has your child's face and name.</p>
+    <div class="story-grid">
+      <article class="story s-az"><img srcset="assets/n/card-az-s.webp 760w, assets/n/card-az.webp 1200w" sizes="(max-width: 639px) 250px, 740px" src="assets/n/card-az.webp" alt="The cartoon boy waves at an octopus on the beach, beside a big letter O" width="1200" height="675" loading="lazy">
+        <div><h3>A to Z Ride</h3><p>They drive a little red car and meet an animal or a surprise at every letter.</p><a class="btn btn-pay btn-buy" href="#order">Select this story</a></div></article>
+      <article class="story s-birthday"><img srcset="assets/n/card-birthday-s.webp 420w, assets/n/card-birthday.webp 820w" sizes="(max-width: 639px) 140px, 600px" src="assets/n/card-birthday.webp" alt="The cartoon boy with a friendly dragon and a tiny flame" width="820" height="656" loading="lazy">
+        <div><h3>Birthday Adventure</h3><p>A gift box opens, and a dragon takes them to a mountain made of cake.</p><p class="soon">Coming soon</p><a class="btn btn-light" data-wait="Birthday" target="_blank" rel="noopener">Tell me when it's ready</a></div></article>
+      <article class="story s-hero"><img srcset="assets/n/card-hero-s.webp 420w, assets/n/card-hero.webp 900w" sizes="(max-width: 639px) 140px, 600px" src="assets/n/card-hero.webp" alt="The cartoon boy as a superhero hugging a kitten" width="900" height="720" loading="lazy">
+        <div><h3>Superhero Rescue</h3><p>They put on the cape and save a kitten in trouble.</p><p class="soon">Coming soon</p><a class="btn btn-light" data-wait="Superhero" target="_blank" rel="noopener">Tell me when it's ready</a></div></article>
+    </div>
+  </section>
+
   <!-- HOW IT WORKS -->
   <section class="watch" id="watch"><div class="wrap">
     <div class="watch-top">
@@ -148,7 +149,6 @@
           <li><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><span>Their name on the little red car</span></li>
           <li><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><span>Yours to keep and watch again</span></li>
         </ul>
-        <a class="btn btn-pay cta" href="#order"><span class="cta-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-toon"/></svg></span><span class="cta-t"><b><span class="cta-l">Photo to cartoon</span><i>Free</i></b><small>Add one photo of your child</small></span></a>
       </div>
       <video data-loop muted loop playsinline preload="none" data-poster="assets/n/w-tv.webp" data-src="assets/n/w-tv.mp4" width="1080" height="1350" aria-label="A boy points at his cartoon self on the TV and smiles"></video>
     </div>
@@ -167,12 +167,11 @@
           <i class="how-badge"><svg viewBox="0 0 24 24"><path d="M6 9.500a1.500 1.500 0 0 1 1.500-1.500H9l1-1.500h4l1 1.500h1.500A1.500 1.500 0 0 1 18 9.500v6a1.500 1.500 0 0 1-1.500 1.500h-9A1.500 1.500 0 0 1 6 15.500z" fill="#fff"/><circle cx="12" cy="12.500" r="2.300" fill="#F27D3A"/></svg></i></div>
         <div class="hs-t"><b>Upload their photo</b><span>One clear photo from your phone.</span></div></li>
       <li class="hs-2"><div class="how-pic" aria-hidden="true"><img class="how-photo" src="assets/n/slide-cartoon2-s.webp" alt="" width="720" height="900" loading="lazy"><span class="how-badge"><svg viewBox="0 0 32 32"><path d="M14 5c1.300 7.500 3.800 10 11.300 11.300C17.800 17.600 15.300 20 14 27.500 12.700 20 10.200 17.600 2.700 16.300 10.200 15 12.700 12.500 14 5z" fill="#fff"/><path d="M25 3c.5 3 1.500 4 4.500 4.500-3 .5-4 1.500-4.500 4.500-.5-3-1.500-4-4.500-4.500 3-.5 4-1.500 4.500-4.500z" fill="#FFD449"/></svg></span></div>
-        <div class="hs-t"><b>See the cartoon, free</b><span>Or skip the preview and order the video.</span></div></li>
+        <div class="hs-t"><b>See their video character, free</b><span>Or skip the preview and order the video.</span></div></li>
       <li class="hs-3"><div class="how-pic" aria-hidden="true"><div class="how-phone"><img src="assets/n/slide-cartoon2-s.webp" alt="" width="720" height="900" loading="lazy"><svg viewBox="0 0 24 24"><path d="M9 6.500l8.500 5.500L9 17.500z" fill="#D8322D"/></svg></div>
           <i class="how-badge"><svg class="wa" viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.700z"/><path d="M9 9c0 3 3 6 6 6l1-1.500-2-1-1 1c-1-.5-2-1.500-2.500-2.500l1-1-1-2z"/></svg></i></div>
         <div class="hs-t"><b>Get the video on WhatsApp</b><span>Pay only if you want the full video.</span></div></li>
     </ol>
-    <a class="btn btn-pay cta" href="#order"><span class="cta-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-toon"/></svg></span><span class="cta-t"><b><span class="cta-l">Photo to cartoon</span><i>Free</i></b><small>Add one photo of your child</small></span></a>
   </section>
 
   <!-- PRICE -->
@@ -249,7 +248,7 @@
 
   <section class="last">
     <img srcset="assets/n/last-s.webp 800w, assets/n/last.webp 1600w" sizes="(max-width: 639px) 260px, 100vw" src="assets/n/last.webp" alt="The cartoon boy in a crown, driving his red car" width="1600" height="900" loading="lazy">
-    <div class="last-copy"><h2>Now make it your child</h2><a class="btn btn-pay cta" href="#order"><span class="cta-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-toon"/></svg></span><span class="cta-t"><b><span class="cta-l">Photo to cartoon</span><i>Free</i></b><small>Add one photo of your child</small></span></a></div>
+    <div class="last-copy"><h2>Now make it your child</h2><a class="btn btn-pay" href="#order">Create your child’s video</a></div>
   </section>
 </main>
 
@@ -341,7 +340,7 @@
           <div class="row order-choices">
             <button class="btn btn-ghost" type="button" data-back id="detailsBack">Back</button>
             <div class="order-paths">
-              <button class="btn" type="button" data-next id="detailsNext">Preview cartoon <i class="free-pill">Free</i></button>
+              <button class="btn" type="button" data-next id="detailsNext">Preview video character <i class="free-pill">Free</i></button>
               <button class="btn btn-pay" type="button" id="directVideo">Order video directly</button>
             </div>
           </div>
@@ -350,14 +349,14 @@
 
       <!-- Step 3: the free cartoon (app.js, "Free cartoon") -->
       <fieldset class="panel" data-step="3" hidden>
-        <legend id="freeTitle">Making the cartoon</legend>
+        <legend id="freeTitle">Making your video preview</legend>
         <div class="free" id="free" data-is="making">
           <div class="free-pic">
             <img id="freePhoto" alt="">
             <img id="freeImg" alt="" hidden>
             <span class="free-tag">Free</span>
           </div>
-          <div class="free-bar" role="progressbar" aria-label="Making the cartoon" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+          <div class="free-bar" role="progressbar" aria-label="Making your video preview" aria-valuemin="0" aria-valuemax="100"><i></i></div>
           <p class="free-text" id="freeText" role="status"></p>
           <button class="btn btn-pay" type="button" id="freeRetry" hidden>Try again</button>
         </div>
@@ -408,16 +407,18 @@
   <p>Pick one and WhatsApp opens with the message typed for you.</p>
   <ul>
     <li><a data-ask-text="Hi Toobi! Please send me a demo video." target="_blank" rel="noopener">Send me a demo video</a></li>
-    <li><a data-ask-text="Hi Toobi! I'd like to see my child as a cartoon before I order. Can I send you a photo?" target="_blank" rel="noopener">Show me my child as a cartoon first</a></li>
+    <li><a data-ask-text="Hi Toobi! I'd like to see my child as a cartoon before I order. Can I send you a photo?" target="_blank" rel="noopener">Show me a video character preview first</a></li>
     <li><a data-ask-text="Hi Toobi! I have a question about the video." target="_blank" rel="noopener">I have a question</a></li>
   </ul>
 </dialog>
 
-<a class="sticky-cta btn-pay cta hide" id="stickyCta" href="#order"><span class="cta-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-toon"/></svg></span><span class="cta-t"><b><span class="cta-l sticky-text">Photo to cartoon</span><i>Free</i></b><small>Add one photo of your child</small></span></a>
+<a class="sticky-cta btn-pay cta hide" id="stickyCta" href="#order"><span class="cta-ic"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-toon"/></svg></span><span class="cta-t"><b><span class="cta-l sticky-text">Video character preview</span><i>Free</i></b><small>See a preview image before ordering</small></span></a>
 
 <script src="config.js?v=17"></script>
-<script src="content.js?v=10"></script>
+<script src="content.js?v=11"></script>
 <script src="pixel.js?v=4"></script>
-<script src="app.js?v=42"></script>
+<script src="app.js?v=43"></script>
+<script src="locale-data.js?v=1"></script>
+<script src="locale.js?v=1"></script>
 </body>
 </html>

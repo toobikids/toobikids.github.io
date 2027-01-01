@@ -30,7 +30,7 @@ window.contentReady = (async () => {
   if (Array.isArray(h.plate_names) && h.plate_names.length) {
     window.PLATE_NAMES = h.plate_names.map(n => String(n).toUpperCase().slice(0, 10));
   }
-  text(".upload-text", h.button_title);
+  text(".upload-text", h.button_title === "Photo to cartoon" ? "Video character preview" : h.button_title);
 
   /* ---------- How it works ---------- */
   const watch = S.watch || {};
@@ -112,7 +112,7 @@ window.contentReady = (async () => {
   /* ---------- Footer ---------- */
   const ft = S.footer || {};
   text(".foot-tag", ft.tagline);
-  text("#stickyCta .sticky-text", ft.sticky_button);
+  text("#stickyCta .sticky-text", ft.sticky_button === "Photo to cartoon" ? "Video character preview" : ft.sticky_button);
 
   /* ---------- Section order + show/hide ---------- */
   if (Array.isArray(S.layout) && S.layout.length) {

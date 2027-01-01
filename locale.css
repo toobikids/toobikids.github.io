@@ -1,0 +1,7 @@
+.locale-control{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border:1px solid #d9dce5;border-radius:10px;background:#fff;color:#233953;font-size:.84rem}
+.locale-control select{border:0;background:transparent;color:inherit;font:inherit;font-weight:700;min-height:32px;max-width:86px}
+.locale-secondary{margin:8px;align-self:center}
+body>.locale-secondary{display:flex;width:max-content;margin-inline:auto;margin-top:12px}
+html[dir=rtl] body{direction:rtl}
+html[dir=rtl] .legal{text-align:start}
+html[dir=rtl] input[type=tel],html[dir=rtl] input[type=email]{direction:ltr}

@@ -1,15 +1,15 @@
 {
   "layout": [
     {
+      "section": "sample",
+      "show": true
+    },
+    {
       "section": "how",
       "show": true
     },
     {
       "section": "magic",
-      "show": true
-    },
-    {
-      "section": "sample",
       "show": true
     },
     {
@@ -47,8 +47,8 @@
   ],
   "hero": {
     "title": "Your child is the star of the cartoon",
-    "lead": "Add one photo and see your child as a cartoon, free. Love it? We make the whole video.",
-    "button_title": "Photo to cartoon",
+    "lead": "Turn one photo into a personalised 2-minute A to Z adventure. See your child as the star before you order.",
+    "button_title": "Video character preview",
     "plate_names": [
       "AYAAN",
       "AARAV",
@@ -115,8 +115,8 @@
         "text": "One clear photo from your phone."
       },
       {
-        "title": "See the cartoon, free",
-        "text": "No payment to look."
+        "title": "See their video character, free",
+        "text": "Or skip the preview and order the video."
       },
       {
         "title": "Get the video on WhatsApp",
@@ -340,6 +340,6 @@
   },
   "footer": {
     "tagline": "Little hero. Big adventure.",
-    "sticky_button": "Photo to cartoon"
+    "sticky_button": "Video character preview"
   }
 }

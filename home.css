@@ -655,3 +655,19 @@ body:has(.unpaid) .wa-fab { bottom: calc(104px + env(safe-area-inset-bottom)); }
   .cta-t small { font-size: .78rem; }
   .sticky-cta .cta-t small { display: none; }
 }
+
+/* Localised header and the sample shortcut */
+.header-actions{display:flex;align-items:center;gap:10px;flex:none}
+.locale-control{display:flex;align-items:center;gap:4px;padding:5px 7px;border:1px solid var(--line);border-radius:10px;background:white;font-size:.84rem}
+.locale-control select{border:0;background:transparent;color:inherit;font:inherit;font-weight:700;max-width:86px;min-height:32px}
+.sample-shortcut{display:flex;justify-content:center;align-items:center;gap:7px;border:1px solid #233953;background:#fff;color:#233953;border-radius:14px;min-height:44px;text-decoration:none;font-size:.95rem;font-weight:700}
+.sample-shortcut svg{width:20px;height:20px;flex:none}
+#sample{scroll-margin-top:80px}
+.btn.cta,.sticky-cta.cta{white-space:normal}
+.cta-t b{flex-wrap:wrap}
+html[dir=rtl] .topnav{margin-left:0;margin-right:auto}
+html[dir=rtl] .cta-t,html[dir=rtl] .btn.cta{text-align:right}
+html[dir=rtl] input[type=tel],html[dir=rtl] input[type=email],html[dir=rtl] #childName,html[dir=rtl] #heroName{direction:ltr;text-align:left}
+html[dir=rtl] .screen,html[dir=rtl] .wipe,html[dir=rtl] .sum-who img{direction:ltr}
+html[dir=rtl] .big,html[dir=rtl] .price-now s,html[dir=rtl] .summary dd{direction:ltr;unicode-bidi:isolate}
+@media(max-width:639px){.topbar{gap:8px}.header-actions{gap:6px}.locale-control{padding:3px 5px}.locale-control select{max-width:75px}.hero-action .sample-shortcut{grid-column:1/-1;min-height:44px}.hero-action .btn{white-space:normal}.cta-t b{line-height:1.2}}

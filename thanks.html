@@ -68,6 +68,7 @@
     .must-card .btn-wa { margin-top: 20px; }
     .must-count { min-height: 1.500em; font-size: .9rem; text-align: center; }
   </style>
+<link rel="stylesheet" href="locale.css?v=1">
 </head>
 <body>
   <!-- Payment pages redirect here after success: thanks.html?order=TB-1042 -->
@@ -160,7 +161,7 @@
         }
         const mins = Math.max(5, 30 - Math.floor(gone / 5) * 5);
         num.firstElementChild.textContent = mins;
-        text.lastChild.textContent = text.lastChild.textContent.replace(/about \d+ minutes/, "about " + mins + " minutes");
+        text.lastChild.textContent = (window.toobiOriginalText ? window.toobiOriginalText(text.lastChild) : text.lastChild.textContent).replace(/about \d+ minutes/, "about " + mins + " minutes");
       };
       etaTick(); setInterval(etaTick, 30000);
       document.addEventListener("visibilitychange", etaTick);
@@ -255,5 +256,7 @@
       requestAnimationFrame(tick);
     })();
   </script>
+<script src="locale-data.js?v=1"></script>
+<script src="locale.js?v=1"></script>
 </body>
 </html>

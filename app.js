@@ -86,8 +86,8 @@
       <p class="price-now"><span class="big">${fmt(mk, price())}</span>${live ? `<s>${fmt(mk, mk.was)}</s><em>You save ${fmt(mk, mk.was - price())}</em>` : ""}</p>${live ? `
       <p class="offer">New Year offer till ${day}</p>` : ""}
       <ul>${(C.PRICE_FEATURES || DEFAULT_FEATURES).map(f => `<li>${esc(f)}</li>`).join("")}</ul>
-      <a class="btn btn-pay cta btn-block" href="#order">${$("#stickyCta").innerHTML.replace(" sticky-text", "")}</a>
-      <p class="price-free">${ready() ? "You have seen the cartoon. Now the whole video." : "See the cartoon first. Pay only if you want the video."}</p>
+      <a class="btn btn-pay cta btn-block" href="#order"><span class="cta-t"><b><span class="cta-l">Video character preview</span><i>Free</i></b><small>See a preview image before ordering</small></span></a>
+      <p class="price-free">${ready() ? "Your preview is ready. Now bring the whole video to life." : "Preview your child’s video character first. Pay only if you want the video."}</p>
 `;
     // The offer ends while the page is open: show the new price at once
     const left = offerEnd().getTime() - Date.now();
@@ -766,7 +766,7 @@
      second cartoon can be made: anything else is done by us on WhatsApp. The secret key of the cartoon and the details stay on this phone
      for 6 days, so the form fills itself. The photo and the picture are never stored here: the picture is fetched again with the key. */
   const FREE = "toobiFree", FREE_DAYS = 6;
-  let toPay = false;                                          // "Make their video" was tapped, but the number is still missing
+  let toPay = false;                                          // "Create their video" was tapped, but the number is still missing
   const locked = () => !!state.free;                          // a cartoon is being made or is there
   const ready = () => !!(state.free && state.free.image);
   function lastFree() {
@@ -877,7 +877,7 @@
         const t = (Date.now() - state.free.at) / 1000, v = Math.round(96 * (1 - Math.exp(-t / 40)));
         $("i", bar).style.width = v + "%"; bar.setAttribute("aria-valuenow", v);
         const line = LINES[Math.min(LINES.length - 1, Math.floor(t / 14))] + " It takes 1 to 2 minutes.";
-        if ($("#freeText").textContent !== line) text(line);
+        if (!$("#freeText").firstChild || (window.toobiOriginalText ? window.toobiOriginalText($("#freeText").firstChild) : $("#freeText").textContent) !== line) text(line);
       };
       go(); barTimer = setInterval(() => (locked() && !ready() ? go() : clearInterval(barTimer)), 500);
       $("#freeHelp").textContent = "Any question?";
@@ -902,15 +902,15 @@
     $("#photoChange").textContent = l ? "WhatsApp" : "Change";
     $("#detailsBack").hidden = l;
     $("#directVideo").hidden = l && (toPay || !state.photo);
-    $("#detailsNext").innerHTML = l ? (toPay ? "Continue to checkout" : "View cartoon") : 'Preview cartoon <i class="free-pill">Free</i>';
+    $("#detailsNext").innerHTML = l ? (toPay ? "Continue to checkout" : "View video preview") : 'Preview video character <i class="free-pill">Free</i>';
     const e = $('[data-for="details"]');
     if (e.dataset.keep) { delete e.dataset.keep; } else clearDetails();
   }
   function freeButtons() {
     document.documentElement.classList.toggle("has-toon", ready());      // hides "Free" and the small line
     $$(".cta-l").forEach(el => {
-      if (!el.dataset.was) el.dataset.was = el.textContent;
-      el.textContent = ready() ? "Make their video" : el.dataset.was;
+      if (!el.dataset.was) el.dataset.was = "Video character preview";
+      el.textContent = ready() ? "Create their video" : el.dataset.was;
     });
   }
 
@@ -998,7 +998,7 @@
   function setupSticky() {
     const cta = $("#stickyCta");
     // Hidden only while the order card, the price or the last button can be seen
-    const watch = [$(".hero-action"), $("#pricing"), $(".last")];
+    const watch = [$(".hero-action"), $("#sample"), $("#pricing"), $("#stories"), $(".last")];
     const seen = new Set();
     const io = new IntersectionObserver(entries => {
       entries.forEach(en => (en.isIntersecting ? seen.add(en.target) : seen.delete(en.target)));
