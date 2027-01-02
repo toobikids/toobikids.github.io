@@ -86,8 +86,8 @@
       <p class="price-now"><span class="big">${fmt(mk, price())}</span>${live ? `<s>${fmt(mk, mk.was)}</s><em>You save ${fmt(mk, mk.was - price())}</em>` : ""}</p>${live ? `
       <p class="offer">New Year offer till ${day}</p>` : ""}
       <ul>${(C.PRICE_FEATURES || DEFAULT_FEATURES).map(f => `<li>${esc(f)}</li>`).join("")}</ul>
-      <a class="btn btn-pay cta btn-block" href="#order"><span class="cta-t"><b><span class="cta-l">Video character preview</span><i>Free</i></b><small>See a preview image before ordering</small></span></a>
-      <p class="price-free">${ready() ? "Your preview is ready. Now bring the whole video to life." : "Preview your child’s video character first. Pay only if you want the video."}</p>
+      <a class="btn btn-pay btn-block" href="#order">Order now</a>
+      <p class="price-free">${ready() ? "Your preview is ready. Now bring the whole video to life." : "Preview your child’s video character for free, or order the full video directly."}</p>
 `;
     // The offer ends while the page is open: show the new price at once
     const left = offerEnd().getTime() - Date.now();
@@ -538,7 +538,7 @@
         consentAt: new Date().toISOString(),
         state: homeState,
         from: window.toobiFrom || "", // which ad or site brought the parent (pixel.js)
-        ...(ready() ? { preview: { key: state.free.key } } : { photo: state.photo }), // the photo of the free cartoon is with us already
+        ...(ready() ? { preview: { key: state.free.key } } : { photo: state.photo, ...(locked() ? { pendingPreview: { key: state.free.key } } : {}) }), // keep the pending preview linked to the order
       };
 
       // The thanks page greets the child by name. Only the name is kept, never the photo.
@@ -585,7 +585,7 @@
 
   /* Outside India: the payment page of the order just saved, so a second tap on Pay never saves the order twice */
   let openPay = null;
-  const payKey = o => [o.childName, o.whatsapp, o.email, o.preview ? o.preview.key : o.photo].join("|");
+  const payKey = o => [o.childName, o.whatsapp, o.email, state.photo || (o.preview ? o.preview.key : o.pendingPreview ? o.pendingPreview.key : o.photo)].join("|");
   const isPayPage = u => { try { const x = new URL(u); return x.protocol === "https:" && /(^|\.)dodopayments\.com$/.test(x.hostname); } catch (err) { return false; } };
 
   /* Speed: at the last step the server makes an order number and a Razorpay order in advance (no personal data is
@@ -859,7 +859,8 @@
     $("#freeRetry").hidden = !(is === "none" && state.none.why === "failed");
     $("#freePhoto").hidden = is !== "making" || !state.photo; if (state.photo) $("#freePhoto").src = state.photo;
     $("#freeImg").hidden = is !== "ready";
-    $("#freeNext").hidden = is === "making";
+    $("#freeNext").hidden = is === "making" && !state.photo;
+    $("#freeWaitNote").hidden = is !== "making" || !state.photo;
     clearInterval(barTimer);
     const text = t => ($("#freeText").textContent = t);
     if (is === "ready") {
@@ -873,6 +874,7 @@
       $("#freeWa").href = askUrl(`Hi Toobi! I saw ${name}'s cartoon (${state.free.id}) and something is not right. Can you help me?`);
     } else if (is === "making") {
       $("#freeTitle").textContent = "Making " + name + "'s cartoon";
+      $("#freeNext").textContent = "Skip wait and order video";
       const bar = $(".free-bar"), go = () => {
         const t = (Date.now() - state.free.at) / 1000, v = Math.round(96 * (1 - Math.exp(-t / 40)));
         $("i", bar).style.width = v + "%"; bar.setAttribute("aria-valuenow", v);
